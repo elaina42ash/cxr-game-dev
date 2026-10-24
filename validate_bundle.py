@@ -17,7 +17,7 @@ REQUIRED_SKILL_FILES = {
     SKILL: ("agents/openai.yaml", "references/engine-integration.md", "references/engineering-review.md"),
     "unity-project-guide": ("agents/openai.yaml", "references/unity-evidence.md", "references/explaining-runtime.md"),
 }
-EXCLUDED_DIRS = {".git", ".serena", "__pycache__"}
+EXCLUDED_DIRS = {".git", "__pycache__"}
 CHECKSUM_FILE = "checksums.sha256"
 
 
@@ -50,7 +50,8 @@ def inventory(root):
         for name in dirs + files:
             require(not (directory / name).is_symlink(),
                     "Symlink is not allowed: {}".format(directory / name))
-        dirs[:] = sorted(name for name in dirs if name not in EXCLUDED_DIRS)
+        dirs[:] = sorted(name for name in dirs if name not in EXCLUDED_DIRS
+                         and not (directory == root and name == ".serena"))
         for name in sorted(files):
             path = directory / name
             require(path.is_file(), "Not a regular file: {}".format(path))

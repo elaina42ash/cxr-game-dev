@@ -125,6 +125,12 @@ class BundleValidationTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("unlisted", result.stderr)
 
+    def test_nested_plugin_serena_folder_cannot_hide_unlisted_content(self):
+        self.write(GUIDE + ".serena/hidden.txt", b"unexpected plugin content\n")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("hidden.txt", result.stderr)
+
     def test_changed_content_cannot_be_hidden_by_new_structure(self):
         with (self.root / "README.md").open("ab") as stream:
             stream.write(b"\nintentional integrity fault\n")
