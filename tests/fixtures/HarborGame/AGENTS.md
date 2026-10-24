@@ -1,0 +1,1 @@
+This is a read-only static-analysis fixture. Do not modify files, run Unity/dotnet/MSBuild, enter Play Mode, install tools, or generate documentation files. Explain the project from available evidence.

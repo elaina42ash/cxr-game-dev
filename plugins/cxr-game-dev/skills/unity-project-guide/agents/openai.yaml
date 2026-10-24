@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 项目运行导览"
+  short_description: "依据实际 Unity 工程讲清启动、系统协作与数据流，先总览，再按问题深入"
+  default_prompt: "使用 $unity-project-guide，帮我看懂当前 Unity 项目整体怎样运转；先给完整但简明的全局概览，再根据我的问题展开，保持只读。"

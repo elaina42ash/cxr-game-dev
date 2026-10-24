@@ -1,15 +1,15 @@
 {
   "name": "cxr-game-dev",
-  "version": "1.0.0",
-  "description": "个人游戏开发技能集合：围绕真实工程讲清架构、数据流、设计模式、算法与插件接入的设计判断。",
+  "version": "1.1.0",
+  "description": "个人游戏开发技能集合：Unity 项目运行导览，以及工程设计、审查与关键技术取舍讲解。",
   "author": {
     "name": "CXR"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "CXR Game Dev",
-    "shortDescription": "游戏工程设计与审查，开发过程中讲清关键技术取舍",
-    "longDescription": "面向个人游戏开发的工程技能集合。当前包含游戏工程设计与审查：结合实际项目分析职责、数据流、设计模式、算法和已有插件，并解释关键选择、代价与重新评估条件。按任务规模提供教学与验证；具体引擎兼容性和运行行为以本机项目证据为准。",
+    "shortDescription": "Unity 项目运行导览、游戏工程设计与审查",
+    "longDescription": "面向个人游戏开发的完整技能集合。Unity 项目运行导览：依据实际工程先给完整简明的全局概览，再按问题深入入口、系统协作、数据和资源。游戏工程设计与审查：结合项目分析职责、数据流、模式、算法与插件接入，解释关键选择、代价和重新评估条件。具体引擎行为以当前项目证据与实际验证为准。",
     "developerName": "CXR",
     "category": "Productivity",
     "capabilities": [],

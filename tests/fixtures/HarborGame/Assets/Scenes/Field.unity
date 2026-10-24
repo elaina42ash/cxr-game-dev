@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1
+GameObject:
+  m_Name: FieldRoot
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 1141}
+  - component: {fileID: 1142}
+  - component: {fileID: 1143}
+--- !u!114 &1141
+MonoBehaviour:
+  m_GameObject: {fileID: 1}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 22222222222222222222222222222222, type: 3}
+  shooter: {fileID: 1142}
+  hud: {fileID: 1143}
+--- !u!114 &1142
+MonoBehaviour:
+  m_GameObject: {fileID: 1}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 33333333333333333333333333333333, type: 3}
+--- !u!114 &1143
+MonoBehaviour:
+  m_GameObject: {fileID: 1}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 44444444444444444444444444444444, type: 3}
+  coins: {fileID: 0}

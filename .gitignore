@@ -9,6 +9,7 @@ __pycache__/
 /.local/
 /installation-records/
 /config.before.toml
+/.serena/
 
 # Operating-system metadata
 .DS_Store

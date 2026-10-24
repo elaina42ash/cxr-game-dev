@@ -13,7 +13,11 @@ from urllib.parse import unquote, urlsplit
 
 PLUGIN = "cxr-game-dev"
 SKILL = "game-engineering-mentor"
-EXCLUDED_DIRS = {".git", "__pycache__"}
+REQUIRED_SKILL_FILES = {
+    SKILL: ("agents/openai.yaml", "references/engine-integration.md", "references/engineering-review.md"),
+    "unity-project-guide": ("agents/openai.yaml", "references/unity-evidence.md", "references/explaining-runtime.md"),
+}
+EXCLUDED_DIRS = {".git", ".serena", "__pycache__"}
 CHECKSUM_FILE = "checksums.sha256"
 
 
@@ -145,7 +149,9 @@ def check_structure(root, files):
     require(skill_root.is_dir(), "Missing skills directory")
     skill_dirs = sorted(path for path in skill_root.iterdir()
                         if path.is_dir() and path.name not in EXCLUDED_DIRS)
-    require(any(path.name == SKILL for path in skill_dirs), "Missing the original engineering Skill")
+    for required_name in REQUIRED_SKILL_FILES:
+        require(any(path.name == required_name for path in skill_dirs),
+                "Missing required Skill: {}".format(required_name))
     for skill_dir in skill_dirs:
         name = skill_dir.name
         require(len(name) <= 64 and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name),
@@ -157,9 +163,8 @@ def check_structure(root, files):
         require(scalar(metadata, "name", name) == name, "Skill name and directory differ: {}".format(name))
         require(len(scalar(metadata, "description", name)) <= 1024, "Skill description exceeds 1024 characters")
         ui_path = skill_dir / "agents" / "openai.yaml"
-        if name == SKILL:
-            for required in ("agents/openai.yaml", "references/engine-integration.md", "references/engineering-review.md"):
-                require((skill_dir / required).is_file(), "Missing Skill resource: {}".format(required))
+        for required in REQUIRED_SKILL_FILES.get(name, ()):
+            require((skill_dir / required).is_file(), "Missing Skill resource: {}".format(required))
         if ui_path.is_file():
             ui = ui_path.read_text(encoding="utf-8")
             scalar(ui, "display_name", str(ui_path))
