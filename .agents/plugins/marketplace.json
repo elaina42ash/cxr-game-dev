@@ -1,0 +1,20 @@
+{
+  "name": "cxr-personal",
+  "interface": {
+    "displayName": "CXR 个人技能"
+  },
+  "plugins": [
+    {
+      "name": "cxr-game-dev",
+      "source": {
+        "source": "local",
+        "path": "./plugins/cxr-game-dev"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

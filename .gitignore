@@ -1,0 +1,15 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Local secrets and per-machine working data
+.env
+.env.*
+!.env.example
+/.local/
+/installation-records/
+/config.before.toml
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2 @@
+# Preserve bundle bytes across clones; checksums.sha256 verifies exact content.
+* -text

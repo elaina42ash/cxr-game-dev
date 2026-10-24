@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏工程设计与审查"
+  short_description: "结合真实项目梳理架构、数据流、算法与插件集成，并讲清关键设计取舍"
+  default_prompt: "使用 $game-engineering-mentor，结合当前项目完成任务，讲清架构、数据流、算法与插件接入的关键取舍，并在完成后简短复盘。"
