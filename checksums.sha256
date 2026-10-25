@@ -7,8 +7,8 @@ ce4150b742e5cf21da68a8b1133bcf460d29129d578ab35c6ae4c8b2c18c4c61  VALIDATION.md
 2b2f2cdf37c3299d3f3b76641e632262449283a5372ee3171604b59888a214b6  docs/superpowers/plans/2026-10-24-unity-project-guide.md
 4dd15af18b642031e09472c593baae354c718fd7aa8e8832796098357bfa5483  docs/superpowers/plans/2026-10-25-skill-refinements.md
 fe4123e289a0e8d97a7232d3eba8b5180625f8fa5f310e93f1baa1b966acd185  docs/superpowers/plans/2026-10-25-unity-character-feedback.md
-b578e9b63dc0dbe1821dd9f5b9c68e3b69eb60894d373f150174bb98555c537e  docs/superpowers/plans/2026-10-25-unity-combat-feedback.md
-67ead23a471726975a62e408c2006eef5b99e4c1ad6611af0f5c43458a9e5bd1  docs/superpowers/plans/2026-10-25-unity-gameplay-feedback-skills.md
+7c9b68baad0a1e66393f36c546f6248ea3ae0b8b271ec54515021fc89d93c3a1  docs/superpowers/plans/2026-10-25-unity-combat-feedback.md
+439226d766161d2fd6997fa575031dd4d8653a24f6e9a9e59631a83cff92dd02  docs/superpowers/plans/2026-10-25-unity-gameplay-feedback-skills.md
 f817eb92e6ffc699c416610dc3b921a7527193cc568e654c4200363cbfb5e6ea  docs/superpowers/plans/2026-10-25-unity-item-feedback.md
 cd7267fbbdb58df50d5a3772b706cb953bc6b792ce57214b33facd2231471d9a  docs/superpowers/plans/2026-10-25-unity-ui-feedback.md
 21fa305794171057d6c9635e1d7d57bb81a66c3b770c67a49e1c45e3cac1bb35  docs/superpowers/plans/2026-10-25-unity-world-feedback.md
@@ -31,6 +31,12 @@ f500c029ab9d669a910e281b8922764e07dedfd5bb8d67d92a1f1ee53b8015d8  plugins/cxr-ga
 f9c1c1a1576f72a99fed642863e8053e8f0892d00d48bd337639ecf9cffd86ab  plugins/cxr-game-dev/skills/unity-character-feedback/references/interaction-lifecycle.md
 6cfa8b15f6c75a46f0cf0466df9bd79ff5bf2918fa1955a5b8d91c7136302a68  plugins/cxr-game-dev/skills/unity-character-feedback/references/review-and-validation.md
 65c73a07c4766965e698723450ac32379451414beed7cc02483deef73b772d79  plugins/cxr-game-dev/skills/unity-character-feedback/references/unity-integration.md
+c78917d5ccd22d12e4039172da542d916a7048a56c2b8709a08e3276d62e8e40  plugins/cxr-game-dev/skills/unity-combat-feedback/SKILL.md
+5bd6e6a4995bd257d995344029c4da2b70d95b01fd589a6e485a46d408e2b801  plugins/cxr-game-dev/skills/unity-combat-feedback/agents/openai.yaml
+a6576d6dd55fceaa76b3f3d1711ac061e378419af70f74a9f8eaddf2e733c183  plugins/cxr-game-dev/skills/unity-combat-feedback/references/feedback-design.md
+d9986a2dd0a7d235062649416d34b801d6536af31c31bc60eea1911befce3adc  plugins/cxr-game-dev/skills/unity-combat-feedback/references/interaction-lifecycle.md
+0de89ce3a2e9f54691687d80b8681a7f52fd459e5d2d22c83fc04ae65af14de8  plugins/cxr-game-dev/skills/unity-combat-feedback/references/review-and-validation.md
+d0aaf93aee7d9c4b5dfa967b8d2099fb90a397deaffdcd574515c5ae6181a972  plugins/cxr-game-dev/skills/unity-combat-feedback/references/unity-integration.md
 eeab2d86c928a04b9f5f2ee9b1da87e91800329e7ed9ab00f0c13e4686ae3a5e  plugins/cxr-game-dev/skills/unity-project-guide/SKILL.md
 edb579de4aabd265ea24b5d0f6456c85f91aa5b47fdd7c14a626f5e99b1c5a7b  plugins/cxr-game-dev/skills/unity-project-guide/agents/openai.yaml
 7626d49d5cdfa68a6f107cf659f8aa56c1f36180dded5597725e310f24eda951  plugins/cxr-game-dev/skills/unity-project-guide/references/explaining-runtime.md

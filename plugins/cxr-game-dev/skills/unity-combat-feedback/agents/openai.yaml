@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 战斗交互反馈"
+  short_description: "在战斗功能开发中主动补查攻防结果、打击层次和信息可读性，深入分析分别确认"
+  default_prompt: "使用 $unity-combat-feedback，结合当前 Unity 功能做基础战斗反馈检查，给出简明推荐和理由；值得深入时先说明价值并询问我。"
