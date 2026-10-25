@@ -6,10 +6,15 @@ c96baccddceba7cebe48a8ef5da297e532c884bd40176cb7bfbde03ca27f8206  CODEX_HANDOFF.
 ce4150b742e5cf21da68a8b1133bcf460d29129d578ab35c6ae4c8b2c18c4c61  VALIDATION.md
 2b2f2cdf37c3299d3f3b76641e632262449283a5372ee3171604b59888a214b6  docs/superpowers/plans/2026-10-24-unity-project-guide.md
 4dd15af18b642031e09472c593baae354c718fd7aa8e8832796098357bfa5483  docs/superpowers/plans/2026-10-25-skill-refinements.md
+49a4d65ec03ce7507db7596c50c71711bb7b717301097f7e8566a0ddb0f40ce1  docs/superpowers/plans/2026-10-25-unity-character-feedback.md
+b578e9b63dc0dbe1821dd9f5b9c68e3b69eb60894d373f150174bb98555c537e  docs/superpowers/plans/2026-10-25-unity-combat-feedback.md
+551272c9cb43313037557136cf2840a341e22e0939c3cca104713df6f94cb32c  docs/superpowers/plans/2026-10-25-unity-gameplay-feedback-skills.md
+f817eb92e6ffc699c416610dc3b921a7527193cc568e654c4200363cbfb5e6ea  docs/superpowers/plans/2026-10-25-unity-item-feedback.md
 cd7267fbbdb58df50d5a3772b706cb953bc6b792ce57214b33facd2231471d9a  docs/superpowers/plans/2026-10-25-unity-ui-feedback.md
+21fa305794171057d6c9635e1d7d57bb81a66c3b770c67a49e1c45e3cac1bb35  docs/superpowers/plans/2026-10-25-unity-world-feedback.md
 49fbdf5541568e90803cb22be770ab730e6c317081fe53acbb86247428b55c45  docs/superpowers/specs/2026-10-24-unity-project-guide-design.md
 89b8cace2ad462463032fa6588d8a71394341af5503e55b1d81ad45bee99b663  docs/superpowers/specs/2026-10-25-game-engineering-mentor-refinement-design.md
-7d3fd0b3ff6d7e7682be3efa9f607e316a92919a5eef6811e9e7dbc0cf071cb2  docs/superpowers/specs/2026-10-25-unity-gameplay-feedback-skills-design.md
+321d05e74262b6fc29589a42fb2b0b4969e63b8bdcf4c4feaf011c854abe68d7  docs/superpowers/specs/2026-10-25-unity-gameplay-feedback-skills-design.md
 33b4fc7fd004e458fc7567cfbc9d9b5df284f2a36687419ce800136924dd0f11  docs/superpowers/specs/2026-10-25-unity-project-guide-refinement-design.md
 c2f6d2a3d9951f6f2decb0ad3881bb377cb60ad3b5974026a77a9c4c6979be53  docs/superpowers/specs/2026-10-25-unity-ui-feedback-design.md
 3b4d2b9c09ab75807727abf14dff0f27a1d45081258e57f9a2b68b1a4b6f69df  plugins/cxr-game-dev/.codex-plugin/plugin.json
