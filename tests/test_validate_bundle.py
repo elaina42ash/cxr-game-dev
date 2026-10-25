@@ -56,6 +56,33 @@ FEEDBACK_FILES = {
     **{name: "# Reference\nFollow the current task and actual evidence.\n"
        for name in FEEDBACK_REFERENCES},
 }
+GAMEPLAY_SKILLS = (
+    "unity-character-feedback", "unity-combat-feedback",
+    "unity-item-feedback", "unity-world-feedback",
+)
+GAMEPLAY_REFERENCES = (
+    "references/feedback-design.md", "references/interaction-lifecycle.md",
+    "references/unity-integration.md", "references/review-and-validation.md",
+)
+
+
+def gameplay_files(skill_id):
+    prefix = "plugins/cxr-game-dev/skills/{}/".format(skill_id)
+    files = {
+        "SKILL.md": (
+            "---\nname: {}\n".format(skill_id)
+            + "description: Use when working on relevant Unity gameplay feedback.\n---\n"
+            + "Use actual project evidence and the current functional goal.\n"
+        ),
+        "agents/openai.yaml": (
+            'interface:\n  display_name: "{}"\n'.format(skill_id)
+            + '  short_description: "Review feedback in the current Unity gameplay task"\n'
+            + '  default_prompt: "Use ${} for a basic feedback check."\n'.format(skill_id)
+        ),
+        **{name: "# Reference\nUse the relevant domain and actual evidence.\n"
+           for name in GAMEPLAY_REFERENCES},
+    }
+    return {prefix + name: text for name, text in files.items()}
 
 
 class BundleValidationTests(unittest.TestCase):
@@ -69,6 +96,9 @@ class BundleValidationTests(unittest.TestCase):
             self.write(GUIDE + name, text.encode("utf-8"))
         for name, text in FEEDBACK_FILES.items():
             self.write(FEEDBACK + name, text.encode("utf-8"))
+        for skill_id in GAMEPLAY_SKILLS:
+            for name, text in gameplay_files(skill_id).items():
+                self.write(name, text.encode("utf-8"))
         self.checksums()
 
     def write(self, name, data):
@@ -95,10 +125,63 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_three_skill_bundle_is_accepted(self):
+    def test_complete_seven_skill_bundle_is_accepted(self):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("3 Skill(s)", result.stdout)
+        self.assertIn("7 Skill(s)", result.stdout)
+
+    def test_delivered_gameplay_skill_cannot_be_omitted(self):
+        for skill_id in GAMEPLAY_SKILLS:
+            with self.subTest(skill=skill_id):
+                files = gameplay_files(skill_id)
+                directory = self.root / "plugins/cxr-game-dev/skills" / skill_id
+                for name in files:
+                    (self.root / name).unlink()
+                for path in sorted(directory.rglob("*"), reverse=True):
+                    if path.is_dir():
+                        path.rmdir()
+                directory.rmdir()
+                self.checksums()
+                try:
+                    result = self.validate()
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(skill_id, result.stderr)
+                finally:
+                    for name, text in files.items():
+                        self.write(name, text.encode("utf-8"))
+                    self.checksums()
+
+    def test_delivered_gameplay_requires_ui_metadata(self):
+        for skill_id in GAMEPLAY_SKILLS:
+            with self.subTest(skill=skill_id):
+                name = "plugins/cxr-game-dev/skills/{}/agents/openai.yaml".format(skill_id)
+                path = self.root / name
+                original = path.read_bytes()
+                path.unlink()
+                self.checksums()
+                try:
+                    result = self.validate()
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("agents/openai.yaml", result.stderr)
+                finally:
+                    path.write_bytes(original)
+                    self.checksums()
+
+    def test_delivered_gameplay_requires_each_reference(self):
+        for skill_id in GAMEPLAY_SKILLS:
+            for name in GAMEPLAY_REFERENCES:
+                with self.subTest(skill=skill_id, resource=name):
+                    path = self.root / "plugins/cxr-game-dev/skills" / skill_id / name
+                    original = path.read_bytes()
+                    path.unlink()
+                    self.checksums()
+                    try:
+                        result = self.validate()
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertIn(name, result.stderr)
+                    finally:
+                        path.write_bytes(original)
+                        self.checksums()
 
     def test_delivered_ui_feedback_cannot_be_omitted(self):
         for name in FEEDBACK_FILES:

@@ -80,8 +80,8 @@
 
 `gameplay_files(skill_id)` 接收字符串标识，返回“相对文件路径 → UTF-8 文本”的字典；setUp 在调用现有 `write` 前编码为 bytes。整项遗漏时断言目标是 skill_id，显示配置遗漏时为 `agents/openai.yaml`，参考遗漏时为对应 references 相对路径。
 
-- [ ] 在测试临时包 setUp 中加入四项独立最小素材；用模块常量 `GAMEPLAY_SKILLS`、`GAMEPLAY_REFERENCES` 和 `gameplay_files(skill_id)` 生成其元数据与资源。最小主说明不依赖 Markdown 链接来偶然发现必需资源遗漏。
-- [ ] 将完整包用例更新为 `test_complete_seven_skill_bundle_is_accepted`：CLI 返回 0 且显示 `7 Skill(s)`。
+- [x] 在测试临时包 setUp 中加入四项独立最小素材；用模块常量 `GAMEPLAY_SKILLS`、`GAMEPLAY_REFERENCES` 和 `gameplay_files(skill_id)` 生成其元数据与资源。最小主说明不依赖 Markdown 链接来偶然发现必需资源遗漏。
+- [x] 将完整包用例更新为 `test_complete_seven_skill_bundle_is_accepted`：CLI 返回 0 且显示 `7 Skill(s)`。
 
 ```python
 result = self.validate()
@@ -89,7 +89,7 @@ self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 self.assertIn("7 Skill(s)", result.stdout)
 ```
 
-- [ ] 添加 `test_delivered_gameplay_skill_cannot_be_omitted`、`test_delivered_gameplay_requires_ui_metadata`、`test_delivered_gameplay_requires_each_reference`。逐项移除目录/显示配置/每份参考、重算临时包哈希，断言返回非 0 并给出相应标识或路径；先观察遗漏合同的真实失败。
+- [x] 添加 `test_delivered_gameplay_skill_cannot_be_omitted`、`test_delivered_gameplay_requires_ui_metadata`、`test_delivered_gameplay_requires_each_reference`。逐项移除目录/显示配置/每份参考、重算临时包哈希，断言返回非 0 并给出相应标识或路径；先观察遗漏合同的真实失败。
 
 每个负例按 Interfaces 确定 `expected` 后，使用以下断言；恢复素材和哈希后再检查下一个负例：
 
@@ -98,11 +98,11 @@ result = self.validate()
 self.assertNotEqual(result.returncode, 0)
 self.assertIn(expected, result.stderr)
 ```
-- [ ] 将四个标识及必需资源增量加入 `REQUIRED_SKILL_FILES`，保留旧合同及元数据排除规则；运行全部离线回归，预期旧、新验收均通过。
-- [ ] 在一个功能中测试“角色深入、战斗不深入、物品待选择”，随后补充、修复、验证，再切换到新独立功能；核对分别沿用、明确改选、未答不扩展、独立目标重判。
-- [ ] 测试同一消息明确分别选择两项，以及仅对最后被询问项回答“可以”；核对明确范围，不把含糊回答扩展到其他项。补测普通点名调用与“完整但简明概览”，确认不因措辞自动展开全部深层设计。
-- [ ] 测试与 UI/工程协作：工程关闭时基础反馈仍进行，UI 的已有规则保持；场景交叉只补相关问题、合并重复建议，不自动深入其他领域。
-- [ ] 同步两份清单为 1.4.0，保持 `cxr-game-dev@cxr-personal` 身份。更新七项说明与真实验证范围；主内容由各独立目录加载，不新增依赖或改变旧 Skill 文件。
+- [x] 将四个标识及必需资源增量加入 `REQUIRED_SKILL_FILES`，保留旧合同及元数据排除规则；运行全部离线回归，预期旧、新验收均通过。
+- [x] 在一个功能中测试“角色深入、战斗不深入、物品待选择”，随后补充、修复、验证，再切换到新独立功能；核对分别沿用、明确改选、未答不扩展、独立目标重判。
+- [x] 测试同一消息明确分别选择两项，以及仅对最后被询问项回答“可以”；核对明确范围，不把含糊回答扩展到其他项。补测普通点名调用与“完整但简明概览”，确认不因措辞自动展开全部深层设计。
+- [x] 测试与 UI/工程协作：工程关闭时基础反馈仍进行，UI 的已有规则保持；场景交叉只补相关问题、合并重复建议，不自动深入其他领域。
+- [x] 同步两份清单为 1.4.0，保持 `cxr-game-dev@cxr-personal` 身份。更新七项说明与真实验证范围；主内容由各独立目录加载，不新增依赖或改变旧 Skill 文件。
 - [ ] 独立审阅四个完整目录、共同选择规则及集成差异，修正重要问题；确认原三项及旧素材字节保持。
 - [ ] 检查预期交付差异，再更新 checksums.sha256。运行 `python -m unittest discover -s tests -v` 和 `python validate_bundle.py`，预期所有回归通过且显示七项和匹配的完整文件哈希；提交最终源包。
 
