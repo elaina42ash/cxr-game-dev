@@ -1,10 +1,10 @@
 # 给本机 Codex 的执行任务
 
-请将这个已提供完整内容的 **CXR Game Dev 1.3.0** 安装为我的个人 Plugin，并分别验证 **Unity 项目运行导览**、**Unity UI 交互反馈** 与 **游戏工程设计与审查** 三个 Skill 能被识别和使用。
+请将这个已提供完整内容的 **CXR Game Dev 1.3.1** 安装为我的个人 Plugin，并分别验证 **Unity 项目运行导览**、**Unity UI 交互反馈** 与 **游戏工程设计与审查** 三个 Skill 能被识别和使用。
 
 ## 目标与范围
 
-- 插件名：`cxr-game-dev`；显示名：`CXR Game Dev`；版本：`1.3.0`。
+- 插件名：`cxr-game-dev`；显示名：`CXR Game Dev`；版本：`1.3.1`。
 - 本地插件来源名：`cxr-personal`。
 - 当前 Skill：`unity-project-guide`（“Unity 项目运行导览”）、`unity-ui-feedback`（“Unity UI 交互反馈”）与 `game-engineering-mentor`（“游戏工程设计与审查”）。
 - 这是后续会扩展的个人技能集合。保留独立 Skill 的目录结构与完整内容。
@@ -14,7 +14,7 @@
 
 ## 1. 读取与检查交付物
 
-先阅读本文件、`README.md`、`VALIDATION.md` 和三个 Skill 的 `SKILL.md`；各 Skill 应包含主说明引用的全部参考文件与 `agents/openai.yaml`。1.3.0 已将确认的工程与导览收紧落实到提供的文件；直接安装本版完整内容。UI 反馈的六个文件与 1.2.0 保持原字节，含四份按需参考。
+先阅读本文件、`README.md`、`VALIDATION.md` 和三个 Skill 的 `SKILL.md`；各 Skill 应包含主说明引用的全部参考文件与 `agents/openai.yaml`。1.3 系列已将确认的工程与导览收紧落实到提供的文件；直接安装本版完整内容。UI 反馈的六个文件与 1.2.0 保持原字节，含四份按需参考。
 
 完整保留提供的 Skill 内容；不要把它重新写成更短的示例或重新启动需求访谈。若发现实质错误，指出证据并作最小必要修正，说明改了什么。自动打包生成的插件缓存不可作为主编辑位置。
 
