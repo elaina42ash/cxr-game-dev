@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity UI 交互反馈"
+  short_description: "主动检查 Unity 界面交互反馈遗漏，适配现有工程，给出设计、实现与审查建议"
+  default_prompt: "使用 $unity-ui-feedback，结合当前 Unity UI 任务主动检查容易遗漏的交互反馈，先给完整简明的推荐与理由，再说明现有能力和具体接入方式，区分事实、建议与待核实事项。"

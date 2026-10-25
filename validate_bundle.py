@@ -16,6 +16,9 @@ SKILL = "game-engineering-mentor"
 REQUIRED_SKILL_FILES = {
     SKILL: ("agents/openai.yaml", "references/engine-integration.md", "references/engineering-review.md"),
     "unity-project-guide": ("agents/openai.yaml", "references/unity-evidence.md", "references/explaining-runtime.md"),
+    "unity-ui-feedback": ("agents/openai.yaml", "references/feedback-design.md",
+                          "references/interaction-lifecycle.md", "references/unity-integration.md",
+                          "references/review-and-validation.md"),
 }
 EXCLUDED_DIRS = {".git", "__pycache__"}
 CHECKSUM_FILE = "checksums.sha256"
@@ -53,6 +56,8 @@ def inventory(root):
         dirs[:] = sorted(name for name in dirs if name not in EXCLUDED_DIRS
                          and not (directory == root and name == ".serena"))
         for name in sorted(files):
+            if directory == root and name == ".git":
+                continue  # A linked worktree stores root Git metadata in a file.
             path = directory / name
             require(path.is_file(), "Not a regular file: {}".format(path))
             key = path.relative_to(root).as_posix()

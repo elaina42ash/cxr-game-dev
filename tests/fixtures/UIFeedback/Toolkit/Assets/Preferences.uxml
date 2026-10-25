@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement name="settings" class="settings">
+    <ui:Toggle name="sound" label="音效" />
+    <ui:Button name="apply" text="应用" class="action" />
+    <ui:Label name="result" text="" />
+  </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,11 @@
+.action {
+    background-color: rgb(55, 61, 72);
+    border-width: 2px;
+    border-color: transparent;
+    transition-property: background-color, border-color;
+    transition-duration: 120ms;
+}
+.action:hover { background-color: rgb(71, 79, 92); }
+.action:focus { border-color: rgb(155, 195, 235); }
+.action:active { background-color: rgb(39, 44, 53); }
+.action:disabled { opacity: 0.55; }

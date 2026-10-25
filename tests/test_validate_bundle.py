@@ -37,6 +37,25 @@ GUIDE_FILES = {
     "references/unity-evidence.md": "# Evidence\nRead the project's actual sources.\n",
     "references/explaining-runtime.md": "# Explanation\nStart with an overall runtime flow.\n",
 }
+FEEDBACK = "plugins/cxr-game-dev/skills/unity-ui-feedback/"
+FEEDBACK_REFERENCES = (
+    "references/feedback-design.md", "references/interaction-lifecycle.md",
+    "references/unity-integration.md", "references/review-and-validation.md",
+)
+FEEDBACK_FILES = {
+    "SKILL.md": (
+        "---\nname: unity-ui-feedback\n"
+        "description: Use when working on Unity UI interaction feedback.\n---\n"
+        "Use the project's actual UI implementation.\n"
+    ),
+    "agents/openai.yaml": (
+        'interface:\n  display_name: "Unity UI Feedback"\n'
+        '  short_description: "Design interaction feedback for the current Unity UI"\n'
+        '  default_prompt: "Use $unity-ui-feedback for this interface."\n'
+    ),
+    **{name: "# Reference\nFollow the current task and actual evidence.\n"
+       for name in FEEDBACK_REFERENCES},
+}
 
 
 class BundleValidationTests(unittest.TestCase):
@@ -48,6 +67,8 @@ class BundleValidationTests(unittest.TestCase):
             self.write(name, (SOURCE / name).read_bytes())
         for name, text in GUIDE_FILES.items():
             self.write(GUIDE + name, text.encode("utf-8"))
+        for name, text in FEEDBACK_FILES.items():
+            self.write(FEEDBACK + name, text.encode("utf-8"))
         self.checksums()
 
     def write(self, name, data):
@@ -74,10 +95,42 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_two_skill_bundle_is_accepted(self):
+    def test_complete_three_skill_bundle_is_accepted(self):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("2 Skill(s)", result.stdout)
+        self.assertIn("3 Skill(s)", result.stdout)
+
+    def test_delivered_ui_feedback_cannot_be_omitted(self):
+        for name in FEEDBACK_FILES:
+            (self.root / (FEEDBACK + name)).unlink()
+        for path in sorted((self.root / FEEDBACK).rglob("*"), reverse=True):
+            if path.is_dir():
+                path.rmdir()
+        (self.root / FEEDBACK).rmdir()
+        self.checksums()
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unity-ui-feedback", result.stderr)
+
+    def test_delivered_feedback_requires_ui_metadata(self):
+        (self.root / (FEEDBACK + "agents/openai.yaml")).unlink()
+        self.checksums()
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("agents/openai.yaml", result.stderr)
+
+    def test_delivered_feedback_requires_each_reference(self):
+        for name in FEEDBACK_REFERENCES:
+            with self.subTest(resource=name):
+                path = self.root / (FEEDBACK + name)
+                original = path.read_bytes()
+                path.unlink()
+                self.checksums()
+                result = self.validate()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(name, result.stderr)
+                path.write_bytes(original)
+                self.checksums()
 
     def test_delivered_unity_guide_cannot_be_omitted(self):
         for name in GUIDE_FILES:
@@ -118,6 +171,17 @@ class BundleValidationTests(unittest.TestCase):
         self.write(".serena/project.local.yml", b"local_state: only\n")
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_worktree_git_file_is_outside_bundle_integrity(self):
+        self.write(".git", b"gitdir: ../git/worktrees/test\n")
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_nested_git_file_cannot_hide_unlisted_content(self):
+        self.write(FEEDBACK + ".git", b"unexpected plugin content\n")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unlisted", result.stderr)
 
     def test_unlisted_deliverable_is_still_rejected(self):
         self.write(GUIDE + "references/unlisted.md", b"unlisted deliverable\n")
