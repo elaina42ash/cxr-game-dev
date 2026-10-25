@@ -1,4 +1,4 @@
 interface:
   display_name: "游戏工程设计与审查"
-  short_description: "结合真实项目梳理架构、数据流、算法与插件集成，并讲清关键设计取舍"
-  default_prompt: "使用 $game-engineering-mentor，结合当前项目完成任务，讲清架构、数据流、算法与插件接入的关键取舍，并在完成后简短复盘。"
+  short_description: "在日常 Unity 开发中提醒工程思考机会，按当前功能选择梳理设计与关键取舍"
+  default_prompt: "使用 $game-engineering-mentor，按工程方式结合当前 Unity 项目完成任务，讲清职责、数据流、算法与实际接入的关键取舍，并按需简短复盘。"

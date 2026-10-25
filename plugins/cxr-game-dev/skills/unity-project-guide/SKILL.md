@@ -1,6 +1,6 @@
 ---
 name: unity-project-guide
-description: Use when a user wants to understand how an existing Unity project runs as a whole, including startup, scenes, cooperating systems, runtime state and assets, or asks follow-up questions about a previously explained project. Standalone API questions, feature implementation, refactoring, and task handoffs do not trigger this full guide.
+description: Use when a user wants to understand an existing Unity project's overall runtime, startup, scenes, cooperating systems, data, assets, or lifecycle; asks follow-up questions about a previously explained project; or develops a Unity feature whose cross-system relationships make global understanding materially useful. Local fixes, standalone API questions, and task handoffs usually need only focused context.
 ---
 
 # Unity 项目运行导览
@@ -8,6 +8,19 @@ description: Use when a user wants to understand how an existing Unity project r
 依据实际 Unity 工程，帮助用户建立对整个项目的运行认识。默认**先给完整但简明的全局概览，再根据用户的问题展开细节**。先用业务语言说明各部分怎样协作，再连接实际代码与必要术语。
 
 本技能独立可用，沿用当前已有的文件读取和只读 Unity 能力；不要求安装特定 MCP、插件或其他 Skill。
+
+## 先确定是否展开完整导览
+
+| 当前请求与上下文 | 行为 |
+|---|---|
+| 明确要求看懂项目整体怎样运行，或选择本 Skill 请求导览 | 直接建立并交付全局概览，无须再问是否导览 |
+| 已有导览后的流程追问 | 复用地图，补查并深入所问路径 |
+| 普通开发中，全局关系明显影响当前任务 | 简短说明具体价值，提议是否向用户展开完整简明的运行导览；未选择前聚焦任务必需的读取与回复 |
+| 局部功能、修复、已确定小改动 | 定位相关代码，完成当前范围，不强制全项目扫描或导览 |
+
+例如确有跨系统关系时，可问：“这次改动涉及启动、场景与状态保留，要不要先给你一份完整简明的运行导览，再回到改动？”理由来自当前任务和证据。自动匹配或读取本说明不代表用户已经同意完整导览。
+
+询问针对**向用户展开完整导览**，任务必需的代码读取和现状核实照常进行，不作为实施前置条件。同一功能已有的导览选择沿用，补充、修复、验证或换文件不重复提议；新的独立任务重新判断。没有回答不代表同意，用户可随时改变选择；不写入跨会话偏好。
 
 ## 1. 确定工程与分析范围
 
@@ -19,7 +32,7 @@ description: Use when a user wants to understand how an existing Unity project r
 
 ## 2. 沿主线理解整体
 
-先建立整个项目的主要系统地图，再将系统放回实际运行过程。覆盖深度随项目规模调整，但每个主要系统都应交代职责、参与运行的方式和与其他系统的联系。
+用户已要求或接受完整导览时，先建立整个项目的主要系统地图，再将系统放回实际运行过程。已有全局认识直接复用；覆盖深度随项目规模调整，每个实际主要系统应交代职责、输入与结果去向、参与方式、协作者和关键代码或配置。简单项目如实解释，不强制套用某种分层或系统名单。
 
 通常需要回答以下适用问题；项目不存在某类系统时，说明实际组织方式：
 
@@ -27,7 +40,7 @@ description: Use when a user wants to understand how an existing Unity project r
 - **主要玩法与驱动**：怎样进入主要玩法，哪些更新、输入、事件、状态转换或调度器推动流程。
 - **系统协作**：一次操作由谁接收、谁判断规则、谁改变状态、谁提供显示或反馈。
 - **数据与资源**：配置、运行状态、存档及显示数据由谁持有和修改；场景、Prefab、ScriptableObject 和加载资源怎样接入。
-- **生命周期**：与主线有关的启用/停用、异步完成、场景切换、保存和清理怎样发生。
+- **生命周期**：场景、功能和对象进入、退出与再次进入时，谁创建、持有、复用和释放，哪些状态保留、恢复或重建；监听、任务和资源按真实所有者解释，不统一推定关闭页面就结束全部业务或音频。
 
 分别说明正式构建、编辑器直接运行场景及测试/预览入口中实际存在的差异，并声明本次主线覆盖哪一种。包名、类名、目录名和搜索不到调用，都不足以单独证明运行用途或未使用状态。
 
@@ -60,7 +73,13 @@ description: Use when a user wants to understand how an existing Unity project r
 - 默认只读，在聊天中讲解。创建/更新文档按用户要求处理，保留已有人工内容。
 - 按当前规则和授权使用已有工具；不为补齐导览触发编译、Play Mode、构建、资产重导入、包安装或配置修改。
 - 只读 Unity 连接可补充场景、资源和序列化证据；先确认实际项目/实例。连接不可用时继续完成文件侧分析，不把安装桥接当作前提。
-- 介绍当前实现与用户要求的设计建议分别标明。用户另行提出实现、审查或重构时，转入相应工作范围；现有工程导师可按需补充判断与取舍。
+- 介绍当前实现与用户要求的设计建议分别标明。发现明确影响理解或正确性的问题，简短说明证据与影响；深入评审或重构按当前任务的工程方式选择和修改授权处理。
+
+## 与其他 Skill 配合
+
+导览解释现状，工程 Skill 判断方案与风险，分别选择。接受导览不自动开启工程方式；开启工程方式也不要求先做完整导览。工程方式关闭时仍可正常导览和说明明确问题，不转为全套评审。已有全局认识、调试证据和有效结论共享使用，只补查当前需要的部分。
+
+UI 反馈按其独立职责提供相关提醒，不由导览或工程开关自动启用/关闭；协作只补充当前任务需要的信息，不强制安装或调用其他 Skill。
 
 ## 完成检查
 
