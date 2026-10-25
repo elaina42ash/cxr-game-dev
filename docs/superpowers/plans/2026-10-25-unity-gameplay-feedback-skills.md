@@ -10,7 +10,7 @@
 
 **Spec:** `../specs/2026-10-25-unity-gameplay-feedback-skills-design.md`。
 
-**执行方式建议：** 本会话逐项实现，按 Skill 作者流程做独立行为检查，最后独立内容审阅。本轮仅整理计划，未开始制作或发布新 Skill。
+**执行方式：** 本会话逐项实现，按 Skill 作者流程做独立行为检查，最后独立内容审阅。当前执行源包制作；安装与发布按 Task 3 的实际请求范围处理。
 
 ## Global Constraints
 
@@ -66,8 +66,8 @@
 
 **Interfaces:** 输入同一份定稿设计和本计划共同合同；输出四个各自可读取、可独立调用并有行为证据的完整目录。执行前读取 skill-creator 与 superpowers:writing-skills，按其作者验证要求开展。
 
-- [ ] 记录当前分支、原三项 Skill 和既有 fixtures 的哈希；将行为记录保存到包外个人验证目录。
-- [ ] 完成[角色动作反馈子计划](2026-10-25-unity-character-feedback.md)并通过该项验收。
+- [x] 记录当前分支、原三项 Skill 和既有 fixtures 的哈希；将行为记录保存到包外个人验证目录。
+- [x] 完成[角色动作反馈子计划](2026-10-25-unity-character-feedback.md)并通过该项验收。
 - [ ] 完成[战斗交互反馈子计划](2026-10-25-unity-combat-feedback.md)并通过该项验收。
 - [ ] 完成[物品交互反馈子计划](2026-10-25-unity-item-feedback.md)并通过该项验收。
 - [ ] 完成[场景交互反馈子计划](2026-10-25-unity-world-feedback.md)并通过该项验收。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 角色动作反馈"
+  short_description: "在角色功能开发中主动补查动作状态、接触与连续行动反馈，深入分析分别确认"
+  default_prompt: "使用 $unity-character-feedback，结合当前 Unity 功能做基础动作反馈检查，给出简明推荐和理由；值得深入时先说明价值并询问我。"
