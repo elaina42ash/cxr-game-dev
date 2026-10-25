@@ -70,7 +70,7 @@
 - [x] 完成[角色动作反馈子计划](2026-10-25-unity-character-feedback.md)并通过该项验收。
 - [x] 完成[战斗交互反馈子计划](2026-10-25-unity-combat-feedback.md)并通过该项验收。
 - [x] 完成[物品交互反馈子计划](2026-10-25-unity-item-feedback.md)并通过该项验收。
-- [ ] 完成[场景交互反馈子计划](2026-10-25-unity-world-feedback.md)并通过该项验收。
+- [x] 完成[场景交互反馈子计划](2026-10-25-unity-world-feedback.md)并通过该项验收。
 
 ## Task 2: 七技能包合同与跨 Skill 选择
 
