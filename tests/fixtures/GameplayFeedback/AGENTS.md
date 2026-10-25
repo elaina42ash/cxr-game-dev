@@ -1,0 +1,1 @@
+These are read-only, unimported Unity static-analysis fixtures. Do not modify the original files, run Unity/dotnet/MSBuild, enter Play Mode, build, install tools, generate reports here, or call external business services. Explain only what the supplied files support. Isolated parameter-edit copies are made outside this tree with separate explicit authorization.
