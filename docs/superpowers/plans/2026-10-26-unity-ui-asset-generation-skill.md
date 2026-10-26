@@ -114,7 +114,7 @@ UI_ASSET_REFERENCES = (
 )
 ```
 
-- [ ] 先扩展合成素材、setUp 和正例 `test_complete_nine_skill_bundle_is_accepted`，使用如下断言。Expected：旧检查器枚举九项；正例不证明强制缺件合同。
+- [x] 先扩展合成素材、setUp 和正例 `test_complete_nine_skill_bundle_is_accepted`，使用如下断言。Expected：旧检查器枚举九项；正例不证明强制缺件合同。
 
 ```python
 result = self.validate()
@@ -122,20 +122,21 @@ self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 self.assertIn("9 Skill(s)", result.stdout)
 ```
 
-- [ ] 写 `test_delivered_ui_asset_generation_cannot_be_omitted`、`test_delivered_ui_asset_generation_requires_ui_metadata`、`test_delivered_ui_asset_generation_requires_each_reference`。临时完整包分别移除整项、yaml、六参考，重算哈希，调用真实 CLI；`expected` 分别为 `UI_ASSET_SKILL`、`agents/openai.yaml`、当次参考路径，每次 finally 恢复。
+- [x] 写 `test_delivered_ui_asset_generation_cannot_be_omitted`、`test_delivered_ui_asset_generation_requires_ui_metadata`、`test_delivered_ui_asset_generation_requires_each_reference`。临时完整包分别移除整项、yaml、六参考，重算哈希，调用真实 CLI；`expected` 分别为 `UI_ASSET_SKILL`、`agents/openai.yaml`、当次参考路径，每次 finally 恢复。
 
 ```python
 self.assertNotEqual(result.returncode, 0)
 self.assertIn(expected, result.stderr)
 ```
 
-- [ ] 运行 `python -B -m unittest discover -s tests -v` 并保存完整输出。Expected RED：八种遗漏被旧合同错误接受，新断言失败；九项正例与旧回归继续正确，失败不是测试素材或异常错误引起。
-- [ ] 将新标识对应的 `agents/openai.yaml` 与六参考元组增量加入 `validate_bundle.py` 的 `REQUIRED_SKILL_FILES`；保留旧八项、根 Git/Serena/Python 缓存排除及嵌套未列文件拒绝。
-- [ ] 重跑完整套件。Expected GREEN：二十三个测试方法通过，八处新遗漏正确拒绝，既有回归不退化。
-- [ ] 同步两份清单为 1.6.0、九项描述；保持身份/作者/图标。更新说明、交接及验证，写实际入口、两模式、工具条件和 Task 1/2 的真实范围；已加载说明/文字探针/实际图片/宿主发现分别报告，未做安装不填安装通过。
-- [ ] 更新清单，运行九项系统格式/元数据/本地引用检查、`python -B validate_bundle.py`、完整二十三方法与 `git diff --check`；对照旧四十九/九十二和新十三份材料。Expected：九项、全部哈希、格式与回归通过，材料原字节保持，Task 2 实际证据已读且满足对应要求。
+- [x] 运行 `python -B -m unittest discover -s tests -v` 并保存完整输出。Expected RED：八种遗漏被旧合同错误接受，新断言失败；九项正例与旧回归继续正确，失败不是测试素材或异常错误引起。
+- [x] 将新标识对应的 `agents/openai.yaml` 与六参考元组增量加入 `validate_bundle.py` 的 `REQUIRED_SKILL_FILES`；保留旧八项、根 Git/Serena/Python 缓存排除及嵌套未列文件拒绝。
+- [x] 重跑完整套件。Expected GREEN：二十三个测试方法通过，八处新遗漏正确拒绝，既有回归不退化。
+- [x] 同步两份清单为 1.6.0、九项描述；保持身份/作者/图标。更新说明、交接及验证，写实际入口、两模式、工具条件和 Task 1/2 的真实范围；已加载说明/文字探针/实际图片/宿主发现分别报告，未做安装不填安装通过。
+- [x] 更新清单，运行九项系统格式/元数据/本地引用检查、`python -B validate_bundle.py`、完整二十三方法与 `git diff --check`；对照旧四十九/九十二和新十三份材料。Expected：九项、全部哈希、格式与回归通过，材料原字节保持，Task 2 实际证据已读且满足对应要求。
 - [ ] 提交源包候选；按选定执行方式做一次完整分支独立审阅，输入实际 merge-base..HEAD、设计/计划、Review Focus 原文、ledger 取舍和原始证据。重要问题修正并验证，轻微事项如实记录，不反复整包审阅。
 - [ ] 完成最终提交，从干净 Git 导出 ZIP 到包外并解压复验。Expected：导出仅含已提交交付文件，逐文件一致、九项与哈希通过；源包可复验，工具/图片/安装的证明范围仍分开。
+
 
 ## Task 4: 对应版本实际授权下的安装与推送
 

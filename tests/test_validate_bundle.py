@@ -74,6 +74,14 @@ PRESENTATION_REFERENCES = (
 )
 
 
+UI_ASSET_SKILL = "unity-ui-asset-generation"
+UI_ASSET_REFERENCES = (
+    "references/requirements-and-style.md", "references/asset-specifications.md",
+    "references/generation-and-iteration.md", "references/delivery-and-validation.md",
+    "references/modes/match-existing-style.md", "references/modes/design-new-ui.md",
+)
+
+
 def gameplay_files(skill_id):
     prefix = "plugins/cxr-game-dev/skills/{}/".format(skill_id)
     files = {
@@ -112,6 +120,25 @@ def presentation_files():
     return {prefix + name: text for name, text in files.items()}
 
 
+def ui_asset_files() -> dict[str, str]:
+    prefix = "plugins/cxr-game-dev/skills/{}/".format(UI_ASSET_SKILL)
+    files = {
+        "SKILL.md": (
+            "---\nname: {}\n".format(UI_ASSET_SKILL)
+            + "description: Use when explicitly requesting Unity UI image assets.\n---\n"
+            + "Use the current material task and actual image evidence.\n"
+        ),
+        "agents/openai.yaml": (
+            'interface:\n  display_name: "Unity UI Asset Generation"\n'
+            '  short_description: "Design and generate usable Unity UI image assets"\n'
+            '  default_prompt: "Use $unity-ui-asset-generation to create UI assets."\n'
+        ),
+        **{name: "# Reference\nUse actual requirements, references and delivered files.\n"
+           for name in UI_ASSET_REFERENCES},
+    }
+    return {prefix + name: text for name, text in files.items()}
+
+
 class BundleValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="cxr-bundle-test-")
@@ -127,6 +154,8 @@ class BundleValidationTests(unittest.TestCase):
             for name, text in gameplay_files(skill_id).items():
                 self.write(name, text.encode("utf-8"))
         for name, text in presentation_files().items():
+            self.write(name, text.encode("utf-8"))
+        for name, text in ui_asset_files().items():
             self.write(name, text.encode("utf-8"))
         self.checksums()
 
@@ -154,10 +183,58 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_eight_skill_bundle_is_accepted(self):
+    def test_complete_nine_skill_bundle_is_accepted(self):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("8 Skill(s)", result.stdout)
+        self.assertIn("9 Skill(s)", result.stdout)
+
+    def test_delivered_ui_asset_generation_cannot_be_omitted(self):
+        files = ui_asset_files()
+        directory = self.root / "plugins/cxr-game-dev/skills" / UI_ASSET_SKILL
+        directory.resolve().relative_to(self.root.resolve())
+        for name in files:
+            (self.root / name).unlink()
+        for path in sorted(directory.rglob("*"), reverse=True):
+            if path.is_dir():
+                path.rmdir()
+        directory.rmdir()
+        self.checksums()
+        try:
+            result = self.validate()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(UI_ASSET_SKILL, result.stderr)
+        finally:
+            for name, text in files.items():
+                self.write(name, text.encode("utf-8"))
+            self.checksums()
+
+    def test_delivered_ui_asset_generation_requires_ui_metadata(self):
+        path = self.root / "plugins/cxr-game-dev/skills" / UI_ASSET_SKILL / "agents/openai.yaml"
+        original = path.read_bytes()
+        path.unlink()
+        self.checksums()
+        try:
+            result = self.validate()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("agents/openai.yaml", result.stderr)
+        finally:
+            path.write_bytes(original)
+            self.checksums()
+
+    def test_delivered_ui_asset_generation_requires_each_reference(self):
+        for name in UI_ASSET_REFERENCES:
+            with self.subTest(resource=name):
+                path = self.root / "plugins/cxr-game-dev/skills" / UI_ASSET_SKILL / name
+                original = path.read_bytes()
+                path.unlink()
+                self.checksums()
+                try:
+                    result = self.validate()
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(name, result.stderr)
+                finally:
+                    path.write_bytes(original)
+                    self.checksums()
 
     def test_delivered_game_presentation_cannot_be_omitted(self):
         files = presentation_files()

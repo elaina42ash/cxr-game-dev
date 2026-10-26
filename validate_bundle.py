@@ -38,6 +38,12 @@ REQUIRED_SKILL_FILES = {
         "references/types/narrative.md", "references/types/entrances-and-reveals.md",
         "references/types/world.md", "references/types/rewards-and-results.md",
     ),
+    "unity-ui-asset-generation": (
+        "agents/openai.yaml", "references/requirements-and-style.md",
+        "references/asset-specifications.md", "references/generation-and-iteration.md",
+        "references/delivery-and-validation.md", "references/modes/match-existing-style.md",
+        "references/modes/design-new-ui.md",
+    ),
 }
 EXCLUDED_DIRS = {".git", "__pycache__"}
 CHECKSUM_FILE = "checksums.sha256"
