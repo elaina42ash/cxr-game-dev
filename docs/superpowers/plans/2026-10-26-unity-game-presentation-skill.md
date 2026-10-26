@@ -103,7 +103,7 @@ PRESENTATION_REFERENCES = (
 )
 ```
 
-- [ ] 先修改测试：setUp 加入新素材；将正例改为 `test_complete_eight_skill_bundle_is_accepted`，断言如下。Expected：旧校验器能枚举八项，这个正例本身不能证明强制缺件合同。
+- [x] 先修改测试：setUp 加入新素材；将正例改为 `test_complete_eight_skill_bundle_is_accepted`，断言如下。Expected：旧校验器能枚举八项，这个正例本身不能证明强制缺件合同。
 
 ```python
 result = self.validate()
@@ -111,7 +111,7 @@ self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 self.assertIn("8 Skill(s)", result.stdout)
 ```
 
-- [ ] 增加 `test_delivered_game_presentation_cannot_be_omitted`、`test_delivered_game_presentation_requires_ui_metadata`、`test_delivered_game_presentation_requires_each_reference`。从临时完整包移除整项/yaml/九份参考，重算哈希后调用真实 CLI；expected 分别为标识、`agents/openai.yaml`、对应 references 路径。每个子例用 finally 恢复后再继续。
+- [x] 增加 `test_delivered_game_presentation_cannot_be_omitted`、`test_delivered_game_presentation_requires_ui_metadata`、`test_delivered_game_presentation_requires_each_reference`。从临时完整包移除整项/yaml/九份参考，重算哈希后调用真实 CLI；expected 分别为标识、`agents/openai.yaml`、对应 references 路径。每个子例用 finally 恢复后再继续。
 
 ```python
 result = self.validate()
@@ -119,11 +119,11 @@ self.assertNotEqual(result.returncode, 0)
 self.assertIn(expected, result.stderr)
 ```
 
-- [ ] 运行 `python -m unittest discover -s tests -v`。Expected RED：上述十一处遗漏被旧合同错误接受，新增断言失败；既有回归与八项正例继续正确。保存真实输出，失败不是异常堆栈或错误测试素材引起。
-- [ ] 将新标识和 `agents/openai.yaml` 加九份参考的资源元组增量加入 `REQUIRED_SKILL_FILES`；保留旧七项、根 Git/Serena/Python 缓存排除及嵌套未列文件拒绝规则。
-- [ ] 重跑完整离线套件。Expected GREEN：二十个测试方法通过，十一处新负例正确拒绝，旧正/负例不退化。实际数量有合理变化时记录原因，不仅按计数判断。
-- [ ] 同步两份清单为 1.5.0、八项描述与界面信息，保持身份/作者/图标；README、交接和验证说明写真实范围、调用方式及与旧七项的独立选择。实际行为记录未完成前不填“通过”；源包与宿主安装状态分开。
-- [ ] 检查预期差异，再更新清单；运行 `python -m unittest discover -s tests -v`、`python -B validate_bundle.py` 及八项格式/元数据检查。Expected：套件全绿、八项与全部交付哈希通过，原七项及所有只读素材保持快照。
+- [x] 运行 `python -m unittest discover -s tests -v`。Expected RED：上述十一处遗漏被旧合同错误接受，新增断言失败；既有回归与八项正例继续正确。保存真实输出，失败不是异常堆栈或错误测试素材引起。
+- [x] 将新标识和 `agents/openai.yaml` 加九份参考的资源元组增量加入 `REQUIRED_SKILL_FILES`；保留旧七项、根 Git/Serena/Python 缓存排除及嵌套未列文件拒绝规则。
+- [x] 重跑完整离线套件。Expected GREEN：二十个测试方法通过，十一处新负例正确拒绝，旧正/负例不退化。实际数量有合理变化时记录原因，不仅按计数判断。
+- [x] 同步两份清单为 1.5.0、八项描述与界面信息，保持身份/作者/图标；README、交接和验证说明写真实范围、调用方式及与旧七项的独立选择。实际行为记录未完成前不填“通过”；源包与宿主安装状态分开。
+- [x] 检查预期差异，再更新清单；运行 `python -m unittest discover -s tests -v`、`python -B validate_bundle.py` 及八项格式/元数据检查。Expected：套件全绿、八项与全部交付哈希通过，原七项及所有只读素材保持快照。
 - [ ] 提交源包候选；按选定执行方式做完整分支独立审阅，输入已确认设计、本计划、实际 BASE..HEAD、上述 Review Focus 原文、执行取舍与真实证据。修正重要问题并验证，记录延期小项；不让同一任务额外重复多轮整包审阅。
 - [ ] 完成最终提交与完整性核对；从干净 Git 导出到包外并解压复验。Expected：只含已提交交付文件、八项与哈希通过；源包可复验，实际宿主结果仍独立记录。
 
@@ -145,6 +145,6 @@ self.assertIn(expected, result.stderr)
 
 ## 执行交接与计划自检
 
-执行方法待本计划审阅时选择。建议 Native：十一份 Skill 内容和强制资源合同联系紧密，本会话集中实现，独立行为评估与最后整包审阅保留；多代理实施则按相同接口逐任务交接，不把类型参考拆成多个 Skill。
+用户已选择 Native：十一份 Skill 内容和强制资源合同联系紧密，本会话集中实现，独立行为评估与最后整包审阅保留；多代理实施则按相同接口逐任务交接，不把类型参考拆成多个 Skill。
 
 自检：设计六项职责映射 Task 1 十一文件；全部触发/选择/类型/控制/预览/小改和五条 Review Focus 均有行为输入。Task 2 精确消费同一标识和九参考，合成素材编码与现有接口一致；Task 3 只消费已完成且已授权的源包。实际代码接口只增量扩展校验器/测试，原始案例与评估记录不进入产品运行路径。

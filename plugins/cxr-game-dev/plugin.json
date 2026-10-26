@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cxr-game-dev",
-  "version": "1.4.0",
-  "description": "个人 Unity 开发技能集合：项目运行导览、工程设计与审查，以及 UI、角色、战斗、物品和场景交互反馈。",
+  "version": "1.5.0",
+  "description": "个人 Unity 开发技能集合：项目运行导览、工程设计与审查、UI 与玩法交互反馈，以及完整游戏演出与时序编排。",
   "author": {
     "name": "CXR"
   },
@@ -10,8 +10,8 @@
     "com.openai": {
       "interface": {
         "displayName": "CXR Game Dev",
-        "shortDescription": "Unity 运行导览、工程设计与审查、UI 与四类玩法交互反馈",
-        "longDescription": "面向个人 Unity 开发的七项完整技能。运行导览依据实际工程先给完整简明概览，再按问题深入；工程设计与审查主动提示思考机会，按当前功能选择分析职责、数据流、算法与接入。UI 反馈覆盖 uGUI 与 UI Toolkit。角色、战斗、物品和场景反馈分别补查动作感知、攻防结果、物品变化及环境交互，日常先给基础提醒与推荐，深入按当前功能和各项分别选择。七项独立协作，复用真实工程能力，具体效果按需采用，结论以项目证据与实际验证为准。",
+        "shortDescription": "Unity 运行导览、工程审查、交互反馈与完整游戏演出",
+        "longDescription": "面向个人 Unity 开发的八项完整技能。运行导览先给完整简明概览，再按问题深入；工程设计与审查按当前功能选择分析职责、数据流、算法与接入。UI 反馈覆盖 uGUI 与 UI Toolkit；角色、战斗、物品和场景反馈分别补查对应交互。完整游戏演出与时序编排覆盖战斗、剧情、登场、机关、奖励及 UI 主导过程，兼顾表现设计、同步、控制恢复与实际接入。日常主动基础补查，深入按当前功能和各项规则分别选择，类型参考不增加开关。八项独立协作，复用真实工程能力，具体效果按需采用，结论以项目证据与实际验证为准。",
         "developerName": "CXR",
         "category": "Productivity",
         "capabilities": [],

@@ -64,6 +64,14 @@ GAMEPLAY_REFERENCES = (
     "references/feedback-design.md", "references/interaction-lifecycle.md",
     "references/unity-integration.md", "references/review-and-validation.md",
 )
+PRESENTATION_SKILL = "unity-game-presentation"
+PRESENTATION_REFERENCES = (
+    "references/presentation-design.md", "references/sequence-and-lifecycle.md",
+    "references/unity-integration.md", "references/review-and-preview.md",
+    "references/types/combat.md", "references/types/narrative.md",
+    "references/types/entrances-and-reveals.md", "references/types/world.md",
+    "references/types/rewards-and-results.md",
+)
 
 
 def gameplay_files(skill_id):
@@ -85,6 +93,25 @@ def gameplay_files(skill_id):
     return {prefix + name: text for name, text in files.items()}
 
 
+def presentation_files():
+    prefix = "plugins/cxr-game-dev/skills/{}/".format(PRESENTATION_SKILL)
+    files = {
+        "SKILL.md": (
+            "---\nname: {}\n".format(PRESENTATION_SKILL)
+            + "description: Use when designing or reviewing Unity game presentations.\n---\n"
+            + "Use actual presentation goals, capabilities and evidence.\n"
+        ),
+        "agents/openai.yaml": (
+            'interface:\n  display_name: "Unity Game Presentation"\n'
+            '  short_description: "Design complete Unity presentations and stage timing"\n'
+            '  default_prompt: "Use $unity-game-presentation for a basic presentation check."\n'
+        ),
+        **{name: "# Reference\nUse actual presentation and ownership contracts.\n"
+           for name in PRESENTATION_REFERENCES},
+    }
+    return {prefix + name: text for name, text in files.items()}
+
+
 class BundleValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="cxr-bundle-test-")
@@ -99,6 +126,8 @@ class BundleValidationTests(unittest.TestCase):
         for skill_id in GAMEPLAY_SKILLS:
             for name, text in gameplay_files(skill_id).items():
                 self.write(name, text.encode("utf-8"))
+        for name, text in presentation_files().items():
+            self.write(name, text.encode("utf-8"))
         self.checksums()
 
     def write(self, name, data):
@@ -125,10 +154,58 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_seven_skill_bundle_is_accepted(self):
+    def test_complete_eight_skill_bundle_is_accepted(self):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("7 Skill(s)", result.stdout)
+        self.assertIn("8 Skill(s)", result.stdout)
+
+    def test_delivered_game_presentation_cannot_be_omitted(self):
+        files = presentation_files()
+        directory = self.root / "plugins/cxr-game-dev/skills" / PRESENTATION_SKILL
+        directory.resolve().relative_to(self.root.resolve())
+        for name in files:
+            (self.root / name).unlink()
+        for path in sorted(directory.rglob("*"), reverse=True):
+            if path.is_dir():
+                path.rmdir()
+        directory.rmdir()
+        self.checksums()
+        try:
+            result = self.validate()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(PRESENTATION_SKILL, result.stderr)
+        finally:
+            for name, text in files.items():
+                self.write(name, text.encode("utf-8"))
+            self.checksums()
+
+    def test_delivered_game_presentation_requires_ui_metadata(self):
+        path = self.root / "plugins/cxr-game-dev/skills" / PRESENTATION_SKILL / "agents/openai.yaml"
+        original = path.read_bytes()
+        path.unlink()
+        self.checksums()
+        try:
+            result = self.validate()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("agents/openai.yaml", result.stderr)
+        finally:
+            path.write_bytes(original)
+            self.checksums()
+
+    def test_delivered_game_presentation_requires_each_reference(self):
+        for name in PRESENTATION_REFERENCES:
+            with self.subTest(resource=name):
+                path = self.root / "plugins/cxr-game-dev/skills" / PRESENTATION_SKILL / name
+                original = path.read_bytes()
+                path.unlink()
+                self.checksums()
+                try:
+                    result = self.validate()
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(name, result.stderr)
+                finally:
+                    path.write_bytes(original)
+                    self.checksums()
 
     def test_delivered_gameplay_skill_cannot_be_omitted(self):
         for skill_id in GAMEPLAY_SKILLS:

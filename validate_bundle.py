@@ -31,6 +31,13 @@ REQUIRED_SKILL_FILES = {
     "unity-world-feedback": ("agents/openai.yaml", "references/feedback-design.md",
                              "references/interaction-lifecycle.md", "references/unity-integration.md",
                              "references/review-and-validation.md"),
+    "unity-game-presentation": (
+        "agents/openai.yaml", "references/presentation-design.md",
+        "references/sequence-and-lifecycle.md", "references/unity-integration.md",
+        "references/review-and-preview.md", "references/types/combat.md",
+        "references/types/narrative.md", "references/types/entrances-and-reveals.md",
+        "references/types/world.md", "references/types/rewards-and-results.md",
+    ),
 }
 EXCLUDED_DIRS = {".git", "__pycache__"}
 CHECKSUM_FILE = "checksums.sha256"
