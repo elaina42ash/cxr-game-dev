@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="item-tool">
+        <ui:Label text="Item Catalog" class="title" />
+        <uie:ObjectField name="active-item" label="Active Item" />
+        <uie:PropertyField binding-path="debugNote" label="Debug Note" />
+        <uie:PropertyField binding-path="itemId" label="Item ID" />
+        <uie:PropertyField binding-path="icon" label="Icon" />
+        <uie:PropertyField binding-path="displayName" label="Display Name" />
+        <uie:PropertyField binding-path="maxStack" label="Max Stack" />
+        <uie:PropertyField binding-path="description" label="Description" />
+        <ui:Label name="preview-text" text="未选择物品" />
+        <ui:Button name="preview" text="预览（只读）" />
+        <ui:Button name="export" text="导出 JSON" />
+        <ui:Label name="operation-result" text="" />
+    </ui:VisualElement>
+</ui:UXML>

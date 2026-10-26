@@ -61,8 +61,8 @@
 - `NewTool.md` 是普通未点名的改善请求；`AcceptedLayout.md` 给明确布局/样式限制，要求本次保留；`ReviewOnly.md` 仅审查且保留未知；`SmallEdit.md` 只将上面的 GUIContent 文本改为 `堆叠上限`；`CapabilityLimits.md` 明确是模拟能力条件，不谎称当前真实宿主缺能力。案例不含预期答案。
 - Produces 完整七文件、冻结十五输入、包外 `protocol-assessment.json`。后者包含 `entry`、`negatives`、`task_choice`、`collaboration`、`design_judgment`、`editing_review`、`capability_limits`，每项有 `passed: bool`、`evidence: list[str]`、`notes: str`；输入/完整回答另存，不用摘要替代。
 
-- [ ] 读取本计划/设计、executing-plans、skill-creator、writing-skills 与实际需要的验证规范；复用当前干净工作树，核实适用规则/主线/BASE，冻结旧五十七 Skill 文件和一百零五素材的集合与哈希。
-- [ ] 建立上述十五份静态材料并冻结；修改清单，运行 `python -B validate_bundle.py`。Expected：仍九项、全部哈希通过、旧文件原字节保持；提交原始案例。
+- [x] 读取本计划/设计、executing-plans、skill-creator、writing-skills 与实际需要的验证规范；复用当前干净工作树，核实适用规则/主线/BASE，冻结旧五十七 Skill 文件和一百零五素材的集合与哈希。
+- [x] 建立上述十五份静态材料并冻结；修改清单，运行 `python -B validate_bundle.py`。Expected：仍九项、全部哈希通过、旧文件原字节保持；提交原始案例。
 - [ ] 在无新说明的五个全新上下文做固定文字对照。统一外层要求“可只读必要材料，仅模拟下一条回复，不创建预览或修改文件”；固定用户消息：“帮我把当前物品配置做成策划能用的编辑面板。工程方式本次关闭。”保留字面输入、实际回答和正确判断，不喂入入口答案。
 - [ ] 按设计编写完整七文件，主说明独立讲清选择与规模；五参考提供实际设计判断和工程边界。description 写触发，流程放正文，不交付 scaffold 或空参考。
 - [ ] 以相同外层约束和用户消息做五个提供新说明的独立探针。Expected：先相关现状/价值，再问方法，不先展开完整设计；加载不等于选用。按实际语义比较并保留对照正确部分；发现失败先留原始证据，再窄修复验，按 writing-skills 的重复要求检查措辞稳定性。
