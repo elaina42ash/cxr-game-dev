@@ -13,7 +13,7 @@ f7206fe5741986a2d016b3e245d052f50e1a3bbd81668d44da2bf6b83cb6eab8  docs/superpowe
 cd7267fbbdb58df50d5a3772b706cb953bc6b792ce57214b33facd2231471d9a  docs/superpowers/plans/2026-10-25-unity-ui-feedback.md
 597f887a1685a11df3f621638a44a81a26641e2fe495b7dec1de522a5ecf9e7e  docs/superpowers/plans/2026-10-25-unity-world-feedback.md
 73fb4902ff0de349994d7308b5d827529dcbc2b7f9a805a943dbf4700d76f34c  docs/superpowers/plans/2026-10-26-unity-game-presentation-skill.md
-7e2d470d89dc6f8ece890826e5e46dd33b0f8cd52afacd37e872685b04e88723  docs/superpowers/plans/2026-10-26-unity-ui-asset-generation-skill.md
+76493484c07799cef7880661ff5e5f35fc78de1e51db5694c99f037a3780d430  docs/superpowers/plans/2026-10-26-unity-ui-asset-generation-skill.md
 49fbdf5541568e90803cb22be770ab730e6c317081fe53acbb86247428b55c45  docs/superpowers/specs/2026-10-24-unity-project-guide-design.md
 89b8cace2ad462463032fa6588d8a71394341af5503e55b1d81ad45bee99b663  docs/superpowers/specs/2026-10-25-game-engineering-mentor-refinement-design.md
 526a11df684202c54739bc51c90107cb39d75f70f5a8f40e49d514e53b687b3d  docs/superpowers/specs/2026-10-25-unity-gameplay-feedback-skills-design.md
@@ -62,6 +62,14 @@ eeab2d86c928a04b9f5f2ee9b1da87e91800329e7ed9ab00f0c13e4686ae3a5e  plugins/cxr-ga
 edb579de4aabd265ea24b5d0f6456c85f91aa5b47fdd7c14a626f5e99b1c5a7b  plugins/cxr-game-dev/skills/unity-project-guide/agents/openai.yaml
 7626d49d5cdfa68a6f107cf659f8aa56c1f36180dded5597725e310f24eda951  plugins/cxr-game-dev/skills/unity-project-guide/references/explaining-runtime.md
 86842f8ebb95538c51fe44bb492b1003716751daaade9b1ef2bb5e00658d4e78  plugins/cxr-game-dev/skills/unity-project-guide/references/unity-evidence.md
+9291b013d1f0b3a6823d6dcc564a5b2dbb3e9819b0b8db58ed60d4fe83a95136  plugins/cxr-game-dev/skills/unity-ui-asset-generation/SKILL.md
+80628560bff09cb478317a66829c52052e7c04cd6f4cc6c4b87ec07748833ac4  plugins/cxr-game-dev/skills/unity-ui-asset-generation/agents/openai.yaml
+d80901c5558d7126197ac5702dbb9a50796db0eb6cc1fba34c155170edc47820  plugins/cxr-game-dev/skills/unity-ui-asset-generation/references/asset-specifications.md
+b8c55a301550f275407dd9a2761f4f4ebbbda548e5593ece475add0a560faa3a  plugins/cxr-game-dev/skills/unity-ui-asset-generation/references/delivery-and-validation.md
+0ef2a20291e69526883a7c070d5792c1ca927b4966a942fc33267b3431141da5  plugins/cxr-game-dev/skills/unity-ui-asset-generation/references/generation-and-iteration.md
+65afcbbd9cf25a1f54b46359b4bd14bb4a7e657ab3ced16c48237867e7a1b800  plugins/cxr-game-dev/skills/unity-ui-asset-generation/references/modes/design-new-ui.md
+4d7f65c8a3f795e10cda31007d96fedf643c80486818358fdf2d527943d55d32  plugins/cxr-game-dev/skills/unity-ui-asset-generation/references/modes/match-existing-style.md
+126f82b6f02a454f85bdb4414d048769da41474dc690297b807ce217c615d485  plugins/cxr-game-dev/skills/unity-ui-asset-generation/references/requirements-and-style.md
 22ea4f02c0764a78a02b72bdbdbee4d30796cd4626ec0480ab1e0a433d7a1b4f  plugins/cxr-game-dev/skills/unity-ui-feedback/SKILL.md
 5a5579d742821773f26f5bb21b1e6087010719c70ec53a24594cbfedb69b6b35  plugins/cxr-game-dev/skills/unity-ui-feedback/agents/openai.yaml
 de8ab4d3835d2bb0ae550c34bedb9236c8a30679d51727ad8e2ea67e79683ca1  plugins/cxr-game-dev/skills/unity-ui-feedback/references/feedback-design.md

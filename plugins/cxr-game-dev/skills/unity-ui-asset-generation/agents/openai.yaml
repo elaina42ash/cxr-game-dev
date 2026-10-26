@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity UI 素材设计与生成"
+  short_description: "从功能需求出发，沿用现有风格或从零设计 Unity UI，生成并验收可独立使用的素材"
+  default_prompt: "使用 $unity-ui-asset-generation，帮我为当前 Unity 界面设计并生成 UI 素材，结合已有参考或从零规划布局和视觉，交付可独立使用的图片与简明使用说明。"
