@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 游戏演出与时序编排"
+  short_description: "在 Unity 开发中补查完整演出，设计节奏、编排同步并审查控制与接入"
+  default_prompt: "使用 $unity-game-presentation，结合当前任务检查整段演出的表达、衔接与控制，先给完整但简明的基础建议；需要深入时先说明价值并询问我。"
