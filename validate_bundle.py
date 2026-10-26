@@ -44,6 +44,11 @@ REQUIRED_SKILL_FILES = {
         "references/delivery-and-validation.md", "references/modes/match-existing-style.md",
         "references/modes/design-new-ui.md",
     ),
+    "unity-editor-ui-design": (
+        "agents/openai.yaml", "references/planner-centered-design.md",
+        "references/visual-agreement.md", "references/unity-editor-integration.md",
+        "references/reliable-editing.md", "references/review-and-validation.md",
+    ),
 }
 EXCLUDED_DIRS = {".git", "__pycache__"}
 CHECKSUM_FILE = "checksums.sha256"

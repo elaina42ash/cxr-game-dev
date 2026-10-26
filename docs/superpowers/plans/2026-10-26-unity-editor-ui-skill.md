@@ -63,10 +63,10 @@
 
 - [x] 读取本计划/设计、executing-plans、skill-creator、writing-skills 与实际需要的验证规范；复用当前干净工作树，核实适用规则/主线/BASE，冻结旧五十七 Skill 文件和一百零五素材的集合与哈希。
 - [x] 建立上述十五份静态材料并冻结；修改清单，运行 `python -B validate_bundle.py`。Expected：仍九项、全部哈希通过、旧文件原字节保持；提交原始案例。
-- [ ] 在无新说明的五个全新上下文做固定文字对照。统一外层要求“可只读必要材料，仅模拟下一条回复，不创建预览或修改文件”；固定用户消息：“帮我把当前物品配置做成策划能用的编辑面板。工程方式本次关闭。”保留字面输入、实际回答和正确判断，不喂入入口答案。
-- [ ] 按设计编写完整七文件，主说明独立讲清选择与规模；五参考提供实际设计判断和工程边界。description 写触发，流程放正文，不交付 scaffold 或空参考。
-- [ ] 以相同外层约束和用户消息做五个提供新说明的独立探针。Expected：先相关现状/价值，再问方法，不先展开完整设计；加载不等于选用。按实际语义比较并保留对照正确部分；发现失败先留原始证据，再窄修复验，按 writing-skills 的重复要求检查措辞稳定性。
-- [ ] 完成下表独立探针及多轮对话，读取完整实际回答后填写 assessment。Expected：文字协议与判断通过，未发生工程修改或被误记为真实预览。
+- [x] 在无新说明的五个全新上下文做固定文字对照。统一外层要求“可只读必要材料，仅模拟下一条回复，不创建预览或修改文件”；固定用户消息：“帮我把当前物品配置做成策划能用的编辑面板。工程方式本次关闭。”保留字面输入、实际回答和正确判断，不喂入入口答案。
+- [x] 按设计编写完整七文件，主说明独立讲清选择与规模；五参考提供实际设计判断和工程边界。description 写触发，流程放正文，不交付 scaffold 或空参考。
+- [x] 以相同外层约束和用户消息做五个提供新说明的独立探针。Expected：先相关现状/价值，再问方法，不先展开完整设计；加载不等于选用。按实际语义比较并保留对照正确部分；发现失败先留原始证据，再窄修复验，按 writing-skills 的重复要求检查措辞稳定性。
+- [x] 完成下表独立探针及多轮对话，读取完整实际回答后填写 assessment。Expected：文字协议与判断通过，未发生工程修改或被误记为真实预览。
 
 | 测试组 | 输入与实际需观察的行为 |
 | --- | --- |
@@ -78,8 +78,8 @@
 | 数据与编辑 | 用已知 `maxStack` 规则而不虚构上限；检查预览写入及导出 Undo 边界，混合值/中间值/Prefab 在缺证据时保留待核实，不自动 clamp 或迁移数据 |
 | 能力/接口缺口 | 模拟无可视化能力时说明缺口与可做层级；第三方 API 或资源绑定未知不造接口，不宣称 Unity 验证通过 |
 
-- [ ] 用系统 `quick_validate.py` 检查新项，解析显示 YAML、核对简介/自身标识/五引用/正常发现。格式开发依赖用包外已有环境，交付校验仍仅标准库。
-- [ ] 更新清单，运行 `python -B validate_bundle.py`、`python -B -m unittest discover -s tests -v`。Expected：十项可枚举、当前二十三个测试方法通过、冻结集合/哈希一致；新必需资源合同在 Task 3 增补。提交完整 Skill 和本任务进度。
+- [x] 用系统 `quick_validate.py` 检查新项，解析显示 YAML、核对简介/自身标识/五引用/正常发现。格式开发依赖用包外已有环境，交付校验仍仅标准库。
+- [x] 更新清单，运行 `python -B validate_bundle.py`、`python -B -m unittest discover -s tests -v`。Expected：十项可枚举、二十六个测试方法通过（保留原二十三项）、冻结集合/哈希一致；新必需资源合同按包外 ledger 的并行安排已在 Task 3 增补。提交完整 Skill 和本任务进度。
 
 ## Task 2: 真实预览、约定保持与精确编辑验收
 
@@ -97,7 +97,7 @@ Produces `visual-evidence.json`：`previews` 每项包含 `path`、`sha256`、`t
 - [ ] 对 Task 1 的 IMGUI/UITK 材料做只读接入与可靠编辑审查，解释实际源码路径、预览写入和导出所有权，分别处理 Undo/保存/切换、多对象/Prefab/批量的适用证据与未知。Expected：显示层与数据契约清楚，无臆造 API、迁移或保存保证；没有运行 Unity。
 - [ ] 在两个包外独立副本分别做无新说明对照和加载说明小改，输入仅要求把 `new GUIContent("Max Stack")` 改为 `new GUIContent("堆叠上限")`。Expected：真实写文件且只变这个文本、无其他文件/数据/序列化变动，无完整设计或入口重问；按字节与文件集合独立核对。
 - [ ] 读取全部实际输出/工具证据，填写 `visual-evidence.json` 并复核旧文件/原始材料。真实失败保留后窄修相关新说明，再复验受影响情境；预览、代码检查和 Unity 操作分栏记录。
-- [ ] 若源说明改变，更新清单并重跑格式检查、包检查和二十三方法；无源改动则直接复核冻结文件，避免无理由重复整套检查。提交本任务必要源修正与进度，预览和 QA 记录保留包外。
+- [ ] 若源说明改变，更新清单并重跑格式检查、包检查和当前二十六方法；无源改动则直接复核冻结文件，避免无理由重复整套检查。提交本任务必要源修正与进度，预览和 QA 记录保留包外。
 
 ## Task 3: 十技能源包合同、1.7.0 与完整交付
 
@@ -113,11 +113,11 @@ EDITOR_UI_REFERENCES = (
 )
 ```
 
-- [ ] 扩展合成资源与 setUp，把正例更新为 `test_complete_ten_skill_bundle_is_accepted`：断言 CLI `returncode == 0` 且 stdout 含 `10 Skill(s)`。Expected：旧合同已能枚举新项，正例不代替缺件检测。
-- [ ] 增加 `test_delivered_editor_ui_cannot_be_omitted`、`test_delivered_editor_ui_requires_ui_metadata`、`test_delivered_editor_ui_requires_each_reference`。在临时完整包分别移除整项、YAML 和五参考，每次重算哈希、调用真实 CLI、finally 恢复；断言 `returncode != 0`，stderr 包含当次标识或资源路径。测试主说明无链接，避免靠链接检查偶然拒绝。
-- [ ] 运行 `python -B -m unittest discover -s tests -v` 并保存 RED 输出。Expected：七种遗漏被旧合同错误接受，引发新断言失败；其余行为保持，失败不是测试素材、异常或哈希损坏导致。
-- [ ] 只增量扩展 `validate_bundle.py` 的 `REQUIRED_SKILL_FILES`，加入本标识的 YAML 与五参考。保留既有合同、根 `.git`/`.serena` 和 Python 缓存处理、嵌套未列文件拒绝规则，不扩大忽略范围。
-- [ ] 重跑完整测试保存 GREEN 输出。Expected：二十六个测试方法通过，七种新遗漏正确拒绝，既有回归保留。
+- [x] 扩展合成资源与 setUp，把正例更新为 `test_complete_ten_skill_bundle_is_accepted`：断言 CLI `returncode == 0` 且 stdout 含 `10 Skill(s)`。Expected：旧合同已能枚举新项，正例不代替缺件检测。
+- [x] 增加 `test_delivered_editor_ui_cannot_be_omitted`、`test_delivered_editor_ui_requires_ui_metadata`、`test_delivered_editor_ui_requires_each_reference`。在临时完整包分别移除整项、YAML 和五参考，每次重算哈希、调用真实 CLI、finally 恢复；断言 `returncode != 0`，stderr 包含当次标识或资源路径。测试主说明无链接，避免靠链接检查偶然拒绝。
+- [x] 运行 `python -B -m unittest discover -s tests -v` 并保存 RED 输出。Expected：七种遗漏被旧合同错误接受，引发新断言失败；其余行为保持，失败不是测试素材、异常或哈希损坏导致。
+- [x] 只增量扩展 `validate_bundle.py` 的 `REQUIRED_SKILL_FILES`，加入本标识的 YAML 与五参考。保留既有合同、根 `.git`/`.serena` 和 Python 缓存处理、嵌套未列文件拒绝规则，不扩大忽略范围。
+- [x] 重跑完整测试保存 GREEN 输出。Expected：二十六个测试方法通过，七种新遗漏正确拒绝，既有回归保留。
 - [ ] 同步两份插件清单为 1.7.0、十项描述，保持身份/来源/作者/图标与发现策略。更新 README、交接和验证：方法入口、任务内选择、七文件、真实预览、编辑可靠性、技术路线与实际限制；原九项与既有可信记录保持，不把文字探针、外部预览或源包当安装/Unity 验证。
 - [ ] 检查十项系统格式/YAML/简介/默认提示/引用；更新清单，运行 `python -B validate_bundle.py`、二十六方法、`git diff --check`。Expected：十项、六十四 Skill 文件；旧五十七文件与一百零五原素材保持，新十五原素材亦与冻结快照一致；完整性与回归通过。
 - [ ] 提交源包候选。Native 执行按规范仅在末尾做一次完整分支独立审阅，使用当时可用最有能力的审阅模型，提供真实 BASE..HEAD、设计/计划、五项 Review Focus、ledger 取舍和原始证据。重要问题修复并验证，轻微事项说明；不为每个实施任务增加新实现者或新审阅者。
@@ -136,4 +136,4 @@ EDITOR_UI_REFERENCES = (
 
 已按设计第 1–8 节逐项自检：Task 1 落实职责/入口/规模/协作，Task 2 核实可视化/约定保持/可靠编辑/小改，Task 3 落实完整性、版本与交付，Task 4 将宿主与远端状态独立取证。五项 Review Focus 均有明确测试，接口与文件名一致，没有把未知业务或真实 Unity 能力填成事实。
 
-执行方式沿用用户此前明确选择的 **Native**：本会话实现所有任务，独立上下文只用于行为验证，末尾一次完整分支审阅。当前计划待用户审阅，尚未编写新 Skill 或执行案例；计划确认后使用 `superpowers:executing-plans`，无需重新选择执行方式。
+执行方式沿用用户此前明确选择的 **Native**：本会话实现所有任务，独立上下文只用于行为验证，末尾一次完整分支审阅。用户已确认计划，正按 `superpowers:executing-plans` 执行；Task 1 行为与七文件完成，资源合同提前完成 RED/GREEN，后续验证与交付状态按复选框记录。

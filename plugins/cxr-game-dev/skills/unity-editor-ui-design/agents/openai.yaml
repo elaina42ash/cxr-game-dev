@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 编辑器界面设计与实现"
+  short_description: "面向策划工作设计 Unity Inspector 与编辑器窗口，以可视化方案沟通并按确认结果实现和验收"
+  default_prompt: "使用 $unity-editor-ui-design，帮我设计当前 Unity 编辑器界面，推荐适合使用者的布局与样式，先给可查看预览，再按确认结果实现和验收。"

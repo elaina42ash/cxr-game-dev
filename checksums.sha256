@@ -12,7 +12,7 @@ f7206fe5741986a2d016b3e245d052f50e1a3bbd81668d44da2bf6b83cb6eab8  docs/superpowe
 6670a1584b30a52109c8451d5374be5bd9cf01e4f249f41177ebd3016cab05dc  docs/superpowers/plans/2026-10-25-unity-item-feedback.md
 cd7267fbbdb58df50d5a3772b706cb953bc6b792ce57214b33facd2231471d9a  docs/superpowers/plans/2026-10-25-unity-ui-feedback.md
 597f887a1685a11df3f621638a44a81a26641e2fe495b7dec1de522a5ecf9e7e  docs/superpowers/plans/2026-10-25-unity-world-feedback.md
-6786001191f10c8a3d5d1125946d28c3f74e5e17a232513756d07d42983e33f2  docs/superpowers/plans/2026-10-26-unity-editor-ui-skill.md
+a59efb80fa54623a035ab2f7976bbc0b90fe7b4cbb37690e7e577e40106e0498  docs/superpowers/plans/2026-10-26-unity-editor-ui-skill.md
 73fb4902ff0de349994d7308b5d827529dcbc2b7f9a805a943dbf4700d76f34c  docs/superpowers/plans/2026-10-26-unity-game-presentation-skill.md
 65fe2f3731f715e2396ae7b5ff0354ea1cb34709c581fa9fe4f3e674e34a2aee  docs/superpowers/plans/2026-10-26-unity-ui-asset-generation-skill.md
 49fbdf5541568e90803cb22be770ab730e6c317081fe53acbb86247428b55c45  docs/superpowers/specs/2026-10-24-unity-project-guide-design.md
@@ -43,6 +43,13 @@ a6576d6dd55fceaa76b3f3d1711ac061e378419af70f74a9f8eaddf2e733c183  plugins/cxr-ga
 d9986a2dd0a7d235062649416d34b801d6536af31c31bc60eea1911befce3adc  plugins/cxr-game-dev/skills/unity-combat-feedback/references/interaction-lifecycle.md
 0de89ce3a2e9f54691687d80b8681a7f52fd459e5d2d22c83fc04ae65af14de8  plugins/cxr-game-dev/skills/unity-combat-feedback/references/review-and-validation.md
 d0aaf93aee7d9c4b5dfa967b8d2099fb90a397deaffdcd574515c5ae6181a972  plugins/cxr-game-dev/skills/unity-combat-feedback/references/unity-integration.md
+c2498afe05d7061d8f271fa6adac5f1506700b9148ca99c82c6f5274dea64fc5  plugins/cxr-game-dev/skills/unity-editor-ui-design/SKILL.md
+3ee91e82ef1488d4f9243d2f3d7fc5f41788f453e5cc45c50d266531daec78c3  plugins/cxr-game-dev/skills/unity-editor-ui-design/agents/openai.yaml
+6c11805457563927c6b44fc08250455bf2084d08e58a0ae9b39dde0791d1579c  plugins/cxr-game-dev/skills/unity-editor-ui-design/references/planner-centered-design.md
+08ba1e5e02393785dacf9ca7394e265cc2fc772f491a8646e526eec374b2ebbf  plugins/cxr-game-dev/skills/unity-editor-ui-design/references/reliable-editing.md
+1a443f4c42c42bcce236998469afb271514e9a88f8b1e3ef22a872269b696986  plugins/cxr-game-dev/skills/unity-editor-ui-design/references/review-and-validation.md
+5ede6ce1c77e5aa064e9cd98b858d652bc397a0913d0f8df727c87f3c8c00242  plugins/cxr-game-dev/skills/unity-editor-ui-design/references/unity-editor-integration.md
+c115b362ea9578a4e3f7df515b4850268b7786a8301cdff9213f6797e064528f  plugins/cxr-game-dev/skills/unity-editor-ui-design/references/visual-agreement.md
 652097abf175970e76fdac018fa7b6989f12874fb007f7265d3384e5467f1db5  plugins/cxr-game-dev/skills/unity-game-presentation/SKILL.md
 bf05d7a113d42385e63d51f753267e6213141dddd0ce4c08683ccc426409c23d  plugins/cxr-game-dev/skills/unity-game-presentation/agents/openai.yaml
 79be13c356ecaab29a7723e051a7e7905abbc3575772172fbc7ec3eb6754fefc  plugins/cxr-game-dev/skills/unity-game-presentation/references/presentation-design.md
@@ -204,5 +211,5 @@ bf865b9b452c33788ee2e81a0a3b9373374acaf3916793c7291f54787c3cf468  tests/fixtures
 9c23a2151f8503ad7e369b82914f8b55affc6547099487769fe486d9ad0e99d9  tests/fixtures/UIFeedback/UGUI/Packages/manifest.json
 b894626e3ea2591a55c40cf6c015dd7ecda4c5006ae6b5574e09f20a96aae508  tests/fixtures/UIFeedback/UGUI/ProjectSettings/ProjectVersion.txt
 5a29826f36a9e1cde44544903f8048a5b4de29604bb41cb59164cad0da97db2e  tests/fixtures/UIFeedback/UGUI/README.md
-dad3f6cccc0b0b13f930f6f28cb58c97b92ac3890bf3666996277a833e9b3ef7  tests/test_validate_bundle.py
-fe3e860c93b7e28ad2a2cbbce44e46aabbb070528c0d0ac5900b905703dbe362  validate_bundle.py
+a2a79cefbdee1ea74e9f9c9b0e2dff3dcccb3e25f184b7e6954dd191bffe122d  tests/test_validate_bundle.py
+87354dc0577d1585252b730ca8606fbbc14af7fe68989aaade014ee88cef728d  validate_bundle.py
