@@ -13,13 +13,14 @@ f7206fe5741986a2d016b3e245d052f50e1a3bbd81668d44da2bf6b83cb6eab8  docs/superpowe
 cd7267fbbdb58df50d5a3772b706cb953bc6b792ce57214b33facd2231471d9a  docs/superpowers/plans/2026-10-25-unity-ui-feedback.md
 597f887a1685a11df3f621638a44a81a26641e2fe495b7dec1de522a5ecf9e7e  docs/superpowers/plans/2026-10-25-unity-world-feedback.md
 73fb4902ff0de349994d7308b5d827529dcbc2b7f9a805a943dbf4700d76f34c  docs/superpowers/plans/2026-10-26-unity-game-presentation-skill.md
+edd496dd50bce52f65e930ba8d6b33fd358781ab638327cff61cbf5adb99ee56  docs/superpowers/plans/2026-10-26-unity-ui-asset-generation-skill.md
 49fbdf5541568e90803cb22be770ab730e6c317081fe53acbb86247428b55c45  docs/superpowers/specs/2026-10-24-unity-project-guide-design.md
 89b8cace2ad462463032fa6588d8a71394341af5503e55b1d81ad45bee99b663  docs/superpowers/specs/2026-10-25-game-engineering-mentor-refinement-design.md
 526a11df684202c54739bc51c90107cb39d75f70f5a8f40e49d514e53b687b3d  docs/superpowers/specs/2026-10-25-unity-gameplay-feedback-skills-design.md
 33b4fc7fd004e458fc7567cfbc9d9b5df284f2a36687419ce800136924dd0f11  docs/superpowers/specs/2026-10-25-unity-project-guide-refinement-design.md
 c2f6d2a3d9951f6f2decb0ad3881bb377cb60ad3b5974026a77a9c4c6979be53  docs/superpowers/specs/2026-10-25-unity-ui-feedback-design.md
 b87ac69567b59597eb2ffc46a5168306e74ad23b35bcb6853c98aa856348d132  docs/superpowers/specs/2026-10-26-unity-game-presentation-skill-design.md
-e50d84c808a872b8d16cd8f71674fd732f54e1d9d13f8cf1908375c403a88255  docs/superpowers/specs/2026-10-26-unity-ui-asset-generation-skill-design.md
+f55ed9f8392d1af2c0d9bbfc327eb8b54e2bb8b60413a8398b001167314cc6b4  docs/superpowers/specs/2026-10-26-unity-ui-asset-generation-skill-design.md
 3efc1baeb5f87f400939c2985bc9faa7b57f75fb4a4ed789060ee54033dea60c  plugins/cxr-game-dev/.codex-plugin/plugin.json
 3199cbdc23f1f21b852ba4fa969ab56c0f94711dab0da70ed9131ef4272d7e9c  plugins/cxr-game-dev/assets/composer-icon.svg
 9d7592ecfd04c7582a5183360cade1912f0c233fb1a773bb7e67beaf8effb3be  plugins/cxr-game-dev/assets/logo.svg
