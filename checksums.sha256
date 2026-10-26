@@ -19,6 +19,7 @@ cd7267fbbdb58df50d5a3772b706cb953bc6b792ce57214b33facd2231471d9a  docs/superpowe
 33b4fc7fd004e458fc7567cfbc9d9b5df284f2a36687419ce800136924dd0f11  docs/superpowers/specs/2026-10-25-unity-project-guide-refinement-design.md
 c2f6d2a3d9951f6f2decb0ad3881bb377cb60ad3b5974026a77a9c4c6979be53  docs/superpowers/specs/2026-10-25-unity-ui-feedback-design.md
 b87ac69567b59597eb2ffc46a5168306e74ad23b35bcb6853c98aa856348d132  docs/superpowers/specs/2026-10-26-unity-game-presentation-skill-design.md
+e50d84c808a872b8d16cd8f71674fd732f54e1d9d13f8cf1908375c403a88255  docs/superpowers/specs/2026-10-26-unity-ui-asset-generation-skill-design.md
 3efc1baeb5f87f400939c2985bc9faa7b57f75fb4a4ed789060ee54033dea60c  plugins/cxr-game-dev/.codex-plugin/plugin.json
 3199cbdc23f1f21b852ba4fa969ab56c0f94711dab0da70ed9131ef4272d7e9c  plugins/cxr-game-dev/assets/composer-icon.svg
 9d7592ecfd04c7582a5183360cade1912f0c233fb1a773bb7e67beaf8effb3be  plugins/cxr-game-dev/assets/logo.svg
