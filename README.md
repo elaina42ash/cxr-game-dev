@@ -1,5 +1,11 @@
 # CXR Game Dev 1.7.0
 
+## 下载与发布
+
+本仓库保留开发测试、示例和设计资料。普通安装请下载 GitHub Release 附件中的 `cxr-game-dev-<版本>.zip`，不要把 GitHub 自动生成的 Source code ZIP 当作精简安装包。精简包不包含测试或开发验证工具，但完整保留 Skills 引用的资源。
+
+开发者在仓库根目录运行 `python build_release.py` 可生成 `dist/` 下的精简包；发布步骤、验证边界和自动化说明见 [发布说明](docs/RELEASING.md)。下文关于完整包和 `CODEX_HANDOFF.md` 的交接流程用于开发源码包，精简包使用其自己的安装 README。
+
 个人游戏开发技能套件，当前包含十个完整、独立的 Skill：
 
 | Skill | 用途 |

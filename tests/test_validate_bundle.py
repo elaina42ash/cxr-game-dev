@@ -490,6 +490,17 @@ class BundleValidationTests(unittest.TestCase):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_root_dist_output_is_outside_development_integrity(self):
+        self.write("dist/cxr-game-dev.zip", b"generated archive\n")
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_nested_dist_remains_part_of_plugin_integrity(self):
+        self.write(GUIDE + "dist/unlisted.txt", b"not a root build artifact\n")
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unlisted", result.stderr)
+
     def test_nested_git_file_cannot_hide_unlisted_content(self):
         self.write(FEEDBACK + ".git", b"unexpected plugin content\n")
         result = self.validate()

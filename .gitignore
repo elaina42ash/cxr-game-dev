@@ -1,6 +1,7 @@
 # Python-generated files
 __pycache__/
 *.py[cod]
+/dist/
 
 # Local secrets and per-machine working data
 .env
