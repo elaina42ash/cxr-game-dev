@@ -84,7 +84,7 @@ def inventory(root):
             require(not (directory / name).is_symlink(),
                     "Symlink is not allowed: {}".format(directory / name))
         dirs[:] = sorted(name for name in dirs if name not in EXCLUDED_DIRS
-                         and not (directory == root and name == ".serena"))
+                         and not (directory == root and name in {".serena", "dist"}))
         for name in sorted(files):
             if directory == root and name == ".git":
                 continue  # A linked worktree stores root Git metadata in a file.
@@ -130,8 +130,10 @@ def check_links(skill_dir, plugin_root):
             require(target.exists(), "Missing local Markdown target in {}: {}".format(markdown, destination))
 
 
-def check_structure(root, files):
-    for filename in ("README.md", "CODEX_HANDOFF.md", "VALIDATION.md", "validate_bundle.py"):
+def check_structure(root, files, *, release=False):
+    required = ("README.md",) if release else (
+        "README.md", "CODEX_HANDOFF.md", "VALIDATION.md", "validate_bundle.py")
+    for filename in required:
         require(filename in files, "Missing bundle file: {}".format(filename))
     plugin_root = root / "plugins" / PLUGIN
     portable = read_json(plugin_root / "plugin.json")
