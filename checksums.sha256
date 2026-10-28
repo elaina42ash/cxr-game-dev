@@ -19,7 +19,7 @@ e62b7fe0143d502eac47e302bbf4cf040a13c0df1ffb71d7ec7903dbfd1db5cb  docs/superpowe
 73fb4902ff0de349994d7308b5d827529dcbc2b7f9a805a943dbf4700d76f34c  docs/superpowers/plans/2026-10-26-unity-game-presentation-skill.md
 65fe2f3731f715e2396ae7b5ff0354ea1cb34709c581fa9fe4f3e674e34a2aee  docs/superpowers/plans/2026-10-26-unity-ui-asset-generation-skill.md
 313705355baae910351bee747b6750114802ed8451cdc042c652f18275b2d511  docs/superpowers/plans/2026-10-27-slim-release.md
-b2887d7a8fc415c1ff9fd6434d2f85f14cf285b9dd6a14e79d8712ac3f1163cd  docs/superpowers/plans/2026-10-28-game-design-mentor.md
+ed90a44bde06c476acfcd5679dc427d7c9ad699e5986bc16026ba08ee74936e4  docs/superpowers/plans/2026-10-28-game-design-mentor.md
 49fbdf5541568e90803cb22be770ab730e6c317081fe53acbb86247428b55c45  docs/superpowers/specs/2026-10-24-unity-project-guide-design.md
 89b8cace2ad462463032fa6588d8a71394341af5503e55b1d81ad45bee99b663  docs/superpowers/specs/2026-10-25-game-engineering-mentor-refinement-design.md
 526a11df684202c54739bc51c90107cb39d75f70f5a8f40e49d514e53b687b3d  docs/superpowers/specs/2026-10-25-unity-gameplay-feedback-skills-design.md
@@ -34,6 +34,15 @@ a02c5c3dc75ff3ba50498c351884689390dc802ca5430b965da8e2d5a46340a6  docs/superpowe
 3199cbdc23f1f21b852ba4fa969ab56c0f94711dab0da70ed9131ef4272d7e9c  plugins/cxr-game-dev/assets/composer-icon.svg
 9d7592ecfd04c7582a5183360cade1912f0c233fb1a773bb7e67beaf8effb3be  plugins/cxr-game-dev/assets/logo.svg
 20663d8e0a3688d6bcb96102592dced16ffba63ca9eadaa00bf0674cd246ecc9  plugins/cxr-game-dev/plugin.json
+4cd7eee7c53fab6dd2d18bf27947892bcdbf3c82fb58a11774ef76fd4bd6d612  plugins/cxr-game-dev/skills/game-design-mentor/SKILL.md
+cc9438912dc2e77243ae5667107348a74d71bc155056cb343efa1fde8875f66a  plugins/cxr-game-dev/skills/game-design-mentor/agents/openai.yaml
+2fd22d5a5be1fe697bf2020077f0cc8b1dd2b57a000ccfee3c9c53b785e4ebf2  plugins/cxr-game-dev/skills/game-design-mentor/references/content-and-player-journey.md
+cabad35a1b58c0ac8979618a66098b5d1e9c87e35d1ad77dad2e57a3483b07f0  plugins/cxr-game-dev/skills/game-design-mentor/references/design-documentation.md
+99698c6e82378f2566e281e26ac24b42bd56cdaae63bb607cf377369275bcd88  plugins/cxr-game-dev/skills/game-design-mentor/references/direction-and-concept.md
+4ec21ac3da545ffcc40b26c62a89d2bf5e6fc2be1a9ba0e8b8be9e8d697079f9  plugins/cxr-game-dev/skills/game-design-mentor/references/gameplay-and-player-experience.md
+3159f78f32f098293aac61c5507c653f2446af697df285b19bb24e73dc5ba406  plugins/cxr-game-dev/skills/game-design-mentor/references/prototype-and-playtest.md
+1b8e4c70ed4cb50777f12c7bbeb9ea22c676159be13a0584cba928bcc0dbe43b  plugins/cxr-game-dev/skills/game-design-mentor/references/systems-and-balance.md
+caf1c56bfd2ed31a610729af0ff8cffdaf5e754b366df4e62612f426bfd44649  plugins/cxr-game-dev/skills/game-design-mentor/references/theory-and-teaching.md
 54fab0c8f429fbea0e589ab29c6bdf50ccb601452af803117504edb8891e746e  plugins/cxr-game-dev/skills/game-engineering-mentor/SKILL.md
 ac2311fd5aa7475db6029303d406257622782a6315ccdb74fcd8b2b98f2fb70f  plugins/cxr-game-dev/skills/game-engineering-mentor/agents/openai.yaml
 d5756137c11e676f47a820401bcea0f60297314b80ce4d0edc73c0c46bcb289b  plugins/cxr-game-dev/skills/game-engineering-mentor/references/engine-integration.md
@@ -224,7 +233,7 @@ bf865b9b452c33788ee2e81a0a3b9373374acaf3916793c7291f54787c3cf468  tests/fixtures
 9c23a2151f8503ad7e369b82914f8b55affc6547099487769fe486d9ad0e99d9  tests/fixtures/UIFeedback/UGUI/Packages/manifest.json
 b894626e3ea2591a55c40cf6c015dd7ecda4c5006ae6b5574e09f20a96aae508  tests/fixtures/UIFeedback/UGUI/ProjectSettings/ProjectVersion.txt
 5a29826f36a9e1cde44544903f8048a5b4de29604bb41cb59164cad0da97db2e  tests/fixtures/UIFeedback/UGUI/README.md
-7709d7170451dfcf4db03f2208643de0a21e19ae234547d45c471350bec56f4d  tests/test_release.py
+a8ea2e56281ab31e6dc4a477c2f52042b81fdd9cd727c06388ba1cfda7c57884  tests/test_release.py
 5781a599a65b724e2c3072523f70749784047e3afc6c27848b12d07608f79a93  tests/test_validate_bundle.py
 5d938088ccd58383bb95636c4c541e72f6e1d7d03b6571fce383be6b36298289  validate_bundle.py
 c587eff5954c2a03690b6189319a5c7240b09f80ea55b14ed7f3118122aa683a  validate_release.py
