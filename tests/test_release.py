@@ -10,6 +10,14 @@ import unittest
 import zipfile
 
 SOURCE = Path(__file__).resolve().parents[1]
+GAME_DESIGN_PATH = Path('plugins/cxr-game-dev/skills/game-design-mentor')
+GAME_DESIGN_RESOURCES = (
+    'SKILL.md', 'agents/openai.yaml',
+    'references/direction-and-concept.md', 'references/gameplay-and-player-experience.md',
+    'references/systems-and-balance.md', 'references/content-and-player-journey.md',
+    'references/theory-and-teaching.md', 'references/prototype-and-playtest.md',
+    'references/design-documentation.md',
+)
 
 
 class ReleaseTests(unittest.TestCase):
@@ -99,6 +107,49 @@ class ReleaseTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('Tag version does not match', result.stderr)
         self.assertFalse(list(self.output.glob('*.zip')))
+
+    def test_game_design_resource_omissions_prevent_release(self):
+        for index, resource in enumerate(GAME_DESIGN_RESOURCES):
+            with self.subTest(resource=resource):
+                path = self.root / GAME_DESIGN_PATH / resource
+                original = path.read_bytes()
+                case_output = self.output / 'missing-{}'.format(index)
+                path.unlink()
+                try:
+                    result = self.build('--output-dir', str(case_output))
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn(resource, result.stderr)
+                    self.assertFalse(list(case_output.glob('*.zip')))
+                finally:
+                    path.write_bytes(original)
+
+    def test_rehashed_release_cannot_omit_game_design_or_resources(self):
+        valid_root = self.unpack()
+        for index, resource in enumerate((None, *GAME_DESIGN_RESOURCES)):
+            with self.subTest(resource=resource):
+                root = Path(self.temp.name) / 'damaged-{}'.format(index)
+                shutil.copytree(valid_root, root)
+                target = root / GAME_DESIGN_PATH
+                if resource is not None:
+                    target = target / resource
+                target.resolve().relative_to(root.resolve())
+                if resource is None:
+                    shutil.rmtree(target)
+                else:
+                    target.unlink()
+                entries = []
+                for path in sorted(root.rglob('*')):
+                    if path.is_file() and path.name != 'checksums.sha256':
+                        entries.append('{}  {}\n'.format(
+                            hashlib.sha256(path.read_bytes()).hexdigest(),
+                            path.relative_to(root).as_posix(),
+                        ))
+                (root / 'checksums.sha256').write_text(
+                    ''.join(entries), encoding='utf-8', newline='\n'
+                )
+                result = self.validate(root)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(resource or 'game-design-mentor', result.stderr)
 
     def test_tampered_release_is_rejected(self):
         root = self.unpack()

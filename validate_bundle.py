@@ -49,6 +49,12 @@ REQUIRED_SKILL_FILES = {
         "references/visual-agreement.md", "references/unity-editor-integration.md",
         "references/reliable-editing.md", "references/review-and-validation.md",
     ),
+    "game-design-mentor": (
+        "SKILL.md", "agents/openai.yaml", "references/direction-and-concept.md",
+        "references/gameplay-and-player-experience.md", "references/systems-and-balance.md",
+        "references/content-and-player-journey.md", "references/theory-and-teaching.md",
+        "references/prototype-and-playtest.md", "references/design-documentation.md",
+    ),
 }
 EXCLUDED_DIRS = {".git", "__pycache__"}
 CHECKSUM_FILE = "checksums.sha256"

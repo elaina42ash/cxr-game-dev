@@ -88,6 +88,14 @@ EDITOR_UI_REFERENCES = (
     "references/review-and-validation.md",
 )
 
+GAME_DESIGN_SKILL = "game-design-mentor"
+GAME_DESIGN_REFERENCES = (
+    "references/direction-and-concept.md", "references/gameplay-and-player-experience.md",
+    "references/systems-and-balance.md", "references/content-and-player-journey.md",
+    "references/theory-and-teaching.md", "references/prototype-and-playtest.md",
+    "references/design-documentation.md",
+)
+
 
 def gameplay_files(skill_id):
     prefix = "plugins/cxr-game-dev/skills/{}/".format(skill_id)
@@ -165,6 +173,25 @@ def editor_ui_files() -> dict[str, str]:
     return {prefix + name: text for name, text in files.items()}
 
 
+def game_design_files() -> dict[str, str]:
+    prefix = "plugins/cxr-game-dev/skills/{}/".format(GAME_DESIGN_SKILL)
+    files = {
+        "SKILL.md": (
+            "---\nname: {}\n".format(GAME_DESIGN_SKILL)
+            + "description: Use when explicitly requesting game design guidance.\n---\n"
+            + "Use the current design goal and actual evidence.\n"
+        ),
+        "agents/openai.yaml": (
+            'interface:\n  display_name: "Game Design Mentor"\n'
+            '  short_description: "Explore game concepts and teach applied design theory"\n'
+            '  default_prompt: "Use $game-design-mentor for this game design task."\n'
+        ),
+        **{name: "# Reference\nUse actual design choices, assumptions and evidence.\n"
+           for name in GAME_DESIGN_REFERENCES},
+    }
+    return {prefix + name: text for name, text in files.items()}
+
+
 class BundleValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="cxr-bundle-test-")
@@ -184,6 +211,8 @@ class BundleValidationTests(unittest.TestCase):
         for name, text in ui_asset_files().items():
             self.write(name, text.encode("utf-8"))
         for name, text in editor_ui_files().items():
+            self.write(name, text.encode("utf-8"))
+        for name, text in game_design_files().items():
             self.write(name, text.encode("utf-8"))
         self.checksums()
 
@@ -211,10 +240,46 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_ten_skill_bundle_is_accepted(self):
+    def test_complete_eleven_skill_bundle_is_accepted(self):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("10 Skill(s)", result.stdout)
+        self.assertIn("11 Skill(s)", result.stdout)
+
+    def test_delivered_game_design_cannot_be_omitted(self):
+        files = game_design_files()
+        directory = self.root / "plugins/cxr-game-dev/skills" / GAME_DESIGN_SKILL
+        directory.resolve().relative_to(self.root.resolve())
+        for name in files:
+            (self.root / name).unlink()
+        for path in sorted(directory.rglob("*"), reverse=True):
+            if path.is_dir():
+                path.rmdir()
+        directory.rmdir()
+        self.checksums()
+        try:
+            result = self.validate()
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn(GAME_DESIGN_SKILL, result.stderr)
+        finally:
+            for name, text in files.items():
+                self.write(name, text.encode("utf-8"))
+            self.checksums()
+
+    def test_delivered_game_design_requires_each_declared_file(self):
+        prefix = "plugins/cxr-game-dev/skills/{}/".format(GAME_DESIGN_SKILL)
+        for name in game_design_files():
+            with self.subTest(resource=name):
+                path = self.root / name
+                original = path.read_bytes()
+                path.unlink()
+                self.checksums()
+                try:
+                    result = self.validate()
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn(name.removeprefix(prefix), result.stderr)
+                finally:
+                    self.write(name, original)
+                    self.checksums()
 
     def test_delivered_editor_ui_cannot_be_omitted(self):
         files = editor_ui_files()

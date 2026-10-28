@@ -123,15 +123,15 @@ self.assertIn(expected_missing, result.stderr)
 
 构建遗漏模式在各自独立输出目录 `case_output: Path` 下额外断言 `self.assertFalse(list(case_output.glob("*.zip")))`。归档目录统一放在 Task 1 记录根：候选为 `packages/candidate/`，候选解压目录为 `packages/candidate-unpacked/`，最终精简包为 `packages/final/`；最终源码 ZIP 为 `exports/cxr-game-dev-1.8.0-source.zip`，导出根前缀为 `cxr-game-dev-1.8.0-source/`。源码和最终精简包分别解压到 `exports/source/`、`packages/final-unpacked/`，使用各自实际嵌套根验证。
 
-- [ ] 增量扩展合成包 setUp 写入九文件，将正例改名为 `test_complete_eleven_skill_bundle_is_accepted`，断言真实 CLI `returncode == 0` 且 stdout 含 `11 Skill(s)`；保留原二十八方法中其余覆盖。
-- [ ] 新增 `test_delivered_game_design_cannot_be_omitted` 和 `test_delivered_game_design_requires_each_declared_file`。分别移除整项，以及 SKILL.md、YAML 和七参考，每次重算清单并恢复输入；断言 CLI 非零且 stderr 定位标识/缺件路径。删除目录前核实绝对目标在自建临时包内，不触及源目录。
-- [ ] 新增发布方法 `test_game_design_resource_omissions_prevent_release`：从实际九文件逐项缺件构建，断言构建失败且不产生该次 ZIP；finally 恢复原始输入。保留当前 fixture 版本固定 1.7.0 的独立策略，不随生产版本批量替换断言。
-- [ ] 新增 `test_rehashed_release_cannot_omit_game_design_or_resources`：先解压一个有效包，为整项及九文件分别建立独立副本，删除后按实际剩余交付文件重算清单，再调用真实 `validate_release.py`，断言非零并定位缺件。各副本使用独立路径，不覆盖已存在 ZIP；删除目录前核实目标处于本次自建副本内。
-- [ ] 在修改生产合同前运行完整回归保存资源合同 RED。Expected：旧代码会接受整项、UI 元数据或无链接参考的若干遗漏；精简包存在对应的漏件验收失败。主说明缺失和实际 Markdown 链接已能拒绝的遗漏保留正确结果，不能谎称每种遗漏都曾 RED。
-- [ ] 只增量扩展 `REQUIRED_SKILL_FILES`，登记新项全部九文件；保持旧合同、清单覆盖与目录排除规则。重跑源包与发布测试至 GREEN：十一项正例通过，整项及九类文件遗漏即使重算哈希也拒绝，缺件构建不产出 ZIP。
-- [ ] 同步两份生产插件清单为 1.8.0、十一项介绍；保持身份、作者、图标、来源与其他 Skill。更新源码/精简包说明：明确设计或点名入口、默认深入理论、没有概念的引导、先问 GDD、用户选择验证时机、Unity 默认落地及证据边界；保留旧项介绍和可信历史记录。未安装/未运行的状态如实保留。
-- [ ] 运行系统新项格式检查、`python -B validate_bundle.py`、`python -B -m unittest discover -s tests -v` 和 `git diff --check`。Expected：十一项、73 个 Skill 文件；基线 39 方法加四个有意义的新方法为 43，若真实缺陷需额外测试则据实更新记录；旧 64/120 与新五输入冻结快照一致。
-- [ ] 在当前记录根下建立上述候选目录，用 `python -B build_release.py --output-dir <记录根>/packages/candidate --expected-version 1.8.0` 构建实际精简 ZIP，解压到约定的候选目录，用开发侧 `python -B validate_release.py --root <记录根>/packages/candidate-unpacked/cxr-game-dev-1.8.0` 独立核验。Expected：十一项、全部九文件与源字节一致，仅交付允许文件；不包含测试、设计、验证工具或 QA 记录。
+- [x] 增量扩展合成包 setUp 写入九文件，将正例改名为 `test_complete_eleven_skill_bundle_is_accepted`，断言真实 CLI `returncode == 0` 且 stdout 含 `11 Skill(s)`；保留原二十八方法中其余覆盖。
+- [x] 新增 `test_delivered_game_design_cannot_be_omitted` 和 `test_delivered_game_design_requires_each_declared_file`。分别移除整项，以及 SKILL.md、YAML 和七参考，每次重算清单并恢复输入；断言 CLI 非零且 stderr 定位标识/缺件路径。删除目录前核实绝对目标在自建临时包内，不触及源目录。
+- [x] 新增发布方法 `test_game_design_resource_omissions_prevent_release`：从实际九文件逐项缺件构建，断言构建失败且不产生该次 ZIP；finally 恢复原始输入。保留当前 fixture 版本固定 1.7.0 的独立策略，不随生产版本批量替换断言。
+- [x] 新增 `test_rehashed_release_cannot_omit_game_design_or_resources`：先解压一个有效包，为整项及九文件分别建立独立副本，删除后按实际剩余交付文件重算清单，再调用真实 `validate_release.py`，断言非零并定位缺件。各副本使用独立路径，不覆盖已存在 ZIP；删除目录前核实目标处于本次自建副本内。
+- [x] 在修改生产合同前运行完整回归保存资源合同 RED。Expected：旧代码会接受整项、UI 元数据或无链接参考的若干遗漏；精简包存在对应的漏件验收失败。主说明缺失和实际 Markdown 链接已能拒绝的遗漏保留正确结果，不能谎称每种遗漏都曾 RED。
+- [x] 只增量扩展 `REQUIRED_SKILL_FILES`，登记新项全部九文件；保持旧合同、清单覆盖与目录排除规则。重跑源包与发布测试至 GREEN：十一项正例通过，整项及九类文件遗漏即使重算哈希也拒绝，缺件构建不产出 ZIP。
+- [x] 同步两份生产插件清单为 1.8.0、十一项介绍；保持身份、作者、图标、来源与其他 Skill。更新源码/精简包说明：明确设计或点名入口、默认深入理论、没有概念的引导、先问 GDD、用户选择验证时机、Unity 默认落地及证据边界；保留旧项介绍和可信历史记录。未安装/未运行的状态如实保留。
+- [x] 运行系统新项格式检查、`python -B validate_bundle.py`、`python -B -m unittest discover -s tests -v` 和 `git diff --check`。Expected：十一项、73 个 Skill 文件；基线 39 方法加四个有意义的新方法为 43，若真实缺陷需额外测试则据实更新记录；旧 64/120 与新五输入冻结快照一致。
+- [x] 在当前记录根下建立上述候选目录，用 `python -B build_release.py --output-dir <记录根>/packages/candidate --expected-version 1.8.0` 构建实际精简 ZIP，解压到约定的候选目录，用开发侧 `python -B validate_release.py --root <记录根>/packages/candidate-unpacked/cxr-game-dev-1.8.0` 独立核验。Expected：十一项、全部九文件与源字节一致，仅交付允许文件；不包含测试、设计、验证工具或 QA 记录。
 - [ ] 提交已验证源候选。Native 末尾做一次完整分支独立审阅，使用当时可用最有能力模型；提供真实分支基线到候选 HEAD、已批准设计/计划、五项 Review Focus、实际原始证据和已知限制。修复重要问题并验证受影响层级；不增加逐任务实现/审阅或把静态审阅当行为实测。
 - [ ] 将已完成进度与必要清单更新后提交最终源码，从干净最终 HEAD 通过 Git 导出源码 ZIP 并解压。实际复验导出文件字节、完整性和完整回归，再从该导出源构建最终 `cxr-game-dev-1.8.0.zip`，解压独立校验并核对全部插件文件。外部记录最终提交、ZIP SHA-256 与结果，避免为记录归档结果再改已归档清单。
 - [ ] 提交本地最终结果，工作树干净；交付源码 ZIP、精简安装 ZIP、源目录、验证记录和实际调用示例。说明已验证层级与剩余限制，不把源码行为测试写成新会话发现、已安装启用或真人试玩成功。
