@@ -18,6 +18,14 @@ GAME_DESIGN_RESOURCES = (
     'references/theory-and-teaching.md', 'references/prototype-and-playtest.md',
     'references/design-documentation.md',
 )
+ART_DIRECTION_PATH = Path('plugins/cxr-game-dev/skills/unity-art-direction')
+ART_DIRECTION_RESOURCES = (
+    'SKILL.md', 'agents/openai.yaml',
+    'references/direction-and-references.md', 'references/visual-language.md',
+    'references/domain-planning.md', 'references/concept-previews.md',
+    'references/theory-and-teaching.md', 'references/production-feasibility.md',
+    'references/planning-documentation.md',
+)
 
 
 class ReleaseTests(unittest.TestCase):
@@ -150,6 +158,49 @@ class ReleaseTests(unittest.TestCase):
                 result = self.validate(root)
                 self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn(resource or 'game-design-mentor', result.stderr)
+
+    def test_art_direction_resource_omissions_prevent_release(self):
+        for index, resource in enumerate(ART_DIRECTION_RESOURCES):
+            with self.subTest(resource=resource):
+                path = self.root / ART_DIRECTION_PATH / resource
+                original = path.read_bytes()
+                case_output = self.output / 'missing-art-{}'.format(index)
+                path.unlink()
+                try:
+                    result = self.build('--output-dir', str(case_output))
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn(resource, result.stderr)
+                    self.assertFalse(list(case_output.glob('*.zip')))
+                finally:
+                    path.write_bytes(original)
+
+    def test_rehashed_release_cannot_omit_art_direction_or_resources(self):
+        valid_root = self.unpack()
+        for index, resource in enumerate((None, *ART_DIRECTION_RESOURCES)):
+            with self.subTest(resource=resource):
+                root = Path(self.temp.name) / 'damaged-art-{}'.format(index)
+                shutil.copytree(valid_root, root)
+                target = root / ART_DIRECTION_PATH
+                if resource is not None:
+                    target = target / resource
+                target.resolve().relative_to(root.resolve())
+                if resource is None:
+                    shutil.rmtree(target)
+                else:
+                    target.unlink()
+                entries = []
+                for path in sorted(root.rglob('*')):
+                    if path.is_file() and path.name != 'checksums.sha256':
+                        entries.append('{}  {}\n'.format(
+                            hashlib.sha256(path.read_bytes()).hexdigest(),
+                            path.relative_to(root).as_posix(),
+                        ))
+                (root / 'checksums.sha256').write_text(
+                    ''.join(entries), encoding='utf-8', newline='\n'
+                )
+                result = self.validate(root)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(resource or 'unity-art-direction', result.stderr)
 
     def test_tampered_release_is_rejected(self):
         root = self.unpack()

@@ -57,11 +57,11 @@
 **Files:** 增量修改validate_bundle.py、tests/test_validate_bundle.py、tests/test_release.py；双清单、源码/安装README、CODEX_HANDOFF.md、VALIDATION.md、checksums.sha256。
 **Interfaces:** 消费九文件资源集合与Task1/2证据。产出47项回归、1.9.0完整源码、精简包和最终review证据。
 
-- [ ] 新增art_direction_files() -> dict[str,str]合成资源helper，主说明不含本地引用；新增整项和逐件遗漏两方法。为release增加缺件构建、重算哈希后的整项/逐件遗漏两方法。
-- [ ] 注册新资源前先运行，Expected: 观察到旧合同错误接受造成的断言失败；原已拒绝的主说明/链接遗漏不谎称RED。
-- [ ] 仅增量登记9个必需资源并同步12项fixture/count。Expected: 47测试方法全部通过，缺件构建不生成ZIP，重算哈希不能隐藏遗漏；release fixture版本仍独立固定1.7.0。
-- [ ] 生产双清单更新1.9.0和介绍，更新README、release/README、交接、验证，保留旧历史范围；更新源哈希。Expected: 身份/来源/图标/排除项不变，12项82个Skill文件齐全。
-- [ ] python -m unittest discover -s tests -v；python validate_bundle.py；python build_release.py --output-dir <包外新目录>；解压并运行validate_release.py --root <实际目录>。Expected: 全通过，安装包不含QA/开发资料，插件每字节与源码一致。
+- [x] 新增art_direction_files() -> dict[str,str]合成资源helper，主说明不含本地引用；新增整项和逐件遗漏两方法。为release增加缺件构建、重算哈希后的整项/逐件遗漏两方法。
+- [x] 注册新资源前先运行，Expected: 观察到旧合同错误接受造成的断言失败；原已拒绝的主说明/链接遗漏不谎称RED。
+- [x] 仅增量登记9个必需资源并同步12项fixture/count。Expected: 47测试方法全部通过，缺件构建不生成ZIP，重算哈希不能隐藏遗漏；release fixture版本仍独立固定1.7.0。
+- [x] 生产双清单更新1.9.0和介绍，更新README、release/README、交接、验证，保留旧历史范围；更新源哈希。Expected: 身份/来源/图标/排除项不变，12项82个Skill文件齐全。
+- [x] python -m unittest discover -s tests -v；python validate_bundle.py；python build_release.py --output-dir <包外新目录>；解压并运行validate_release.py --root <实际目录>。Expected: 全通过，安装包不含QA/开发资料，插件每字节与源码一致。
 - [ ] 提交候选，打包BASE..HEAD审阅材料、Spec、Plan、Review Focus及台账裁定。只派一次最强可用模型独立完整review；重要问题一轮TDD修复+全suite，Minor记录不混作裁定。
 - [ ] 干净源码导出、源码复验、最终精简包复建与解压复验，记录ZIP SHA256与实际文件集合；旧73/125和冻结新fixture保持。
 - [ ] 保存完整结果、裁定和Minor；归档台账后只清理本计划scratch。交付源码/精简包/使用示例，安装与推送另按请求执行。

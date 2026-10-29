@@ -96,6 +96,14 @@ GAME_DESIGN_REFERENCES = (
     "references/design-documentation.md",
 )
 
+ART_DIRECTION_SKILL = "unity-art-direction"
+ART_DIRECTION_REFERENCES = (
+    "references/direction-and-references.md", "references/visual-language.md",
+    "references/domain-planning.md", "references/concept-previews.md",
+    "references/theory-and-teaching.md", "references/production-feasibility.md",
+    "references/planning-documentation.md",
+)
+
 
 def gameplay_files(skill_id):
     prefix = "plugins/cxr-game-dev/skills/{}/".format(skill_id)
@@ -192,6 +200,25 @@ def game_design_files() -> dict[str, str]:
     return {prefix + name: text for name, text in files.items()}
 
 
+def art_direction_files() -> dict[str, str]:
+    prefix = "plugins/cxr-game-dev/skills/{}/".format(ART_DIRECTION_SKILL)
+    files = {
+        "SKILL.md": (
+            "---\nname: {}\n".format(ART_DIRECTION_SKILL)
+            + "description: Use when planning a Unity game's visual direction.\n---\n"
+            + "Use the current planning choices and actual visual evidence.\n"
+        ),
+        "agents/openai.yaml": (
+            'interface:\n  display_name: "Unity Art Direction"\n'
+            '  short_description: "Plan Unity game visuals with applied art teaching"\n'
+            '  default_prompt: "Use $unity-art-direction for this visual planning task."\n'
+        ),
+        **{name: "# Reference\nUse actual visual evidence and current choices.\n"
+           for name in ART_DIRECTION_REFERENCES},
+    }
+    return {prefix + name: text for name, text in files.items()}
+
+
 class BundleValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="cxr-bundle-test-")
@@ -213,6 +240,8 @@ class BundleValidationTests(unittest.TestCase):
         for name, text in editor_ui_files().items():
             self.write(name, text.encode("utf-8"))
         for name, text in game_design_files().items():
+            self.write(name, text.encode("utf-8"))
+        for name, text in art_direction_files().items():
             self.write(name, text.encode("utf-8"))
         self.checksums()
 
@@ -240,10 +269,41 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_eleven_skill_bundle_is_accepted(self):
+    def test_complete_twelve_skill_bundle_is_accepted(self):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("11 Skill(s)", result.stdout)
+        self.assertIn("12 Skill(s)", result.stdout)
+
+    def test_delivered_art_direction_cannot_be_omitted(self):
+        files = art_direction_files()
+        directory = self.root / "plugins/cxr-game-dev/skills" / ART_DIRECTION_SKILL
+        directory.resolve().relative_to(self.root.resolve())
+        for name in files:
+            (self.root / name).unlink()
+        for path in sorted(directory.rglob("*"), reverse=True):
+            if path.is_dir():
+                path.rmdir()
+        directory.rmdir()
+        self.checksums()
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(ART_DIRECTION_SKILL, result.stderr)
+
+    def test_delivered_art_direction_requires_each_declared_file(self):
+        prefix = "plugins/cxr-game-dev/skills/{}/".format(ART_DIRECTION_SKILL)
+        for name in art_direction_files():
+            with self.subTest(resource=name):
+                path = self.root / name
+                original = path.read_bytes()
+                path.unlink()
+                self.checksums()
+                try:
+                    result = self.validate()
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn(name.removeprefix(prefix), result.stderr)
+                finally:
+                    self.write(name, original)
+                    self.checksums()
 
     def test_delivered_game_design_cannot_be_omitted(self):
         files = game_design_files()
