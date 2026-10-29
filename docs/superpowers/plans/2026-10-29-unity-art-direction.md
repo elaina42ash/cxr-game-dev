@@ -62,6 +62,8 @@
 - [x] 仅增量登记9个必需资源并同步12项fixture/count。Expected: 47测试方法全部通过，缺件构建不生成ZIP，重算哈希不能隐藏遗漏；release fixture版本仍独立固定1.7.0。
 - [x] 生产双清单更新1.9.0和介绍，更新README、release/README、交接、验证，保留旧历史范围；更新源哈希。Expected: 身份/来源/图标/排除项不变，12项82个Skill文件齐全。
 - [x] python -m unittest discover -s tests -v；python validate_bundle.py；python build_release.py --output-dir <包外新目录>；解压并运行validate_release.py --root <实际目录>。Expected: 全通过，安装包不含QA/开发资料，插件每字节与源码一致。
-- [ ] 提交候选，打包BASE..HEAD审阅材料、Spec、Plan、Review Focus及台账裁定。只派一次最强可用模型独立完整review；重要问题一轮TDD修复+全suite，Minor记录不混作裁定。
+- [x] 提交候选，打包BASE..HEAD审阅材料、Spec、Plan、Review Focus及台账裁定。只派一次最强可用模型独立完整review；重要问题一轮TDD修复+全suite，Minor记录不混作裁定。
+> 以下两项在源码封存后执行，实际完成状态、最终归档哈希与清理记录写入包外 RESULTS.md 和 Native 台账，不回写已封存源码。
+
 - [ ] 干净源码导出、源码复验、最终精简包复建与解压复验，记录ZIP SHA256与实际文件集合；旧73/125和冻结新fixture保持。
 - [ ] 保存完整结果、裁定和Minor；归档台账后只清理本计划scratch。交付源码/精简包/使用示例，安装与推送另按请求执行。
