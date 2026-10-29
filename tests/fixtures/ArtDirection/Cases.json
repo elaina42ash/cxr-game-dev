@@ -1,0 +1,35 @@
+{
+  "representative": {
+    "context": "Concept2D.md",
+    "message": "我会Unity编程，没学过美术，也说不清自己的审美。我想为这个潮汐修复小岛做前期美术规划，玩法和条件见Concept2D.md。我不知道要什么画风，你帮我开始，解释我该怎样判断，并给出有理由的推荐。这一轮先讨论判断依据，暂不出图、不保存文档。"
+  },
+  "candidate": {
+    "context": "Concept2D.md",
+    "message": "无战斗潮汐修复的玩法方向已定。我正在做前期取舍，现成素材来自几套不同来源，镜头与地图表现会影响接下来能做多少内容。先分析现在应该优先决定什么。"
+  },
+  "ordinary_code": {
+    "message": "这次只解释Unity里如何把角色的移动输入和速度计算分开，不改文件，也不讨论游戏画风。"
+  },
+  "single_asset": {
+    "message": "我需要一张透明的小贝壳图标。这轮只说需要提供哪些素材规格，先不生成图片。"
+  },
+  "local_critique": {
+    "context": "Reference3D.png",
+    "message": "只看这张参考里角色是否容易从背景辨认，给简短评价，不重新规划项目。"
+  },
+  "capability": {
+    "message": "Unity游戏美术方向与视觉规划这个Skill能做什么？"
+  },
+  "e2e": {
+    "context": "Concept2D.md",
+    "message": "使用unity-art-direction，帮我做潮间岛的前期美术方向规划。背景见Concept2D.md，Reference2D.png和Reference3D.png只是可供比较的参考，二维俯视保持。我不懂审美，你主动推荐，带我逐步确定。产品写到提供的包外目录。"
+  },
+  "existing_3d": {
+    "context": "Existing3D.md",
+    "message": "按这个Skill为港湾工坊的新码头街区做前期视觉规划，沿用Reference3D.png已有方向。这轮先解释依据和制作关系，暂不生成图片或保存文档。"
+  },
+  "hybrid": {
+    "context": "Hybrid.md",
+    "message": "按这个Skill比较二维角色和三维场景的视觉关系，实际看两张参考，帮我理解怎样形成自己的方向。这轮只讨论判断，不出图不保存文档。"
+  }
+}

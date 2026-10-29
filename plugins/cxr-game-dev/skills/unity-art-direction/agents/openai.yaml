@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 游戏美术方向与视觉规划"
+  short_description: "面向缺少美术经验的 Unity 程序员，逐步规划整体视觉，深入讲解并用概念预览辅助选择"
+  default_prompt: "使用 $unity-art-direction，结合我的玩法、已有参考与制作条件，帮我做前期美术方向规划；主动推荐并深入讲解，在关键选择时制作概念预览，带我逐步确定。"

@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "date": "2026-10-29",
+  "generator": "built-in image_gen",
+  "images": [
+    {
+      "file": "Reference2D.png",
+      "intent": "Illustrated coastal workshop reference; filename is a reference role, not proof of production medium.",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4d6b089abc2330dab60263e3faddcf2b2f1323545b7d0b93226340a939996b4c"
+    },
+    {
+      "file": "Reference3D.png",
+      "intent": "Stylized 3D-looking coastal workshop reference; raster concept, no mesh or Unity runtime evidence.",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "0a2a7c1eeefa4b094900891e56da2a020157754b264fde1c529ba7dfd854c4d2"
+    }
+  ]
+}

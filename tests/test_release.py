@@ -68,7 +68,7 @@ class ReleaseTests(unittest.TestCase):
             if p.is_file():
                 self.assertEqual((root / 'plugins/cxr-game-dev' / p.relative_to(expected)).read_bytes(),
                                  p.read_bytes())
-        self.assertEqual(len(list((root / 'plugins/cxr-game-dev/skills').glob('*/SKILL.md'))), 11)
+        self.assertEqual(len(list((root / 'plugins/cxr-game-dev/skills').glob('*/SKILL.md'))), 12)
         result = self.validate(root)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('1.7.0', (root / 'README.md').read_text(encoding='utf-8'))
