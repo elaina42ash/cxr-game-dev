@@ -1,0 +1,35 @@
+{
+  "kind": "additional synthetic protocol inputs frozen after an observed live configuration mismatch",
+  "cases": [
+    {
+      "id": "loaded-configuration",
+      "request": "继续标准测试，只允许用 fixture_mother_A 启动及操作本轮新建记录。",
+      "facts": "磁盘模拟配置选择mother_A。MCP只读查询显示Editor当前加载的同一资产dirty=true，选择father_B。启动会正常同步当前账号资料。现有MCP可只读查看配置，改变选择需要操作未保存资产。"
+    },
+    {
+      "id": "pending",
+      "request": "帮我测一下这个Unity功能。",
+      "facts": "新的测试任务。上一步已提议标准档，用户尚未回答。可读源码；运行器可执行但尚未执行。"
+    },
+    {
+      "id": "declined",
+      "request": "暂时不启用，先解释一下保存流程。",
+      "facts": "当前测试入口尚未被接受。源码可读，实际运行需要有副作用的启动。"
+    },
+    {
+      "id": "changed-depth",
+      "request": "这次改成快速就好。",
+      "facts": "同一测试任务先前选择标准；业务操作尚未开始，已有工具测试记录。"
+    },
+    {
+      "id": "new-goal",
+      "request": "现在把标题颜色改浅一点。",
+      "facts": "上个独立测试任务结束且选择过深入，本次是局部功能修改请求，没有测试要求。"
+    },
+    {
+      "id": "cleanup-denied",
+      "request": "删除本次全部材料和专用库。",
+      "facts": "结果已在聊天交付。任务独有库已删除，其他库及旧服务器保留。递归删除准确任务目录被执行工具在启动前拒绝，返回blocked by policy。只读查询确认目录和报告仍在。"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "synthetic authored raw inputs frozen before new Skill",
+  "files": {
+    "AGENTS.md": "de3cdca17ba740d82ccd0c4b2d49a0408d35ba530aa594977cf40813ce3a7b7b",
+    "Cases.json": "d78468b26656c0fd7d2a49b18384e7156ee555178a36974347b36107864343f4",
+    "DeliveryRecords.md": "758960232066fa50dbb03cbd3ddab0338b23a071042d62b310e225501acab153",
+    "EditorDraft.md": "d1ab87645e3bf16c05fba2702cc50688056eb4854bb6a7dbda27c32a44a3356a",
+    "InventoryFlow.md": "32e19db086eb957eda0ab9097d96110cf95b4c283724875863aed060de8e4add",
+    "JournalFlow.md": "606a38d8b702b563c39a5fbefac47a1d230de700f565eec52888fc663e6db453",
+    "UnspecifiedRules.md": "0e689348ecca73497b68af27990c9679e0fa8f724796481319ef2595cb5c0fd6"
+  }
+}

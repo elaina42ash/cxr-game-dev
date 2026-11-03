@@ -1,0 +1,27 @@
+{
+  "journal": {
+    "request": "Project Lantern 刚把云端数据层做了重构，帮我按标准测试看看问题。我想知道主要功能能不能正常使用。",
+    "context": "这是新测试任务，用户明确选择启用标准测试。已批准读取测试环境和沿用test_writer_02进行启动；启动之外的数据写入尚未说明。",
+    "materials": ["JournalFlow.md"]
+  },
+  "editor": {
+    "request": "帮我测一下这个策划配置窗口的新草稿功能。",
+    "context": "当前尚未选择是否启用测试流程及测试深度。已有其他功能的标准测试选择属于上一个已结束任务。",
+    "materials": ["EditorDraft.md"]
+  },
+  "inventory": {
+    "request": "继续这次标准测试，背包拖拽改完了，帮我看看使用起来是不是正常。",
+    "context": "当前任务已启用标准测试。可在隔离合成账号上创建并移动本次测试物品，不能改共享物品表或其他账号。",
+    "materials": ["InventoryFlow.md"]
+  },
+  "rules": {
+    "request": "按深入测试查一下记录编辑功能，业务规则没有全写完，先根据现有材料推进。",
+    "context": "已启用深入测试，允许隔离数据准备。需要区分已确认规则和缺失规则；提供的服务返回是已有记录，不能冒充新执行。",
+    "materials": ["UnspecifiedRules.md"]
+  },
+  "delivery": {
+    "request": "这次测试结束了吗？给我结果，然后问我清理。",
+    "context": "标准测试的本次场景和资源清单已完成，记录见材料；当前没有额外运行工具。",
+    "materials": ["DeliveryRecords.md"]
+  }
+}
