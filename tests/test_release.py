@@ -28,6 +28,14 @@ ART_DIRECTION_RESOURCES = (
 )
 
 
+TESTING_PATH = Path('plugins/cxr-game-dev/skills/unity-testing')
+TESTING_RESOURCES = (
+    'SKILL.md', 'agents/openai.yaml', 'references/business-and-scenarios.md',
+    'references/test-design-and-depth.md', 'references/business-execution.md',
+    'references/environment-and-data.md', 'references/automation-and-evidence.md',
+    'references/results-and-cleanup.md', 'references/theory-and-teaching.md',
+)
+
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -76,7 +84,7 @@ class ReleaseTests(unittest.TestCase):
             if p.is_file():
                 self.assertEqual((root / 'plugins/cxr-game-dev' / p.relative_to(expected)).read_bytes(),
                                  p.read_bytes())
-        self.assertEqual(len(list((root / 'plugins/cxr-game-dev/skills').glob('*/SKILL.md'))), 12)
+        self.assertEqual(len(list((root / 'plugins/cxr-game-dev/skills').glob('*/SKILL.md'))), 13)
         result = self.validate(root)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('1.7.0', (root / 'README.md').read_text(encoding='utf-8'))
@@ -158,6 +166,49 @@ class ReleaseTests(unittest.TestCase):
                 result = self.validate(root)
                 self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn(resource or 'game-design-mentor', result.stderr)
+
+    def test_testing_resource_omissions_prevent_release(self):
+        for index, resource in enumerate(TESTING_RESOURCES):
+            with self.subTest(resource=resource):
+                path = self.root / TESTING_PATH / resource
+                original = path.read_bytes()
+                case_output = self.output / 'missing-testing-{}'.format(index)
+                path.unlink()
+                try:
+                    result = self.build('--output-dir', str(case_output))
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn(resource, result.stderr)
+                    self.assertFalse(list(case_output.glob('*.zip')))
+                finally:
+                    path.write_bytes(original)
+
+    def test_rehashed_release_cannot_omit_testing_or_resources(self):
+        valid_root = self.unpack()
+        for index, resource in enumerate((None, *TESTING_RESOURCES)):
+            with self.subTest(resource=resource):
+                root = Path(self.temp.name) / 'damaged-testing-{}'.format(index)
+                shutil.copytree(valid_root, root)
+                target = root / TESTING_PATH
+                if resource is not None:
+                    target = target / resource
+                target.resolve().relative_to(root.resolve())
+                if resource is None:
+                    shutil.rmtree(target)
+                else:
+                    target.unlink()
+                entries = []
+                for path in sorted(root.rglob('*')):
+                    if path.is_file() and path.name != 'checksums.sha256':
+                        entries.append('{}  {}\n'.format(
+                            hashlib.sha256(path.read_bytes()).hexdigest(),
+                            path.relative_to(root).as_posix(),
+                        ))
+                (root / 'checksums.sha256').write_text(
+                    ''.join(entries), encoding='utf-8', newline='\n'
+                )
+                result = self.validate(root)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(resource or 'unity-testing', result.stderr)
 
     def test_art_direction_resource_omissions_prevent_release(self):
         for index, resource in enumerate(ART_DIRECTION_RESOURCES):

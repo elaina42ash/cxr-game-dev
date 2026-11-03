@@ -61,6 +61,12 @@ REQUIRED_SKILL_FILES = {
         "references/concept-previews.md", "references/theory-and-teaching.md",
         "references/production-feasibility.md", "references/planning-documentation.md",
     ),
+    "unity-testing": (
+        "SKILL.md", "agents/openai.yaml", "references/business-and-scenarios.md",
+        "references/test-design-and-depth.md", "references/business-execution.md",
+        "references/environment-and-data.md", "references/automation-and-evidence.md",
+        "references/results-and-cleanup.md", "references/theory-and-teaching.md",
+    ),
 }
 EXCLUDED_DIRS = {".git", "__pycache__"}
 CHECKSUM_FILE = "checksums.sha256"
