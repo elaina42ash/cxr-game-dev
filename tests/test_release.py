@@ -36,6 +36,15 @@ TESTING_RESOURCES = (
     'references/results-and-cleanup.md', 'references/theory-and-teaching.md',
 )
 
+PARTICLE_EFFECTS_PATH = Path('plugins/cxr-game-dev/skills/unity-particle-effects')
+PARTICLE_EFFECTS_RESOURCES = (
+    'SKILL.md', 'agents/openai.yaml', 'references/effect-design-and-style.md',
+    'references/concept-previews.md', 'references/particle-system.md',
+    'references/vfx-graph.md', 'references/ui-particles.md',
+    'references/resources-and-production.md', 'references/delivery-and-validation.md',
+)
+
+
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -84,7 +93,7 @@ class ReleaseTests(unittest.TestCase):
             if p.is_file():
                 self.assertEqual((root / 'plugins/cxr-game-dev' / p.relative_to(expected)).read_bytes(),
                                  p.read_bytes())
-        self.assertEqual(len(list((root / 'plugins/cxr-game-dev/skills').glob('*/SKILL.md'))), 13)
+        self.assertEqual(len(list((root / 'plugins/cxr-game-dev/skills').glob('*/SKILL.md'))), 14)
         result = self.validate(root)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('1.7.0', (root / 'README.md').read_text(encoding='utf-8'))
@@ -123,6 +132,49 @@ class ReleaseTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('Tag version does not match', result.stderr)
         self.assertFalse(list(self.output.glob('*.zip')))
+
+    def test_particle_effects_resource_omissions_prevent_release(self):
+        for index, resource in enumerate(PARTICLE_EFFECTS_RESOURCES):
+            with self.subTest(resource=resource):
+                path = self.root / PARTICLE_EFFECTS_PATH / resource
+                original = path.read_bytes()
+                case_output = self.output / f'missing-particle-{index}'
+                path.unlink()
+                try:
+                    result = self.build('--output-dir', str(case_output))
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn(resource, result.stderr)
+                    self.assertFalse(list(case_output.glob('*.zip')))
+                finally:
+                    path.write_bytes(original)
+
+    def test_rehashed_release_cannot_omit_particle_effects_or_resources(self):
+        valid_root = self.unpack()
+        for index, resource in enumerate((None, *PARTICLE_EFFECTS_RESOURCES)):
+            with self.subTest(resource=resource):
+                root = Path(self.temp.name) / f'damaged-particle-{index}'
+                shutil.copytree(valid_root, root)
+                target = root / PARTICLE_EFFECTS_PATH
+                if resource is not None:
+                    target = target / resource
+                target.resolve().relative_to(root.resolve())
+                if resource is None:
+                    shutil.rmtree(target)
+                else:
+                    target.unlink()
+                entries = []
+                for path in sorted(root.rglob('*')):
+                    if path.is_file() and path.name != 'checksums.sha256':
+                        entries.append('{}  {}\n'.format(
+                            hashlib.sha256(path.read_bytes()).hexdigest(),
+                            path.relative_to(root).as_posix(),
+                        ))
+                (root / 'checksums.sha256').write_text(
+                    ''.join(entries), encoding='utf-8', newline='\n'
+                )
+                result = self.validate(root)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(resource or 'unity-particle-effects', result.stderr)
 
     def test_game_design_resource_omissions_prevent_release(self):
         for index, resource in enumerate(GAME_DESIGN_RESOURCES):

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 粒子特效设计与制作"
+  short_description: "设计、制作和调整 Unity 粒子特效，先看动效方案并选择工具，再交付可复用资源"
+  default_prompt: "使用 $unity-particle-effects 帮我做当前的 Unity 粒子特效。先给可观察的设计方案和工具选择，等我确认后再制作。"

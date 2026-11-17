@@ -67,6 +67,12 @@ REQUIRED_SKILL_FILES = {
         "references/environment-and-data.md", "references/automation-and-evidence.md",
         "references/results-and-cleanup.md", "references/theory-and-teaching.md",
     ),
+    "unity-particle-effects": (
+        "SKILL.md", "agents/openai.yaml", "references/effect-design-and-style.md",
+        "references/concept-previews.md", "references/particle-system.md",
+        "references/vfx-graph.md", "references/ui-particles.md",
+        "references/resources-and-production.md", "references/delivery-and-validation.md",
+    ),
 }
 EXCLUDED_DIRS = {".git", "__pycache__"}
 CHECKSUM_FILE = "checksums.sha256"

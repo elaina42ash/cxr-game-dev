@@ -245,6 +245,34 @@ def testing_files() -> dict[str, str]:
     return {prefix + name: text for name, text in files.items()}
 
 
+PARTICLE_EFFECTS_SKILL = "unity-particle-effects"
+PARTICLE_EFFECTS_REFERENCES = (
+    "references/effect-design-and-style.md", "references/concept-previews.md",
+    "references/particle-system.md", "references/vfx-graph.md",
+    "references/ui-particles.md", "references/resources-and-production.md",
+    "references/delivery-and-validation.md",
+)
+
+
+def particle_effects_files() -> dict[str, str]:
+    prefix = f"plugins/cxr-game-dev/skills/{PARTICLE_EFFECTS_SKILL}/"
+    files = {
+        "SKILL.md": (
+            f"---\nname: {PARTICLE_EFFECTS_SKILL}\n"
+            "description: Use when the user requests Unity particle effects.\n---\n"
+            "Confirm the particle effect proposal before authoring.\n"
+        ),
+        "agents/openai.yaml": (
+            'interface:\n  display_name: "Unity Particle Effects"\n'
+            '  short_description: "Design and create Unity particle effects"\n'
+            '  default_prompt: "Use $unity-particle-effects for this effect."\n'
+        ),
+        **{name: "# Reference\nConfirm the current effect proposal.\n"
+           for name in PARTICLE_EFFECTS_REFERENCES},
+    }
+    return {prefix + name: text for name, text in files.items()}
+
+
 class BundleValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="cxr-bundle-test-")
@@ -270,6 +298,8 @@ class BundleValidationTests(unittest.TestCase):
         for name, text in art_direction_files().items():
             self.write(name, text.encode("utf-8"))
         for name, text in testing_files().items():
+            self.write(name, text.encode("utf-8"))
+        for name, text in particle_effects_files().items():
             self.write(name, text.encode("utf-8"))
         self.checksums()
 
@@ -297,10 +327,40 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_thirteen_skill_bundle_is_accepted(self):
+    def test_complete_fourteen_skill_bundle_is_accepted(self):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("13 Skill(s)", result.stdout)
+        self.assertIn("14 Skill(s)", result.stdout)
+
+    def test_delivered_particle_effects_cannot_be_omitted(self):
+        directory = self.root / "plugins/cxr-game-dev/skills" / PARTICLE_EFFECTS_SKILL
+        directory.resolve().relative_to(self.root.resolve())
+        for name in particle_effects_files():
+            (self.root / name).unlink()
+        for path in sorted(directory.rglob("*"), reverse=True):
+            if path.is_dir():
+                path.rmdir()
+        directory.rmdir()
+        self.checksums()
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(PARTICLE_EFFECTS_SKILL, result.stderr)
+
+    def test_delivered_particle_effects_requires_each_declared_file(self):
+        prefix = f"plugins/cxr-game-dev/skills/{PARTICLE_EFFECTS_SKILL}/"
+        for name in particle_effects_files():
+            with self.subTest(resource=name):
+                path = self.root / name
+                original = path.read_bytes()
+                path.unlink()
+                self.checksums()
+                try:
+                    result = self.validate()
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn(name.removeprefix(prefix), result.stderr)
+                finally:
+                    self.write(name, original)
+                    self.checksums()
 
     def test_delivered_testing_cannot_be_omitted(self):
         files = testing_files()
