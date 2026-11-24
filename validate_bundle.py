@@ -19,6 +19,10 @@ REQUIRED_SKILL_FILES = {
     "unity-ui-feedback": ("agents/openai.yaml", "references/feedback-design.md",
                           "references/interaction-lifecycle.md", "references/unity-integration.md",
                           "references/review-and-validation.md"),
+    "unity-ui-navigation": (
+        "SKILL.md", "agents/openai.yaml", "references/information-architecture.md",
+        "references/navigation-and-context.md", "references/unity-integration-and-validation.md",
+    ),
     "unity-character-feedback": ("agents/openai.yaml", "references/feedback-design.md",
                                  "references/interaction-lifecycle.md", "references/unity-integration.md",
                                  "references/review-and-validation.md"),

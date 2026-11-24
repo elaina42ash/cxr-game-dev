@@ -1,4 +1,4 @@
-# CXR Game Dev 1.11.2
+# CXR Game Dev 1.12.0
 
 ## 下载与发布
 
@@ -6,7 +6,7 @@
 
 开发者在仓库根目录运行 `python build_release.py` 可生成 `dist/` 下的精简包；发布步骤、验证边界和自动化说明见 [发布说明](docs/RELEASING.md)。下文关于完整包和 `CODEX_HANDOFF.md` 的交接流程用于开发源码包，精简包使用其自己的安装 README。
 
-个人游戏开发技能套件，当前包含十四个完整、独立的 Skill：
+个人游戏开发技能套件，当前包含十五个独立 Skill。
 
 | Skill | 用途 |
 |---|---|
@@ -16,6 +16,7 @@
 | **Unity 游戏美术方向与视觉规划**（`unity-art-direction`） | 帮助缺少美术经验的程序员探索或沿用风格，以深入讲解和实际概念预览逐步确定整款游戏的前期视觉规划 |
 | **Unity 项目运行导览**（`unity-project-guide`） | 看懂实际 Unity 项目整体怎样运转：先给完整但简明的全局概览，再按问题深入 |
 | **Unity UI 交互反馈**（`unity-ui-feedback`） | 为 uGUI / UI Toolkit 游戏内界面检查交互反馈，新建或重排时沿用项目风格并提供实现前预览选择 |
+| **Unity 游戏内信息架构与导航**（`unity-ui-navigation`） | 日常制作界面时主动梳理信息分组、主要操作、页面入口和返回去向 |
 | **游戏工程设计与审查**（`game-engineering-mentor`） | 在日常 Unity 开发中发现工程思考机会，经当前功能的对话选择后分析职责、数据流、模式、算法与接入 |
 | **Unity 角色动作反馈**（`unity-character-feedback`） | 补查动作状态、接触与力度、连续行动的可读性 |
 | **Unity 战斗交互反馈**（`unity-combat-feedback`） | 补查攻防结果、反馈强度层次和战斗信息的可读性 |
@@ -25,7 +26,9 @@
 | **Unity UI 素材设计与生成**（`unity-ui-asset-generation`） | 明确素材请求后选择工作方式，沿用风格补图或从零规划布局与视觉，实际生成、修改和验收独立素材 |
 | **Unity 编辑器界面设计与实现**（`unity-editor-ui-design`） | 围绕策划的真实配置流程设计 Inspector 与编辑器窗口，用可视化方案沟通，按确认布局和样式实现与验收 |
 
-1.11.2 为「Unity UI 交互反馈」补充成熟项目的风格依据、在用资源复用和交付对照。十四项合计一百个 Skill 文件。
+1.12.0 新增「Unity 游戏内信息架构与导航」，十五项合计一百零五个 Skill 文件。预览与实现共用当前功能的信息层级和路线。
+
+1.11.2 为「Unity UI 交互反馈」补充成熟项目的风格依据、在用资源复用和交付对照。
 
 1.10.0 新增 Unity 测试设计与执行，九份文件齐全；原十二项八十二个 Skill 文件保持 1.9.0 原字节，十三项合计九十一文件。
 
@@ -52,6 +55,7 @@
 | `plugins/cxr-game-dev/skills/game-engineering-mentor/` | 完整 Skill，含主流程、两个参考文件和显示配置 |
 | `plugins/cxr-game-dev/skills/unity-project-guide/` | Unity 运行导览，含主说明、两个按需参考和中文显示配置 |
 | `plugins/cxr-game-dev/skills/unity-ui-feedback/` | UI 交互反馈，含主说明、四份按需参考和中文显示配置 |
+| `plugins/cxr-game-dev/skills/unity-ui-navigation/` | 游戏内信息架构与导航，含主说明、三份按需参考和中文显示配置 |
 | `plugins/cxr-game-dev/skills/unity-character-feedback/` | 角色动作反馈，含主说明、四份领域参考和中文显示配置 |
 | `plugins/cxr-game-dev/skills/unity-combat-feedback/` | 战斗交互反馈，含主说明、四份领域参考和中文显示配置 |
 | `plugins/cxr-game-dev/skills/unity-item-feedback/` | 物品交互反馈，含主说明、四份领域参考和中文显示配置 |
@@ -67,7 +71,7 @@
 | `checksums.sha256` | 本包文件完整性清单 |
 | `VALIDATION.md` | 已完成验证、尚需本机完成的检查及行为试用任务 |
 
-这里包含一个本地来源和一个插件，十四个 Skill 共用该插件。插件本身不声明 MCP、Hooks、API 密钥或外部服务依赖。实际素材生成和界面预览需要当前宿主具备相应能力，插件存在本身不保证出图或渲染。
+这里包含一个本地来源和一个插件，十五个 Skill 共用该插件。插件本身不声明 MCP、Hooks、API 密钥或外部服务依赖。实际素材生成和界面预览需要当前宿主具备相应能力，插件存在本身不保证出图或渲染。
 
 ## Unity 粒子特效设计与制作
 
@@ -146,6 +150,12 @@
 主动检查和提醒是职责，具体动效、声音、参数与界面调整按需采用。已有反馈充分或用户明确省略某种效果时，可以保持现状。小任务聚焦本次改动；完整界面先概览，再按问题展开。事实、建议和未核实事项分别说明，验证遵守项目规则。
 
 1.2.0 源包新增此 Skill，后续至 1.7.0 保持其六个文件原字节。它与其他项独立工作；安装、启用和新会话发现按 `CODEX_HANDOFF.md` 分别核实。正常隐式选择允许，但不保证每次请求都会自动选中；需要确保本次使用时请明确选择或点名。
+
+## Unity 游戏内信息架构与导航
+
+日常可以直接说「帮我做个战斗结算页」或「给地图加个任务详情入口」。Agent 会主动给当前功能的信息顺序、主要操作和进出路径。预览与直接实现使用同一方案。
+
+专项梳理可请求「帮我理一下任务页、活动页和奖励中心，说明玩家在哪领、怎么返回」。当影响玩家的去向有多种合理选择时，Agent 给出比较与推荐，再请用户决定。源标识为 `$unity-ui-navigation`。
 
 ## 四项玩法反馈
 
@@ -262,7 +272,7 @@ python validate_bundle.py
 
 ## 官方依据
 
-插件格式依据核对日期：2026-10-24。1.11.2 源包文档更新于 2026-11-24。客户端能力以后续安装时的本机帮助为准。
+插件格式依据核对日期：2026-10-24。1.12.0 源包文档更新于 2026-11-24。客户端能力以后续安装时的本机帮助为准。
 
 - [插件打包、清单与本地插件来源](https://developers.openai.com/plugins/build/plugins)
 - [Skill 结构与触发](https://learn.chatgpt.com/docs/build-skills)

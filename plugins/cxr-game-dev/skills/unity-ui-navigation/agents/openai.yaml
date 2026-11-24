@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 游戏内信息架构与导航"
+  short_description: "主动梳理 Unity 游戏内界面信息层级、页面入口、主要操作与返回去向"
+  default_prompt: "使用 $unity-ui-navigation，围绕当前 Unity 游戏内功能，给出简明的信息分组、主要操作与进入、完成、返回路径，并说明推荐依据。"

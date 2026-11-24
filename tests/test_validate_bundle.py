@@ -273,6 +273,34 @@ def particle_effects_files() -> dict[str, str]:
     return {prefix + name: text for name, text in files.items()}
 
 
+UI_NAVIGATION_SKILL = "unity-ui-navigation"
+UI_NAVIGATION_REFERENCES = (
+    "references/information-architecture.md",
+    "references/navigation-and-context.md",
+    "references/unity-integration-and-validation.md",
+)
+
+
+def ui_navigation_files() -> dict[str, str]:
+    prefix = f"plugins/cxr-game-dev/skills/{UI_NAVIGATION_SKILL}/"
+    # The required-file contract must hold even when the main file has no links.
+    files = {
+        "SKILL.md": (
+            f"---\nname: {UI_NAVIGATION_SKILL}\n"
+            "description: Use when organizing Unity runtime UI and navigation.\n---\n"
+            "Give a concise proposal based on the current feature.\n"
+        ),
+        "agents/openai.yaml": (
+            'interface:\n  display_name: "Unity UI Navigation"\n'
+            '  short_description: "Organize Unity runtime UI and navigation"\n'
+            '  default_prompt: "Use $unity-ui-navigation for this screen."\n'
+        ),
+        **{name: "# Reference\nTrace the actual path for the current feature.\n"
+           for name in UI_NAVIGATION_REFERENCES},
+    }
+    return {prefix + name: text for name, text in files.items()}
+
+
 class BundleValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="cxr-bundle-test-")
@@ -301,6 +329,8 @@ class BundleValidationTests(unittest.TestCase):
             self.write(name, text.encode("utf-8"))
         for name, text in particle_effects_files().items():
             self.write(name, text.encode("utf-8"))
+        for name, text in ui_navigation_files().items():
+            self.write(name, text.encode("utf-8"))
         self.checksums()
 
     def write(self, name, data):
@@ -327,10 +357,42 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_fourteen_skill_bundle_is_accepted(self):
+    def test_complete_fifteen_skill_bundle_is_accepted(self):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("14 Skill(s)", result.stdout)
+        self.assertIn("15 Skill(s)", result.stdout)
+
+    def test_delivered_ui_navigation_cannot_be_omitted(self):
+        directory = self.root / "plugins/cxr-game-dev/skills" / UI_NAVIGATION_SKILL
+        directory.resolve().relative_to(self.root.resolve())
+        for name in ui_navigation_files():
+            (self.root / name).unlink()
+        for path in sorted(directory.rglob("*"), reverse=True):
+            if path.is_dir():
+                path.rmdir()
+        directory.rmdir()
+        self.checksums()
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(f"Missing required Skill: {UI_NAVIGATION_SKILL}", result.stderr)
+
+    def test_delivered_ui_navigation_requires_each_declared_file(self):
+        prefix = f"plugins/cxr-game-dev/skills/{UI_NAVIGATION_SKILL}/"
+        for name in ui_navigation_files():
+            resource = name.removeprefix(prefix)
+            with self.subTest(resource=resource):
+                path = self.root / name
+                original = path.read_bytes()
+                path.unlink()
+                self.checksums()
+                try:
+                    result = self.validate()
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    expected = resource if resource == "SKILL.md" else f"Missing Skill resource: {resource}"
+                    self.assertIn(expected, result.stderr)
+                finally:
+                    self.write(name, original)
+                    self.checksums()
 
     def test_delivered_particle_effects_cannot_be_omitted(self):
         directory = self.root / "plugins/cxr-game-dev/skills" / PARTICLE_EFFECTS_SKILL
