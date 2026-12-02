@@ -20,6 +20,11 @@ BASE_FILES = (
     "plugins/cxr-game-dev/skills/game-engineering-mentor/agents/openai.yaml",
     "plugins/cxr-game-dev/skills/game-engineering-mentor/references/engine-integration.md",
     "plugins/cxr-game-dev/skills/game-engineering-mentor/references/engineering-review.md",
+    "plugins/cxr-game-dev/skills/unity-design-patterns/SKILL.md",
+    "plugins/cxr-game-dev/skills/unity-design-patterns/agents/openai.yaml",
+    "plugins/cxr-game-dev/skills/unity-design-patterns/references/pattern-selection.md",
+    "plugins/cxr-game-dev/skills/unity-design-patterns/references/unity-integration.md",
+    "plugins/cxr-game-dev/skills/unity-design-patterns/references/review-and-adoption.md",
 )
 GUIDE = "plugins/cxr-game-dev/skills/unity-project-guide/"
 GUIDE_FILES = {
@@ -357,10 +362,10 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_fifteen_skill_bundle_is_accepted(self):
+    def test_complete_sixteen_skill_bundle_is_accepted(self):
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("15 Skill(s)", result.stdout)
+        self.assertIn("16 Skill(s)", result.stdout)
 
     def test_delivered_ui_navigation_cannot_be_omitted(self):
         directory = self.root / "plugins/cxr-game-dev/skills" / UI_NAVIGATION_SKILL

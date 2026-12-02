@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 设计模式选型与落地"
+  short_description: "主动识别 Unity 功能中的设计模式机会，推荐结构、取舍和实际改动范围"
+  default_prompt: "使用 $unity-design-patterns，分析当前 Unity 功能中值得复用或引入的模式，给出推荐结构和改动范围。"

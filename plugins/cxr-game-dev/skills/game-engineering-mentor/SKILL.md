@@ -1,6 +1,6 @@
 ---
 name: game-engineering-mentor
-description: Use when developing, changing, or debugging Unity features with decisions about responsibilities, data ownership, dependencies, lifecycle, or integration, or when a user requests Unity engineering design, code review, architecture, patterns, algorithms, performance reasoning, or engineering learning. Exact text, naming, and already decided parameter edits need only their local scope.
+description: Use when developing, changing, or debugging Unity features with decisions about responsibilities, data ownership, dependencies, lifecycle, or integration, or when a user requests Unity engineering design, code review, architecture, algorithms, performance reasoning, or engineering learning. Exact text, naming, and already decided parameter edits need only their local scope.
 ---
 
 # 游戏工程设计与审查
@@ -15,7 +15,7 @@ description: Use when developing, changing, or debugging Unity features with dec
 
 | 当前状态或输入 | 下一步行为 |
 |---|---|
-| 尚未选择，普通 Unity 开发中出现相关工程思考机会 | 必要读取后，简短说明本次具体理由，询问是否按工程方式推进；同意前不展开完整方案或评审 |
+| 尚未选择，普通 Unity 开发中出现相关工程思考机会 | 必要读取后，简短说明本次具体理由，询问是否按工程方式推进；同意前暂缓本 Skill 的完整分析 |
 | 用户开启 | 按下文适用职责检查、推荐和解释，深度随任务，不逐步重问 |
 | 用户关闭 | 沿需求和已有方案正常开发，保留基本正确性检查并直接报告明确问题；不再提议同一套额外分析 |
 | 用户明确要求工程或架构设计/审查，或主动选择、点名本 Skill | 视为开启，直接进入；以当前任务最近的明确选择为准 |
@@ -24,7 +24,7 @@ description: Use when developing, changing, or debugging Unity features with dec
 
 例如，本次实际涉及共享状态和多处写入口时，可问：“这次改动涉及状态归属和多个写入口，要不要按工程设计的思路梳理后再推进？”理由必须来自当前需求或证据。未回答不等于开启或关闭；等待依赖选择的分析，不受影响的必要现状读取继续。
 
-普通功能要求及“怎么做”“下一步怎样推进”本身不等同于明确选择工程方式。尚未选择且已有相关思考机会时，回复依次给出**已核实的局部现状 → 本次值得思考的具体关系 → 是否采用工程方式的问题**；状态归属、结构或接入的推荐留到开启后。业务入口尚缺时一并说明缺口，继续必要读取；缺口不替代已经适用的方式询问。基本正确性问题照常指出。
+普通功能要求及“怎么做”“下一步怎样推进”本身不等同于明确选择工程方式。尚未选择且已有相关思考机会时，回复依次给出**已核实的局部现状 → 本次值得思考的具体关系 → 是否采用工程方式的问题**。本 Skill 的扩展工程建议留到开启后。业务入口尚缺时一并说明缺口，继续必要读取；缺口不替代已经适用的方式询问。照常完成项目要求的技术设计与基本正确性检查，模式建议按专项流程处理。
 
 按**当前功能目标**记住选择。同一目标的补充、修复、验证和跨文件工作沿用；新消息、换文件或进入下一阶段不重置。新独立功能才重新判断，不自动扩展成整个会话或以后会话的偏好。不新增持久配置、自动写个人记忆或改变 `allow_implicit_invocation` 等宿主策略。
 
@@ -60,7 +60,7 @@ description: Use when developing, changing, or debugging Unity features with dec
 |---|---|
 | 职责、数据归属与依赖 | 谁接收、判断、写状态、显示和保存；依赖与改动影响在哪里 |
 | 完整流程与生命周期 | 正常执行、真实失败、连续/并发、取消、退出和恢复怎样衔接，各自由谁负责 |
-| 方案选择与取舍 | 组织方式、模式、算法与数据结构为何适合实际规模，收益、成本和重考虑条件是什么 |
+| 方案选择与取舍 | 组织方式、算法与数据结构为何适合实际规模，收益、成本和重考虑条件是什么 |
 | 已有能力与真实接入 | 原生组件、自研框架、第三方库的版本、调用和绑定支持什么，具体接在哪里 |
 | 审查与适量验证 | 哪些是证实的问题、条件性风险和可选改善，用什么证据验证 |
 
@@ -72,11 +72,11 @@ description: Use when developing, changing, or debugging Unity features with dec
 4. **关键选择**：简单可行方案与确有意义的备选，推荐理由、增加的成本和重新考虑的条件。
 5. **验证**：关键不变量、异常/生命周期边界，及能在当前环境实际完成的验证。
 
-沿真实业务契约分析流程，不因开启工程方式就自动增加锁定、去抖、重试、回滚或状态机。业务取消、取消等待、页面/对象退出与已经确认的业务结果分别判断；局部显示和全局服务可以有不同所有者与生命周期。
+沿真实业务契约分析流程，按确认的业务需求处理锁定、去抖、重试和回滚。业务取消、取消等待、页面或对象退出分别按实际所有者和生命周期处理，保持已确认的业务结果。
 
 遇到多状态、多模块、复杂算法、性能问题或插件集成时，按需读取 [工程判断参考](references/engineering-review.md) 中对应章节。只展开与当前决定有关的部分。
 
-以具体变化需求作为引入模式和抽象的理由。允许“维持现状”“直接调用”“一个变量/枚举足够”等结论；新增类、接口或框架必须交代收益与代价。
+涉及复用、引入或比较设计模式时，应用 [Unity 设计模式选型与落地](../unity-design-patterns/SKILL.md) 的相应流程。复用已读的源码和已确认决定，将模式的结构、代价与改动范围纳入本次工程方案和确认。
 
 ## 3. 在关键选择处讲解
 
@@ -94,7 +94,7 @@ description: Use when developing, changing, or debugging Unity features with dec
 
 ### 一个可迁移的解释示例
 
-假设只有一把充能武器和一个 UI：弹药由武器实例管理，装置请求充能，UI 读取状态。UI 若另存一份可独立修改的弹药数，就要额外维护两份数据的一致性。当前关系简单，可以先直接更新；出现多个需要独立响应的系统时，再比较事件通知。事件允许接收方独立接入，但需要管理订阅生命周期并追踪调用。验证应覆盖补弹、发射、界面关闭后重开；这个判断同样适用于血量或任务进度。
+假设只有一把充能武器和一个 UI，弹药由武器实例持有，装置请求充能，UI 读取武器的当前状态。让补弹、发射和界面重开都沿同一权威数据路径核对结果。血量显示和任务进度也能用同样的办法检查谁持有、谁读取、何时更新。
 
 这是教学示例，不能作为某个项目已存在该问题的证据。
 
@@ -104,7 +104,7 @@ description: Use when developing, changing, or debugging Unity features with dec
 
 遵守已确定方案，复用项目代码及已确认插件能力，完成授权范围内的改动。发现新约束时说明其影响并调整局部方案；涉及关键需求变更时再向用户确认。
 
-优先沿当前真实变化建立边界。只有替换需求、语义转换、生命周期或测试隔离确有价值时，才增加插件适配层。未知插件 API 仅作为待核实项；项目自定义接口与插件真实接口必须明确区分。
+核对已确认的项目接入位置、实际绑定和生命周期。按已查到的版本和调用区分项目自定义接口与插件真实接口，保留待核实的 API 或行为。
 
 ### 用户要求审查时
 
@@ -154,7 +154,6 @@ UI 反馈按其独立职责提供相关提醒，本开关不替其他 Skill 作�
 | 自动加载说明后直接展开工程方案 | 先核对当前功能的用户选择；未选择时给具体理由并询问 |
 | 换文件或进入验证时再次询问同一开关 | 按功能目标沿用选择；新独立功能才重新判断 |
 | 关闭后忽略明确错误，或继续全套评审 | 正常推进并保留基本正确性；额外工程方式保持关闭 |
-| 先罗列模式，再寻找应用位置 | 从实际变化、调用和数据问题出发，保留简单备选 |
 | 只有推荐理由，没有代价 | 补充维护/调用/迁移成本和重新选择条件 |
 | 插件名称或 API 未知却给出真实调用 | 查项目调用与版本文档；无法确认时标出自定义接口或伪代码 |
 | 对所有任务展开完整教学 | 依据影响范围压缩，遵守用户要求的讲解深度 |

@@ -15,6 +15,10 @@ PLUGIN = "cxr-game-dev"
 SKILL = "game-engineering-mentor"
 REQUIRED_SKILL_FILES = {
     SKILL: ("agents/openai.yaml", "references/engine-integration.md", "references/engineering-review.md"),
+    "unity-design-patterns": (
+        "SKILL.md", "agents/openai.yaml", "references/pattern-selection.md",
+        "references/unity-integration.md", "references/review-and-adoption.md",
+    ),
     "unity-project-guide": ("agents/openai.yaml", "references/unity-evidence.md", "references/explaining-runtime.md"),
     "unity-ui-feedback": ("agents/openai.yaml", "references/feedback-design.md",
                           "references/interaction-lifecycle.md", "references/unity-integration.md",
