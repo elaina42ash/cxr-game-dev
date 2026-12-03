@@ -1,6 +1,6 @@
 ---
 name: unity-ui-feedback
-description: Use when implementing or changing Unity UI features in uGUI or UI Toolkit, designing interaction feedback, or reviewing unclear, inconsistent, duplicated or interrupted UI responses. Applies even when a UI feature request does not explicitly mention feedback. Pure data or architecture tasks without UI interaction do not trigger a full feedback review.
+description: Use when building, assembling, or changing Unity game UI in uGUI or UI Toolkit, including copy, fonts, spacing, styles, visible states, and motion, or when reviewing unclear, inconsistent, duplicated or interrupted interaction feedback. Applies even when a UI feature request does not explicitly mention feedback. Pure data or architecture tasks without UI interaction do not trigger a full feedback review.
 ---
 
 # Unity UI 交互反馈
@@ -17,7 +17,7 @@ description: Use when implementing or changing Unity UI features in uGUI or UI T
 | 修改控件或页面切换 | 聚焦受影响的状态、触发和过程衔接 |
 | 设计讨论、只读审查 | 读取材料，交付方案或发现，保持只读 |
 | 明确要求实现 | 按下方规则处理预览选择，在当前授权内完成配置或修改，并验证实际可验证部分 |
-| 单处文案、颜色或时长调整 | 直接处理目标；只说明直接影响，无需完整方案和全套参考 |
+| 单处文案、字形、间距、颜色或时长调整 | 聚焦局部，实际查看原画面或在用参照，交付前复查受影响的区域或状态 |
 
 遵守项目规则与已有授权，不反复确认已确定的范围。发现建议不自动扩大为新增控件、界面结构、交互限制或公共框架改造。日常命名和局部组织由当前任务合理决定。
 
@@ -37,11 +37,14 @@ description: Use when implementing or changing Unity UI features in uGUI or UI T
 
 沿用现有项目风格，在 Unity 资产目录之外准备独立示意。布局用静态稿，关键动效用可播放小样。调整时保留已认可部分。实际打开检查后，用已核实的宿主能力优先在当前 Codex 聊天右侧展示。右侧不可用或无法确认打开时，在聊天中内嵌可查看的图像或动效。若仍受限，说明能提供的可访问替代形式，例如关键帧，并让用户选择先看替代或直接做。根据实际打开或渲染的证据报告预览位置和状态。
 
-### 确定沿用的界面风格
+## 可见改动的参考与自审
 
-新建或明显重排游戏内界面时，先确定出稿和实现所用的风格依据。「先看预览」和「直接做」都适用。项目有成熟 UI 时，以现行规范为约束，优先采用本次已确认且符合规范的参考。未指定参考时，查同模块、同用途的在用页面和共用资源，沿实际加载、绑定或继承关系确认生效的样式与控件。
+**新建、拼装、重排和任何局部可见改动都要实际看参考、打开结果自审，修正后再回看。** 「先看预览」和「直接做」决定用户是否在实现前看稿，两条路径都执行下列检查。
 
-同一界面的预览、调整和实现沿用已确定的依据，优先复用实际在用的资源。多套风格均适用且选择会明显影响观感、现有依据又无法决定时，简短比较并请用户选择后再落定。参照无法访问时，说明缺少的具体材料和能独立推进的准备。对照方式见 [审查与验证参考](references/review-and-validation.md)。
+1. **动手前实际打开参考。** 先看确认稿、项目正在使用的界面画面或相关资产，记下与本次改动有关的层级、字体、间距、风格或状态。成熟项目以现行规范为约束，沿实际加载、绑定或继承关系核实在用页面及共用资源。小改可用改前画面或同类控件，同一界面的后续修改可沿用已看过的适用参照。多套风格确有取舍时简短比较并请用户选择。当前缺少可查看的参考时，说明具体缺口，先完成独立准备，视觉方向待确认。
+2. **做完后由 Agent 打开成果。** 核对信息层级、对齐、字体、控件状态和项目风格。按实际改动选择目标尺寸、代表状态或动效片段。小改聚焦受影响的区域。预览确认稿继续作为参考，接入后检查当前改动的结果。
+3. **修正并复审。** 有依据且在已授权范围内的问题直接修正。保留问题出现时相关的尺寸、状态、实际内容、背景和时序，再打开结果确认。需要改变已确认的结构、交互或风格方向时，先报明差异并按项目规则确认。
+4. **按所见成果交付。** 优先查看当前实现的 Unity 画面。无法取得时，按项目规则准备或更新体现本次改动的独立样稿，实际打开复审并标明「Unity 外观待验」。成果和样稿都看不到时，标明「视觉复审待完成」并说明还缺什么。记录看过的参考、成果、修正与复审结果，以及尚未处理的问题。具体对照见 [审查与验证参考](references/review-and-validation.md)。
 
 ## 1. 看清当前交互及已有能力
 
@@ -87,4 +90,4 @@ uGUI 与 UI Toolkit 共用设计目的，具体状态、事件、样式和生命
 
 默认在聊天中交付；额外设计文档、规范、报告和持久记录按用户要求或项目约定处理。与其他工具及 Skill 协作时复用已有结论，避免重复导览或强制引入新流程。
 
-交付前核对：相关遗漏已检查；建议有目的和依据；风格与状态含义一致；接入基于真实能力；生命周期按所有者区分；既有授权和省略决定保留；实际验证与未知边界清楚。
+交付前核对已采用的视觉参考、实际查看的成果、修正后的复审和待验项，再结合同次的交互遗漏、状态含义、接入和生命周期检查报告结果。

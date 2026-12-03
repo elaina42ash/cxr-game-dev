@@ -1,13 +1,13 @@
 ---
 name: unity-editor-ui-design
-description: Use when making, rearranging, fixing, or reviewing Unity Editor windows, custom Inspectors, PropertyDrawers, or editor configuration panels, including docking and resize layout problems, missing glyphs, and clipped or crowded labels. Applies to Unity authoring tools.
+description: Use when making, assembling, rearranging, fixing, or reviewing Unity Editor windows, custom Inspectors, PropertyDrawers, or editor configuration panels, including styling, spacing, label edits, docking and resize layout problems, missing glyphs, and clipped or crowded labels. Applies to Unity authoring tools.
 ---
 
 # Unity 编辑器界面设计与实现
 
 面向真实 Unity 编辑器任务，主动设计使用者看得懂、找得到、配得对、知道结果的界面。新建或明确重做的面板默认使用 UI Toolkit，局部修改沿用已有实现。用户指定的技术与项目约束优先。
 
-用户描述工作目标即可。Agent 主动推荐布局，考虑窗口缩放与字体，按当前选择预览或实现。
+用户描述工作目标即可。Agent 主动推荐布局，考虑窗口缩放与字体，按当前选择预览或实现。**每项可见改动都先实际看参考，交付前打开成果自审，修正问题后复审。**
 
 ## 自动进入，按需确认预览
 
@@ -18,8 +18,8 @@ description: Use when making, rearranging, fixing, or reviewing Unity Editor win
 | 新建或明显重排的实现任务，尚未决定是否预览 | 修改项目文件前问一次“这次要先看一版编辑器面板预览，再做进 Unity 吗？”提供「先看预览」和「直接做」 |
 | 已询问，选择待定 | 可以继续读项目、查同类参考和准备不依赖选择的工作，等回复后再制作预览或修改项目 |
 | 明确要求先看预览 | 实际制作并展示预览，按反馈调整，方向确认后按已有授权接入 |
-| 明确选择直接做，或未改选且现有确认稿覆盖本次改动 | 按已确认设计和当前任务要求实现，照样检查布局、缩放和字体 |
-| 精确标签、修缺字等局部改动 | 聚焦问题，沿用面板实现与既定布局，完成已授权的局部工作 |
+| 明确选择直接做，或未改选且现有确认稿覆盖本次改动 | 按已确认设计和当前任务要求实现，完成布局、缩放和字体的实际复审 |
+| 精确标签、修缺字等局部改动 | 实际对照改前画面或相邻控件，沿用既定布局，完成并复查已授权的局部改动 |
 | 只读审查 | 按范围检查并交付发现与建议 |
 
 明显重排指主分区、主要内容顺序或主要操作位置会改变。预览选择按当前工具目标维护。同一面板的关联页签、跨文件修改和迭代沿用最近明确选择或待定状态。用户可改选，独立新工具重新判断。含糊的“可以”只用于明确指向的当前问题。
@@ -34,7 +34,9 @@ description: Use when making, rearranging, fixing, or reviewing Unity Editor win
 
 ## 2. 主动推荐布局与视觉
 
-设计和改善时读取 [面向使用者的设计](references/planner-centered-design.md)。新建或明显重排需要设计新布局时，先查看 1–2 个流程相近的开源工具，优先看 Unity 编辑器工具。首次提出具体布局时，给出「开源参考」和「本项目布局」。参考写已核实的项目链接和借鉴点，布局结合当前工作顺序和项目样式。找不到合适参考时简述原因，结合项目现状继续。只询问预览选择时，可以先给问题和两个选项。
+设计和改善时读取 [面向使用者的设计](references/planner-centered-design.md) 理解工作流程。视觉参照及参考缺失时的处理按本节执行。动手前实际打开当前项目在用面板、确认稿或同类界面画面，说明采用哪项布局、字体或样式依据。小改可对照改前的目标区域，也可沿用本工具已看过的适用参照。
+
+需要设计新布局时，还要实际查看 1–2 个流程相近的开源工具界面、截图或演示，优先看 Unity 编辑器工具。开源文档和布局源码用于了解操作流程和实现。首次提出具体布局时，给出「开源参考」和「本项目布局」，写明实际看过的画面出处和借鉴点。所需开源画面无法查看时，简述缺口，先完成独立调查或准备，新布局的视觉方向待确认。只询问预览选择时，可以先给问题和两个选项。
 
 围绕实际工作给出可执行推荐。
 
@@ -47,7 +49,7 @@ description: Use when making, rearranging, fixing, or reviewing Unity Editor win
 
 ## 3. 可查看的预览与界面约定
 
-走预览时读取 [预览与界面约定](references/visual-agreement.md)。优先制作并实际查看可拖动边框的样稿，展示窗口缩放时主要内容和操作如何变化。布局简单或交互展示受限时，提供宽窗、窄窗和矮窗对照。选直接做时，按同一布局、缩放和字体要求实现。
+读取 [预览与界面约定](references/visual-agreement.md) 处理当前选择。先看预览时，优先制作并实际查看可拖动边框的样稿，展示窗口缩放时主要内容和操作如何变化。布局简单或交互展示受限时，提供正常、窄和矮窗口对照。先看预览与直接做都按同一要求复审完成后的画面。
 
 简明记录主要流程、内容顺序、布局/样式、关键状态行为和保留约束，有预览时关联确认稿。默认在聊天维护，复用已有文档；按用户要求或项目约定才另建持久文件。
 
@@ -67,9 +69,11 @@ description: Use when making, rearranging, fixing, or reviewing Unity Editor win
 
 ## 5. 对照设计审查与验收
 
-按需读取 [审查与验证](references/review-and-validation.md)。先给完整但简明的结果、理由、接入与验证，后续按问题深入。问题说明实际证据和违反的已知要求；条件性风险说明成立条件，可选改善说明收益与代价。美观偏好或少一个额外控件本身不构成缺陷。
+有可见改动时，按 [审查与验证](references/review-and-validation.md) 实际打开当前结果。在面板的使用场景里核对分区、对齐、密度和主要操作，用实际中文长标签检查缺字、裁切和可读性。布局改动核对正常、窄和矮窗口，局部小改聚焦受影响区域。
 
-对照已采用设计检查流程、布局/样式、状态、接入和可靠编辑。源码、实际预览、Unity 导入/编译和真实编辑操作分别报告；遵守项目规则，做不到的层级明确说明并给必要人工检查。外部样稿不证明真实 Unity 保存、主题或缩放已通过。
+在已授权范围内修正问题，然后在相同窗口尺寸、状态和真实文字下再次打开结果。超出确认范围的结构、交互或设计取舍按项目规则确认。拿不到实际 Unity 画面时，按项目规则准备或更新体现当前实现的独立样稿，实际打开复审，标为「Unity 外观待验」。成果和样稿都无法查看时，标为「视觉复审待完成」。
+
+交付时简述参考、所看成果、修正后的结果和待验点。实际编辑及数据契约按授权和证据报告。只读审查的发现给出实际证据、影响和建议，条件性风险标明成立条件。
 
 ## 独立协作与常见修正
 
@@ -77,7 +81,7 @@ description: Use when making, rearranging, fixing, or reviewing Unity Editor win
 
 | 偏差 | 修正 |
 | --- | --- |
-| 重问是否启用，或跳过预览就省略尺寸与字体处理 | 日常编辑器任务直接进入，新建或明显重排按当前目标处理预览选择，两条路径采用同一实现要求 |
+| 跳过给用户看稿后漏掉画面自审 | 两条路径都实际打开当前改动的结果，核对尺寸与字体，修正后复审 |
 | 用户不懂美观就继续追问术语 | 提供有理由的具体推荐与可查看方案 |
 | 换文件重问、标签小改做整页设计 | 沿用目标和约定，范围与任务相称 |
 | 实现或局部调整时擅自换排版 | 对照已确认部分，有影响的变化说明取舍 |
