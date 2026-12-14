@@ -10,6 +10,20 @@ import unittest
 import zipfile
 
 SOURCE = Path(__file__).resolve().parents[1]
+# 独立列出应交付的名称，避免漏掉一项又误加另一项时数量仍相同。
+EXPECTED_SKILL_IDS = {
+    'game-design-mentor', 'game-engineering-mentor', 'unity-art-direction',
+    'unity-character-feedback', 'unity-combat-feedback', 'unity-design-patterns',
+    'unity-editor-ui-design', 'unity-game-presentation', 'unity-item-feedback',
+    'unity-particle-effects', 'unity-project-guide', 'unity-testing',
+    'unity-ui-asset-generation', 'unity-ui-feedback', 'unity-ui-navigation',
+    'unity-world-feedback',
+}
+DESIGN_PATTERNS_PATH = Path('plugins/cxr-game-dev/skills/unity-design-patterns')
+DESIGN_PATTERNS_RESOURCES = (
+    'SKILL.md', 'agents/openai.yaml', 'references/pattern-selection.md',
+    'references/unity-integration.md', 'references/review-and-adoption.md',
+)
 GAME_DESIGN_PATH = Path('plugins/cxr-game-dev/skills/game-design-mentor')
 GAME_DESIGN_RESOURCES = (
     'SKILL.md', 'agents/openai.yaml',
@@ -99,7 +113,8 @@ class ReleaseTests(unittest.TestCase):
             if p.is_file():
                 self.assertEqual((root / 'plugins/cxr-game-dev' / p.relative_to(expected)).read_bytes(),
                                  p.read_bytes())
-        self.assertEqual(len(list((root / 'plugins/cxr-game-dev/skills').glob('*/SKILL.md'))), 15)
+        skills = root / 'plugins/cxr-game-dev/skills'
+        self.assertEqual({p.parent.name for p in skills.glob('*/SKILL.md')}, EXPECTED_SKILL_IDS)
         result = self.validate(root)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('1.7.0', (root / 'README.md').read_text(encoding='utf-8'))
@@ -139,28 +154,46 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn('Tag version does not match', result.stderr)
         self.assertFalse(list(self.output.glob('*.zip')))
 
+    def test_design_patterns_resource_omissions_prevent_release(self):
+        """缺少设计模式整个目录或任一必需文件时，构建不得生成安装包。"""
+        self._assert_omissions_prevent_release(DESIGN_PATTERNS_PATH, DESIGN_PATTERNS_RESOURCES)
+
     def test_ui_navigation_resource_omissions_prevent_release(self):
-        for index, resource in enumerate(UI_NAVIGATION_RESOURCES):
+        self._assert_omissions_prevent_release(UI_NAVIGATION_PATH, UI_NAVIGATION_RESOURCES)
+
+    def _assert_omissions_prevent_release(self, skill_path, resources):
+        """每次只移出测试副本中的一个目标，检查后恢复，隔离各个子用例。"""
+        for index, resource in enumerate((None, *resources)):
             with self.subTest(resource=resource):
-                path = self.root / UI_NAVIGATION_PATH / resource
-                original = path.read_bytes()
-                case_output = self.output / f'missing-navigation-{index}'
-                path.unlink()
+                target = self.root / skill_path
+                if resource is not None:
+                    target = target / resource
+                target.resolve().relative_to(self.root.resolve())
+                omitted = Path(self.temp.name) / f'omitted-{index}'
+                case_output = self.output / f'missing-{skill_path.name}-{index}'
+                target.rename(omitted)
                 try:
                     result = self.build('--output-dir', str(case_output))
-                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-                    self.assertIn(resource, result.stderr)
+                    self._assert_missing_skill_error(result, skill_path.name, resource)
                     self.assertFalse(list(case_output.glob('*.zip')))
                 finally:
-                    path.write_bytes(original)
+                    omitted.rename(target)
+
+    def test_rehashed_release_cannot_omit_design_patterns_or_resources(self):
+        """重新生成摘要也不能让缺少设计模式文件的安装包通过结构校验。"""
+        self._assert_rehashed_omissions_rejected(DESIGN_PATTERNS_PATH, DESIGN_PATTERNS_RESOURCES)
 
     def test_rehashed_release_cannot_omit_ui_navigation_or_resources(self):
+        self._assert_rehashed_omissions_rejected(UI_NAVIGATION_PATH, UI_NAVIGATION_RESOURCES)
+
+    def _assert_rehashed_omissions_rejected(self, skill_path, resources):
+        """逐项从独立的解压副本移除目标，重算清单后检查包结构。"""
         valid_root = self.unpack()
-        for index, resource in enumerate((None, *UI_NAVIGATION_RESOURCES)):
+        for index, resource in enumerate((None, *resources)):
             with self.subTest(resource=resource):
-                root = Path(self.temp.name) / f'damaged-navigation-{index}'
+                root = Path(self.temp.name) / f'damaged-{skill_path.name}-{index}'
                 shutil.copytree(valid_root, root)
-                target = root / UI_NAVIGATION_PATH
+                target = root / skill_path
                 if resource is not None:
                     target = target / resource
                 target.resolve().relative_to(root.resolve())
@@ -177,11 +210,18 @@ class ReleaseTests(unittest.TestCase):
                         ))
                 (root / 'checksums.sha256').write_text(''.join(entries), encoding='utf-8', newline='\n')
                 result = self.validate(root)
-                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-                if resource is None:
-                    self.assertIn('Missing required Skill: unity-ui-navigation', result.stderr)
-                else:
-                    self.assertIn(resource, result.stderr)
+                self._assert_missing_skill_error(result, skill_path.name, resource)
+
+    def _assert_missing_skill_error(self, result, skill_id, resource):
+        """区分缺少目录、读取主说明失败和缺少必需资源，排除无关失败。"""
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        if resource is None:
+            self.assertIn(f'Missing required Skill: {skill_id}', result.stderr)
+        elif resource == 'SKILL.md':
+            self.assertIn(skill_id, result.stderr)
+            self.assertIn(resource, result.stderr)
+        else:
+            self.assertIn(f'Missing Skill resource: {resource}', result.stderr)
 
     def test_particle_effects_resource_omissions_prevent_release(self):
         for index, resource in enumerate(PARTICLE_EFFECTS_RESOURCES):

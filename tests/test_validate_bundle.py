@@ -9,6 +9,11 @@ import unittest
 
 
 SOURCE = Path(__file__).resolve().parents[1]
+DESIGN_PATTERNS_SKILL = "unity-design-patterns"
+DESIGN_PATTERNS_RESOURCES = (
+    "SKILL.md", "agents/openai.yaml", "references/pattern-selection.md",
+    "references/unity-integration.md", "references/review-and-adoption.md",
+)
 BASE_FILES = (
     ".agents/plugins/marketplace.json", ".gitattributes", ".gitignore",
     "README.md", "CODEX_HANDOFF.md", "VALIDATION.md", "validate_bundle.py",
@@ -20,11 +25,8 @@ BASE_FILES = (
     "plugins/cxr-game-dev/skills/game-engineering-mentor/agents/openai.yaml",
     "plugins/cxr-game-dev/skills/game-engineering-mentor/references/engine-integration.md",
     "plugins/cxr-game-dev/skills/game-engineering-mentor/references/engineering-review.md",
-    "plugins/cxr-game-dev/skills/unity-design-patterns/SKILL.md",
-    "plugins/cxr-game-dev/skills/unity-design-patterns/agents/openai.yaml",
-    "plugins/cxr-game-dev/skills/unity-design-patterns/references/pattern-selection.md",
-    "plugins/cxr-game-dev/skills/unity-design-patterns/references/unity-integration.md",
-    "plugins/cxr-game-dev/skills/unity-design-patterns/references/review-and-adoption.md",
+    *(f"plugins/cxr-game-dev/skills/{DESIGN_PATTERNS_SKILL}/{resource}"
+      for resource in DESIGN_PATTERNS_RESOURCES),
 )
 GUIDE = "plugins/cxr-game-dev/skills/unity-project-guide/"
 GUIDE_FILES = {
@@ -367,34 +369,49 @@ class BundleValidationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("16 Skill(s)", result.stdout)
 
+    def test_delivered_design_patterns_cannot_be_omitted(self):
+        """即使工程导师不再链接专项说明，完整源码包仍须包含设计模式。"""
+        self._assert_skill_required(DESIGN_PATTERNS_SKILL)
+
     def test_delivered_ui_navigation_cannot_be_omitted(self):
-        directory = self.root / "plugins/cxr-game-dev/skills" / UI_NAVIGATION_SKILL
+        self._assert_skill_required(UI_NAVIGATION_SKILL)
+
+    def _assert_skill_required(self, skill_id):
+        """把整个专项临时移出测试包，重算摘要后检查缺少目录的诊断。"""
+        directory = self.root / "plugins/cxr-game-dev/skills" / skill_id
         directory.resolve().relative_to(self.root.resolve())
-        for name in ui_navigation_files():
-            (self.root / name).unlink()
-        for path in sorted(directory.rglob("*"), reverse=True):
-            if path.is_dir():
-                path.rmdir()
-        directory.rmdir()
-        self.checksums()
-        result = self.validate()
-        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn(f"Missing required Skill: {UI_NAVIGATION_SKILL}", result.stderr)
+        with tempfile.TemporaryDirectory() as omitted:
+            directory.rename(Path(omitted) / skill_id)
+            self.checksums()
+            result = self.validate()
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn(f"Missing required Skill: {skill_id}", result.stderr)
+
+    def test_delivered_design_patterns_requires_each_declared_file(self):
+        """检查设计模式的主说明、显示配置和三份专项参考。"""
+        self._assert_resources_required(DESIGN_PATTERNS_SKILL, DESIGN_PATTERNS_RESOURCES)
 
     def test_delivered_ui_navigation_requires_each_declared_file(self):
-        prefix = f"plugins/cxr-game-dev/skills/{UI_NAVIGATION_SKILL}/"
-        for name in ui_navigation_files():
-            resource = name.removeprefix(prefix)
+        resources = ("SKILL.md", "agents/openai.yaml", *UI_NAVIGATION_REFERENCES)
+        self._assert_resources_required(UI_NAVIGATION_SKILL, resources)
+
+    def _assert_resources_required(self, skill_id, resources):
+        """逐项检查必需文件，避免把链接或摘要错误当成资源检查结果。"""
+        for resource in resources:
+            name = f"plugins/cxr-game-dev/skills/{skill_id}/{resource}"
             with self.subTest(resource=resource):
                 path = self.root / name
                 original = path.read_bytes()
                 path.unlink()
-                self.checksums()
                 try:
+                    self.checksums()
                     result = self.validate()
                     self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-                    expected = resource if resource == "SKILL.md" else f"Missing Skill resource: {resource}"
-                    self.assertIn(expected, result.stderr)
+                    if resource == "SKILL.md":
+                        self.assertIn(skill_id, result.stderr)
+                        self.assertIn(resource, result.stderr)
+                    else:
+                        self.assertIn(f"Missing Skill resource: {resource}", result.stderr)
                 finally:
                     self.write(name, original)
                     self.checksums()
