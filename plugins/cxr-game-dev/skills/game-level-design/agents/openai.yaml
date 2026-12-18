@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏关卡设计"
+  short_description: "围绕路线、视线与关卡状态制作白盒，复查不可逆选择、软锁与恢复条件"
+  default_prompt: "使用 $game-level-design，检查我的关卡路线和最后能改道的位置，给一条失败路径与最小修改。"

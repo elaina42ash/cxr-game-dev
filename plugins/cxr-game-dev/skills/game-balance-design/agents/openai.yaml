@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏数值策划"
+  short_description: "复算资源经济、成长与战斗数值，用临界值、反例和对照检验设计取舍"
+  default_prompt: "使用 $game-balance-design，按已给规则复算两种方案，写出每步收支与刚好能成立的边界。"

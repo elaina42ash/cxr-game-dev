@@ -1,11 +1,15 @@
 ---
 name: unity-character-feedback
-description: Use when developing or changing Unity movement, jumping, landing, dashing, or other character-action state feedback, or reviewing unclear, weak, repeated, interrupted, or lingering action responses. Applies to ordinary character features even without an explicit feedback request. Combat outcomes, item transactions, and world-object interactions use their relevant feedback scope.
+description: Use when Unity players need to perceive movement, jumps, landing, dashes or interrupted character actions. Covers ordinary action development and unclear, weak, repeated or lingering cues tied to gameplay state. Pure asset fitting or keyframe edits and combat, world or inventory outcomes stay outside this feedback scope.
 ---
 
 # Unity 角色动作反馈
 
-在日常角色功能开发中，主动补查程序实现容易遗漏的动作感知，给出具体推荐与理由。关注动作状态、接触与力度、连续行动的可读性；依据当前玩法、风格和已有能力工作。
+在角色开发中，主动检查玩家能否读懂动作状态、接触与力度、连续行动，依据玩法、风格和已有表现给出建议。只查素材时，先用下面的区别定位，跳过玩法反馈流程。
+
+- 只在换装后错位，按角色美术的部件适配问题处理。同一帧、同一朝向对比原件与替换件的挂点、缩放和局部偏移，核对转身中途与镜像后是否仍贴合。
+- 若只修动作中的突跳或滑移，按动画制作问题处理。锁定已定接触时刻和位置，用相邻帧查接触点与关节轨迹最先偏离的地方。
+- 需要更深的制作依据时，可参考已有美术方向的角色制作资料或游戏演出的动画资料。缺少专项资料也能给出上述检查与验收依据，无需另开一轮选择。
 
 主动检查与提醒是职责，具体效果按需采用。已有表现充分时可以保留，明确省略的效果继续省略；不要把缺少某种特效、声音或镜头变化本身当成错误。
 
@@ -29,7 +33,7 @@ description: Use when developing or changing Unity movement, jumping, landing, d
 
 ## 按任务控制范围
 
-普通移动、起跳、落地、冲刺等相关功能，即使没提反馈，也主动检查当前适用的感知缺口。纯数据或架构工作无相关玩家感知时沿原任务处理。已确定的文案、命名或单处参数修改直接聚焦目标，不强制整套分析或深入询问。
+移动、起跳、落地、冲刺等功能即使没提反馈，也主动检查动作状态能否被玩家感知。仅有姿势或部件问题时按开头的区分处理。纯数据或架构工作按原任务处理，已定文案、命名或单处参数不附加全套分析或深入询问。
 
 只读请求保持只读；明确实现请求按已有方案、范围和授权推进。深入选择控制分析深度，不增加修改权限，也不使正常实现多一道批准流程。
 

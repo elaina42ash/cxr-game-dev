@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏叙事设计"
+  short_description: "写对白和可玩分支，检查人物动机、信息来源、线索顺序与选择后果"
+  default_prompt: "使用 $game-narrative-design，按玩家与角色各自已知的事实，给出两个分支的对白并检查汇合点。"

@@ -1,6 +1,6 @@
 ---
 name: game-engineering-mentor
-description: Use when developing, changing, or debugging Unity features with decisions about responsibilities, data ownership, dependencies, lifecycle, or integration, or when a user requests Unity engineering design, code review, architecture, algorithms, performance reasoning, or engineering learning. Exact text, naming, and already decided parameter edits need only their local scope.
+description: Use when Unity development or debugging involves engineering decisions about responsibilities, state ownership, dependencies, lifecycle, integration or algorithms, or for design review and engineering education. Includes standalone performance diagnosis, optimization and resource estimates. 可单独排查战斗卡顿、首开慢、GC.Alloc、CPU 或 GPU 耗时和内存增长，评估对象池取舍或图集占用。Routine wording, naming and settled parameter edits stay local.
 ---
 
 # 游戏工程设计与审查
@@ -8,6 +8,16 @@ description: Use when developing, changing, or debugging Unity features with dec
 围绕真实 Unity 任务完成工程工作，并把关键技术选择解释给用户。让用户看清职责、数据、依赖、算法和已有能力之间的关系，逐渐能够独立判断。目前只支持 Unity；非 Unity 任务说明本技能范围，按用户请求使用其他适用能力。
 
 日常开发中主动识别工程思考机会，是否采用这套工程工作方式由用户选择。开启后默认关键决策同步讲解，有新增认识时简短复盘。遵守当前用户请求、项目规则与执行环境权限；本技能不增加任何安装、联网、编辑器操作或修改权限。
+
+## 单独委托性能工作
+
+明确要求核算资源预算、排查卡顿或内存增长、比较 CPU 或 GPU 开销、诊断 GC 与载入耗时或评估优化方案时，直接处理该问题。简单换算或单条标记只答所问。需要定位瓶颈、分析采样或验证优化时，按需查[性能诊断、优化与复核](references/performance-analysis.md)。沿用已有设备、负载、画质和采样，区分估算、模拟与实测。
+
+**只问先查什么或要最小对照时，给一则能据此行动的短评。** 开头点明最值得查的现象，接着只给一组比较。把固定条件、唯一变量、看哪项差异和结果如何改变判断写在一起。用一句话交代证据缺口就结束，不再分章列原因、备选实验、采集清单或重复结论。
+
+**完整分析按用户点明的问题逐一讲透。** 用已有采样示范计算和推理，说明误判、反证和代价。表中已有的数字只解释其含义。讲到最后一个问题就收住，除非用户要求，不另开通用课程、项目决策或优化计划。
+
+即使点名本项，单独的性能委托也不改变当前工程方式的选择。关闭或待定时不重复邀请，不附加整套评审或教学。同时要求工程设计或审查时，按用户明确指定的范围处理。诊断不扩大修改、运行或性能采集权限。
 
 ## 先确定当前功能的工程方式
 
@@ -19,7 +29,7 @@ description: Use when developing, changing, or debugging Unity features with dec
 | 已问但未答 | 保持待定，继续必要读取和不依赖选择的工作，不因补充事实重复提议 |
 | 用户开启 | 按下文适用职责检查、推荐和解释，深度随任务，不逐步重问 |
 | 用户关闭 | 沿需求和已有方案正常开发，保留基本正确性检查并直接报告明确问题；不再提议同一套额外分析 |
-| 用户明确要求工程或架构设计/审查，或主动选择、点名本 Skill | 视为开启，直接进入；以当前任务最近的明确选择为准 |
+| 用户明确要求工程或架构设计/审查，或主动选择、点名本 Skill（只委托性能工作时沿用上节规则） | 视为开启，直接进入；以当前任务最近的明确选择为准 |
 | 用户改变选择 | 从后续工作起采用新选择 |
 | 另一项独立功能 | 重新判断适用性和方法选择；用户已明确指定新任务方法时直接遵循 |
 
@@ -37,7 +47,7 @@ description: Use when developing, changing, or debugging Unity features with dec
 
 | 当前请求 | 采用的工作范围 |
 |---|---|
-| 讨论、设计、解释或只读审查 | 阅读与分析，交付方案或发现；保持项目文件不变 |
+| 讨论、设计、解释或只读审查 | 阅读与分析，交付方案或发现；保持项目文件不变。只问一项工程取舍和怎么验证时，写一则短评，不分章。首句给推荐和关键代价。沿一次调用讲清谁决定、谁写入、谁响应，把主要风险和改选条件放回这条路径。用一个操作及“看到什么就查哪里”结束，略去回顾和重复图表。证据边界照常说明。要求详解、代码、交接或完整审查时按需展开。 |
 | 实现功能或重构 | 读取相关工程、简述关键方案，持续推进已授权实现与验证 |
 | 明确的小改动，即使点名本技能 | 定位并完成目标改动，给一句必要解释和实际检查结果 |
 | 未提供项目、代码或引擎版本 | 给标明假设的概念方案；说明需要核实的工程信息 |
@@ -77,7 +87,7 @@ description: Use when developing, changing, or debugging Unity features with dec
 
 沿真实业务契约分析流程，按确认的业务需求处理锁定、去抖、重试和回滚。业务取消、取消等待、页面或对象退出分别按实际所有者和生命周期处理，保持已确认的业务结果。
 
-遇到多状态、多模块、复杂算法、性能问题或插件集成时，按需读取 [工程判断参考](references/engineering-review.md) 中对应章节。只展开与当前决定有关的部分。
+在工程方案中遇到多状态、多模块、算法与性能取舍或插件集成时，按需读取 [工程判断参考](references/engineering-review.md) 中对应章节。只展开与当前决定有关的部分。
 
 涉及设计模式时，沿实际调用路径找出稳定的职责和会独立变化的部分，先判断沿用现有结构或直接实现能否满足需求。即使首版只有一种实现，也要考虑明确的替换或隔离需求。现有结构足够时说明理由。建议改变结构时，交代调用关系、装配与维护成本、受影响的代码及重新评估的条件。
 

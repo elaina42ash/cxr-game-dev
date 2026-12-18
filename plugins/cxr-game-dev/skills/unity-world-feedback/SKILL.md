@@ -1,6 +1,6 @@
 ---
 name: unity-world-feedback
-description: Use when developing or changing Unity door, mechanism, interactable-prop, or environmental-destruction feedback, or reviewing unclear world-object states, delayed or remote consequences, repeated activation cues, and restored interaction states. Applies to ordinary world interactions without an explicit feedback request. Pure scene startup/loading, scenery creation, combat-hit results, and item transactions have their relevant task scope.
+description: Use when Unity gameplay interactions with doors, mechanisms, props or destructible environments need readable state changes, including delayed or remote consequences, repeated cues and restoration after loading. Includes ordinary development of these interactions. Static scenery assembly, camera occlusion alone, scene startup, combat and inventory outcomes stay outside this feedback scope.
 ---
 
 # Unity 场景交互反馈
@@ -21,7 +21,7 @@ description: Use when developing or changing Unity door, mechanism, interactable
 | 已询问但未回答 | 保持待定，不当作同意或拒绝；必要读取及不依赖选择的工作继续 |
 | 明确要求本项深入 | 直接按请求展开，以最近明确选择为准，不替其他 Skill 作选择 |
 
-“帮我看看”“下一步怎么做”先做基础判断。提示强度与探索留白有实际冲突时，可说明进一步比较的价值。只问眼前最必要的提示时，按已发生的事实直接交付，不附源码评审、后续方案或深入邀请。本轮要求简短不重置深入选择。详细比较、参数和接入设计按明确请求或同意展开。
+“帮我看看”“下一步怎么做”先做基础判断。**只问几个时点如何反馈，就按用户列的时点各说明一次。** 每项把成立条件和玩家能感知的变化写在一起。若用表格，表格本身就是答复，不再逐段重讲、重画时序、追加验收表或深入邀请。简短只影响本轮篇幅。确有提示强度与探索留白的取舍时可说明比较价值，详细方案按明确请求或同意展开。
 
 同一目标的补充、修复、验证和跨文件工作沿用本项选择，新消息或阶段变化不重置；新独立功能重新判断，用户已指定新任务深度时直接遵循。用户可随时改选，不建立跨会话偏好、持久记忆、全局配置或插件开关。
 
@@ -29,7 +29,9 @@ description: Use when developing or changing Unity door, mechanism, interactable
 
 ## 触发与任务范围
 
-普通门、机关、交互物和环境破坏相关功能，即使没提反馈，也主动检查当前感知问题。纯场景启动/加载、资产制作或无相关玩家感知的数据/架构工作按原任务处理。已确定的小文案或参数修改聚焦目标，不强制全套分析或深入询问。
+开发门、机关、交互物或环境破坏时，即使没提反馈，也检查玩家能否辨认操作结果。纯场景加载或无关感知的数据工作按原任务处理。已定小文案或参数修改不附全套分析或深入询问。
+
+只查拼装和遮挡时，按场景美术问题处理。把两侧端点换到同一坐标系和单位，先算间隙或重叠。沿原路线和镜头另查遮挡，仅凭平面尺寸不能断言实际遮挡程度。需要深入时可参考美术方向的场景制作资料。无需等待其他专业或补充机关玩法。
 
 只读保持只读；明确实现按现有方案、范围和授权推进。深入选择控制分析深度，不增加修改权限，也不使常规实现多一道批准流程。
 
@@ -58,6 +60,6 @@ description: Use when developing or changing Unity door, mechanism, interactable
 
 本项说明感知目的、基本触发/结束和局部协调。完整分阶段机关演出、跨对象同步或统一流程控制按相关编排任务展开，不强制依赖另一个 Skill、框架或反馈产品。
 
-围绕同一因果关系给一份答复。给玩家的文字用游戏里的说法，表达此刻已成立的变化。受理阶段可以暗示回应，避免照搬接口术语、提前宣布结果或虚构声光表现。相关错误按影响提醒。参数注明前提与依据，区分事实、建议和未知。
+用游戏里的说法表达已成立的变化。机关响应时让玩家知道操作被接受，远处的结果要等对应事实成立再提示。预计时长不能代替完成信号。读档按保存的当前状态恢复，别把已发生的动作当成新触发。沿用项目实际能力，区分事实、建议和未知，标明参数前提与依据。
 
 源码/资源、只读 Editor 状态、实际运行、性能和体验证据分别说明。按项目规则与当前授权验证，不为补齐检查自行编译、运行、构建、安装依赖或改资产。默认聊天交付，额外文档和长期记录按请求或项目约定处理。

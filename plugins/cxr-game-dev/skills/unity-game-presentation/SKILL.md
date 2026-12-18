@@ -1,6 +1,6 @@
 ---
 name: unity-game-presentation
-description: Use when developing, designing, or reviewing complete Unity game presentations with stage timing, parallel cues, synchronization, playback control, or restoration needs, including combat, cutscenes, entrances, world reveals, reward displays, UI-led and single-object sequences. Applies to relevant ordinary features without an explicit presentation request. Routine single-feedback tweaks or data-only work keep their local scope.
+description: Use when a Unity game needs animation or audio work, even for a single clip, or when coordinating presentation timing. 包括游戏动画制作与审查、关键帧修正、接触滑移、关节突跳，游戏音频设计与诊断、循环接缝、环境声、音乐过渡、空间听感和混音。Covers ordinary gameplay features with timed cues, synchronization, playback control or restoration, including combat, entrances, reveals, rewards, UI or single objects. Routine state cues and data alone stay local.
 ---
 
 # Unity 游戏演出与时序编排
@@ -8,6 +8,15 @@ description: Use when developing, designing, or reviewing complete Unity game pr
 帮助程序开发者补查整段过程的演出机会，设计清楚的重点与节奏，将动画、特效、声音、镜头、屏幕表现和 UI 组织成完整过程。既提供表现设计，也说明编排、控制、接入和验证；以真实玩法、项目风格及已有能力为依据。
 
 一个对象、一种通道也可以形成完整演出。阶段和通道按目标采用，已有表现充分时可保留；重点是玩家需要感受到什么，以及整段过程怎样配合。
+
+## 单独委托动画或音频
+
+按要修的对象判断。只要调整动作本身或声音本身，即使用户用症状描述、没有源文件或已拒绝整段编排，也直接做这一项。复用已定镜头、动作条件和玩法结果。只问一个故障时，交代如何区分原因、局部修整和复核即可，说明缺证据的部分，省去整套制作教程。
+
+- **动画。** 姿势突跳、接触滑移或循环不连贯，按[游戏动画制作与交接](references/animation-production.md)定位首次偏差。对齐相邻帧与同一空间的接触点，区分动作轨迹和换装后的部件适配。保留锁定的时点、位置与时长。按委托交付姿势、可编辑动作、预览或逐帧修正依据。
+- **音频。** 音效、环境声、音乐、空间听感和混音的制作或诊断，按[游戏音频设计、制作与复核](references/audio-production.md)定位到时间和声部。循环异常先区分源音拼接、导入与实际播放，复核声道关系和既定周期。按委托交付声音、可编辑分轨、播放依据或修整建议。
+
+单独委托不改变整段演出的深入选择。此前拒绝深入或还没回答，仍可完成明确委托的工作。只问命名、局部参数或一处问题，就在该范围内作答。只要求整段时序时，复用已有动作和声音，无需另做素材。以下选择适用于整段演出的分析与编排。
 
 ## 当前功能的深入选择
 
@@ -33,7 +42,7 @@ description: Use when developing, designing, or reviewing complete Unity game pr
 1. **主动补查整段过程**：确认当前任务与实际 Unity 工程，读取相关入口、规则和必要素材，复用已有认识。关注注意力、阶段、结果、衔接与干扰，说明影响与简短推荐；纯数据/架构工作无玩家表现时保持原范围。
 2. **设计表现与节奏**：需要完整方案时读[表现设计](references/presentation-design.md)，围绕实际表达目标给一套推荐、理由和代价；有实质差异再比较备选。具体效果按需采用，参数给前提和调整依据。
 3. **明确编排与完成依据**：涉及阶段、先后/并行、多对象同步时读[顺序与生命周期](references/sequence-and-lifecycle.md)。区分请求、接受、视觉节点、业务结果和表现完成；说明谁推进、等待什么及哪些部分可独立结束。
-4. **处理控制和恢复**：按实际需要判断暂停、恢复、变速、跳过、失败与中断，分别解释停止等待、停止演出及业务取消。按所有者处理临时状态、连续触发和复用，避免旧收尾影响新过程。
+4. **处理控制和恢复**：按实际需要判断暂停、恢复、变速、跳过、失败与中断，分别解释停止等待、停止演出及业务取消。跳过时按已确认的状态交接，未约定的结束姿态不从正常结尾推断。按所有者处理临时状态、连续触发和复用，避免旧收尾影响新过程。
 5. **实际工程接入**：需要配置、调用或实现时读[Unity 接入](references/unity-integration.md)，核实原生、自研和第三方的真实版本、入口、资源与绑定。说清可配置、可复用及必要的局部实现；新增公共能力解释收益、影响和成本。
 6. **审查、预览与调整**：审查或验收时读[审查与预览](references/review-and-preview.md)，以真实行为和要求区分问题、条件风险与体验建议；按允许方式预览或静态核对，给具体可观察的调整与验收点。
 

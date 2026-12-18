@@ -9,11 +9,23 @@ import unittest
 
 
 SOURCE = Path(__file__).resolve().parents[1]
+# 测试独立列出交付文件，避免校验器漏列资料时测试副本也跟着遗漏。
+ENGINEERING_SKILL = "game-engineering-mentor"
+ENGINEERING_RESOURCES = (
+    "SKILL.md", "agents/openai.yaml", "references/engine-integration.md",
+    "references/engineering-review.md", "references/performance-analysis.md",
+)
 DESIGN_PATTERNS_SKILL = "unity-design-patterns"
 DESIGN_PATTERNS_RESOURCES = (
     "SKILL.md", "agents/openai.yaml", "references/pattern-selection.md",
     "references/unity-integration.md", "references/review-and-adoption.md",
 )
+DESIGN_SPECIALTIES = {
+    "game-level-design": "references/level-design-and-production.md",
+    "game-balance-design": "references/numerical-design-and-validation.md",
+    "game-narrative-design": "references/narrative-design-and-validation.md",
+    "game-ai-design": "references/game-ai-design-and-validation.md",
+}
 BASE_FILES = (
     ".agents/plugins/marketplace.json", ".gitattributes", ".gitignore",
     "README.md", "CODEX_HANDOFF.md", "VALIDATION.md", "validate_bundle.py",
@@ -21,12 +33,13 @@ BASE_FILES = (
     "plugins/cxr-game-dev/.codex-plugin/plugin.json",
     "plugins/cxr-game-dev/assets/composer-icon.svg",
     "plugins/cxr-game-dev/assets/logo.svg",
-    "plugins/cxr-game-dev/skills/game-engineering-mentor/SKILL.md",
-    "plugins/cxr-game-dev/skills/game-engineering-mentor/agents/openai.yaml",
-    "plugins/cxr-game-dev/skills/game-engineering-mentor/references/engine-integration.md",
-    "plugins/cxr-game-dev/skills/game-engineering-mentor/references/engineering-review.md",
+    *(f"plugins/cxr-game-dev/skills/{ENGINEERING_SKILL}/{resource}"
+      for resource in ENGINEERING_RESOURCES),
     *(f"plugins/cxr-game-dev/skills/{DESIGN_PATTERNS_SKILL}/{resource}"
       for resource in DESIGN_PATTERNS_RESOURCES),
+    *(f"plugins/cxr-game-dev/skills/{skill_id}/{resource}"
+      for skill_id, topic in DESIGN_SPECIALTIES.items()
+      for resource in ("SKILL.md", "agents/openai.yaml", topic)),
 )
 GUIDE = "plugins/cxr-game-dev/skills/unity-project-guide/"
 GUIDE_FILES = {
@@ -75,6 +88,7 @@ PRESENTATION_SKILL = "unity-game-presentation"
 PRESENTATION_REFERENCES = (
     "references/presentation-design.md", "references/sequence-and-lifecycle.md",
     "references/unity-integration.md", "references/review-and-preview.md",
+    "references/animation-production.md", "references/audio-production.md",
     "references/types/combat.md", "references/types/narrative.md",
     "references/types/entrances-and-reveals.md", "references/types/world.md",
     "references/types/rewards-and-results.md",
@@ -101,6 +115,7 @@ GAME_DESIGN_REFERENCES = (
     "references/systems-and-balance.md", "references/content-and-player-journey.md",
     "references/theory-and-teaching.md", "references/prototype-and-playtest.md",
     "references/design-documentation.md",
+    "references/production-planning-and-scope.md",
 )
 
 ART_DIRECTION_SKILL = "unity-art-direction"
@@ -109,6 +124,8 @@ ART_DIRECTION_REFERENCES = (
     "references/domain-planning.md", "references/concept-previews.md",
     "references/theory-and-teaching.md", "references/production-feasibility.md",
     "references/planning-documentation.md",
+    "references/character-art-production.md", "references/scene-art-production.md",
+    "references/shader-and-rendering.md",
 )
 
 
@@ -364,10 +381,11 @@ class BundleValidationTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15,
         )
 
-    def test_complete_sixteen_skill_bundle_is_accepted(self):
+    def test_complete_twenty_skill_bundle_is_accepted(self):
+        """完整测试副本包含原有十六项和四项可独立选择的专业。"""
         result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("16 Skill(s)", result.stdout)
+        self.assertIn("20 Skill(s)", result.stdout)
 
     def test_delivered_design_patterns_cannot_be_omitted(self):
         """即使工程导师不再链接专项说明，完整源码包仍须包含设计模式。"""
@@ -381,11 +399,17 @@ class BundleValidationTests(unittest.TestCase):
         directory = self.root / "plugins/cxr-game-dev/skills" / skill_id
         directory.resolve().relative_to(self.root.resolve())
         with tempfile.TemporaryDirectory() as omitted:
-            directory.rename(Path(omitted) / skill_id)
-            self.checksums()
-            result = self.validate()
-            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn(f"Missing required Skill: {skill_id}", result.stderr)
+            moved = Path(omitted) / skill_id
+            directory.rename(moved)
+            try:
+                self.checksums()
+                result = self.validate()
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(f"Missing required Skill: {skill_id}", result.stderr)
+            finally:
+                # 下一个专业必须在完整副本上单独验证。
+                moved.rename(directory)
+                self.checksums()
 
     def test_delivered_design_patterns_requires_each_declared_file(self):
         """检查设计模式的主说明、显示配置和三份专项参考。"""
@@ -493,20 +517,9 @@ class BundleValidationTests(unittest.TestCase):
         self.assertIn(ART_DIRECTION_SKILL, result.stderr)
 
     def test_delivered_art_direction_requires_each_declared_file(self):
-        prefix = "plugins/cxr-game-dev/skills/{}/".format(ART_DIRECTION_SKILL)
-        for name in art_direction_files():
-            with self.subTest(resource=name):
-                path = self.root / name
-                original = path.read_bytes()
-                path.unlink()
-                self.checksums()
-                try:
-                    result = self.validate()
-                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-                    self.assertIn(name.removeprefix(prefix), result.stderr)
-                finally:
-                    self.write(name, original)
-                    self.checksums()
+        """逐项检查美术方向的主说明、显示配置与制作和渲染等参考资料。"""
+        resources = ("SKILL.md", "agents/openai.yaml", *ART_DIRECTION_REFERENCES)
+        self._assert_resources_required(ART_DIRECTION_SKILL, resources)
 
     def test_delivered_game_design_cannot_be_omitted(self):
         files = game_design_files()
@@ -528,21 +541,17 @@ class BundleValidationTests(unittest.TestCase):
                 self.write(name, text.encode("utf-8"))
             self.checksums()
 
+    def test_design_specialties_require_directory_and_local_resources(self):
+        """每项独立检查目录、主说明、显示配置和本地专题的缺失诊断。"""
+        for skill_id, topic in DESIGN_SPECIALTIES.items():
+            with self.subTest(skill=skill_id):
+                self._assert_skill_required(skill_id)
+                self._assert_resources_required(skill_id, ("SKILL.md", "agents/openai.yaml", topic))
+
     def test_delivered_game_design_requires_each_declared_file(self):
-        prefix = "plugins/cxr-game-dev/skills/{}/".format(GAME_DESIGN_SKILL)
-        for name in game_design_files():
-            with self.subTest(resource=name):
-                path = self.root / name
-                original = path.read_bytes()
-                path.unlink()
-                self.checksums()
-                try:
-                    result = self.validate()
-                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-                    self.assertIn(name.removeprefix(prefix), result.stderr)
-                finally:
-                    self.write(name, original)
-                    self.checksums()
+        """检查游戏设计全部交付文件，包括没有正文链接的测试副本中的专项资料。"""
+        resources = ("SKILL.md", "agents/openai.yaml", *GAME_DESIGN_REFERENCES)
+        self._assert_resources_required(GAME_DESIGN_SKILL, resources)
 
     def test_delivered_editor_ui_cannot_be_omitted(self):
         files = editor_ui_files()
@@ -674,19 +683,8 @@ class BundleValidationTests(unittest.TestCase):
             self.checksums()
 
     def test_delivered_game_presentation_requires_each_reference(self):
-        for name in PRESENTATION_REFERENCES:
-            with self.subTest(resource=name):
-                path = self.root / "plugins/cxr-game-dev/skills" / PRESENTATION_SKILL / name
-                original = path.read_bytes()
-                path.unlink()
-                self.checksums()
-                try:
-                    result = self.validate()
-                    self.assertNotEqual(result.returncode, 0)
-                    self.assertIn(name, result.stderr)
-                finally:
-                    path.write_bytes(original)
-                    self.checksums()
+        """演出类型、动画和音频资料缺失时，错误须指明对应的必备文件。"""
+        self._assert_resources_required(PRESENTATION_SKILL, PRESENTATION_REFERENCES)
 
     def test_delivered_gameplay_skill_cannot_be_omitted(self):
         for skill_id in GAMEPLAY_SKILLS:
@@ -801,12 +799,8 @@ class BundleValidationTests(unittest.TestCase):
         self.assertIn("unity-evidence.md", result.stderr)
 
     def test_original_mentor_resources_remain_required(self):
-        name = "plugins/cxr-game-dev/skills/game-engineering-mentor/agents/openai.yaml"
-        (self.root / name).unlink()
-        self.checksums()
-        result = self.validate()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("agents/openai.yaml", result.stderr)
+        """使用真实工程导师资料，区分必备文件缺失和正文断链。"""
+        self._assert_resources_required(ENGINEERING_SKILL, ENGINEERING_RESOURCES)
 
     def test_local_serena_state_is_outside_bundle_integrity(self):
         self.write(".serena/project.local.yml", b"local_state: only\n")

@@ -1,4 +1,4 @@
 interface:
   display_name: "游戏设计共创与指导"
-  short_description: "从模糊想法到完整游戏设计，主动补查玩法与系统盲区，结合专业术语、相关理论和原型试玩验证"
+  short_description: "从玩法创意和玩家选择出发，梳理系统、原型与试玩，按人手和工期取舍制作范围"
   default_prompt: "使用 $game-design-mentor，帮我从当前想法出发进行游戏设计，主动检查设计盲区，结合专业术语与相关理论讲解，逐步推荐方案与验证办法。"

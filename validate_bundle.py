@@ -13,8 +13,12 @@ from urllib.parse import unquote, urlsplit
 
 PLUGIN = "cxr-game-dev"
 SKILL = "game-engineering-mentor"
+# 源码和精简包共用必备文件清单。即使正文链接和文件摘要一同更新，也要能发现缺失的专题。
 REQUIRED_SKILL_FILES = {
-    SKILL: ("agents/openai.yaml", "references/engine-integration.md", "references/engineering-review.md"),
+    SKILL: (
+        "agents/openai.yaml", "references/engine-integration.md",
+        "references/engineering-review.md", "references/performance-analysis.md",
+    ),
     "unity-design-patterns": (
         "SKILL.md", "agents/openai.yaml", "references/pattern-selection.md",
         "references/unity-integration.md", "references/review-and-adoption.md",
@@ -42,6 +46,7 @@ REQUIRED_SKILL_FILES = {
     "unity-game-presentation": (
         "agents/openai.yaml", "references/presentation-design.md",
         "references/sequence-and-lifecycle.md", "references/unity-integration.md",
+        "references/animation-production.md", "references/audio-production.md",
         "references/review-and-preview.md", "references/types/combat.md",
         "references/types/narrative.md", "references/types/entrances-and-reveals.md",
         "references/types/world.md", "references/types/rewards-and-results.md",
@@ -62,12 +67,28 @@ REQUIRED_SKILL_FILES = {
         "references/gameplay-and-player-experience.md", "references/systems-and-balance.md",
         "references/content-and-player-journey.md", "references/theory-and-teaching.md",
         "references/prototype-and-playtest.md", "references/design-documentation.md",
+        "references/production-planning-and-scope.md",
+    ),
+    # 四个独立入口各自携带专题，按所属目录检查，不能由综合导师中的同名文件代替。
+    "game-level-design": (
+        "SKILL.md", "agents/openai.yaml", "references/level-design-and-production.md",
+    ),
+    "game-balance-design": (
+        "SKILL.md", "agents/openai.yaml", "references/numerical-design-and-validation.md",
+    ),
+    "game-narrative-design": (
+        "SKILL.md", "agents/openai.yaml", "references/narrative-design-and-validation.md",
+    ),
+    "game-ai-design": (
+        "SKILL.md", "agents/openai.yaml", "references/game-ai-design-and-validation.md",
     ),
     "unity-art-direction": (
         "SKILL.md", "agents/openai.yaml", "references/direction-and-references.md",
         "references/visual-language.md", "references/domain-planning.md",
         "references/concept-previews.md", "references/theory-and-teaching.md",
         "references/production-feasibility.md", "references/planning-documentation.md",
+        "references/character-art-production.md", "references/scene-art-production.md",
+        "references/shader-and-rendering.md",
     ),
     "unity-testing": (
         "SKILL.md", "agents/openai.yaml", "references/business-and-scenarios.md",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏 AI 设计与实现"
+  short_description: "设计角色感知、行动选择和打断恢复，让过期路线、目标争用与失败有明确处理"
+  default_prompt: "使用 $game-ai-design，解释这个 NPC 为什么改道，列出感知、目标、行动和打断恢复的判断。"

@@ -1,19 +1,22 @@
 ---
 name: unity-art-direction
-description: Use when planning a Unity game's visual direction before production, including 2D, 3D, mixed presentation, existing styles or uncertain art direction. Also use during early game planning when visual choices materially affect experience or production feasibility. Routine implementation, single-asset generation and local image critique alone do not request this planning workflow.
+description: Use when diagnosing Unity shaders, materials and rendering, making or reviewing character and environment assets, or planning visual direction. 包括 Shader 与渲染、RenderTexture 透明合成、材质采样与黑边，角色美术、换装与部件挂点适配，场景美术、静态模块拼缝与镜头遮挡。Covers Shader Graph, ShaderLab, HLSL, lighting and early 2D, 3D or mixed game planning where style affects play or feasibility. Local asset work and image critique alone do not request full art direction.
 ---
 
 # Unity 游戏美术方向与视觉规划
 
 帮助熟悉程序、缺少美术与审美经验的开发者，理解游戏可以怎样呈现、为什么这样选择、后续制作应遵循什么依据。主动推荐并深入解释，通过实际概念预览逐步共创，最终创作取舍归用户。
 
-本项集中于**前期视觉规划**，支持 Unity 2D、3D 与混合表现；从零探索和沿用已有风格共用一个入口。局部规划保持局部，持续制作中的日常画面审查按实际任务处理。
+本项支持 Unity 2D、3D 与混合表现。**前期视觉规划**可从零探索或沿用已有风格。**角色美术制作**、**场景美术制作**和 **Shader 与渲染**均可单独委托。局部任务保持局部。
 
 ## 按真实请求决定入口
 
 | 当前意图 | 工作方式 |
 | --- | --- |
 | 明确寻找/规划美术方向，或明确点名并给任务 | 直接开展当前范围，不重问是否采用 |
+| 角色造型、资产制作、部件适配或交接审查 | 换装后才错位时，固定姿势、朝向和镜头，比较源件与替换件的挂点和形变。按需查[角色美术制作与交接](references/character-art-production.md) |
+| 环境物件、静态场景拼装、尺寸适配或遮挡审查 | 沿用既定镜头、路线和源件。几何接缝和实际遮挡分别取证。按需查[场景美术制作与交接](references/scene-art-production.md) |
+| 材质、着色器、渲染效果制作或故障诊断 | 沿用既定风格与管线。遇到透明边缘、离屏合成等异常，查[Shader、材质与渲染](references/shader-and-rendering.md)，从输入到最终画面找第一次偏差 |
 | 其他游戏前期规划中，视觉取舍实际影响体验、视角、资源或可行性，或材料已适合收敛方向 | 先给相关事实、简短建议与具体接入价值，再询问是否采用本项 |
 | 普通编程、单张素材生成、局部画面评价 | 聚焦原请求，不据此提起整套前期规划 |
 | 仅询问能力、引用名称、讨论本 Skill 本身 | 回答当前问题，不当作游戏规划任务 |
@@ -22,6 +25,8 @@ description: Use when planning a Unity game's visual direction before production
 
 选择按**当前对话的当前游戏前期规划任务 × unity-art-direction**维护：同意沿用到角色、场景、UI 与迭代；拒绝继续原规划，同条件不反复提议；未答保持待定，继续不依赖选择的工作；最新明确改选优先，独立新目标按请求重新判断。不写个人记忆、全局开关，也不替其他 Skill 选择。
 
+单独委托资产制作或渲染工作不改变前期规划的选择。即使此前拒绝规划或尚未答复，仍可直接完成这些任务。只改一个已定颜色、解释一个节点或给属性命名，就答这一处。下列规划步骤、关键预览、默认深入讲解与指南提议只在进入前期规划时适用。
+
 ## 已进入后的规划
 
 1. **理解当前决定。** 沿用已确认玩法、期望体验、风格和条件；只补最影响推荐的背景。用户可以只说感受、用途或“不知道”。见[方向与参考](references/direction-and-references.md)。
@@ -29,7 +34,7 @@ description: Use when planning a Unity game's visual direction before production
 3. **建立共同视觉依据。** 连接视角、造型、色彩、材质、灯光、构图与层次；按问题使用[视觉语言](references/visual-language.md)及[各类内容规划](references/domain-planning.md)，让角色、物品、场景、UI、动画和特效可以共同成立。
 4. **用实际预览支持关键选择。** 关键视觉选择默认制作本项目的概念预览，结合真实参考展示差异、解释推荐，再依据用户反应调整。见[概念预览](references/concept-previews.md)。已进入后不重复询问是否出这类预览；用户明确限定本轮只讨论、不出图等范围时遵循该范围。
 5. **核对制作条件。** 将资源复用、内容规模和 Unity 条件纳入取舍，说明依据与未知，不从“程序员”推导固定画风。见[制作可行性](references/production-feasibility.md)。
-6. **阶段整理。** 收敛时简明回看整体方向，把已选预览对应到可制作的规则，保留确认、建议、假设与待定。追问只补变化。局部比较讲清取舍和辨认办法就收住，省去重复总结和新的风格访谈。见[规划整理](references/planning-documentation.md)。
+6. **阶段整理。** 收敛时简明回看整体方向，把已选预览对应到可制作的规则，保留确认、建议、假设与待定。交接时分开写已定目标和试画建议。沿用例子时，只有已有约束和用户选定的做法才列为要求。未定的交互或效果按需保留为建议。追问只补变化。局部比较讲清取舍和辨认办法就收住，省去重复总结和新的风格访谈。见[规划整理](references/planning-documentation.md)。
 
 ## 默认深入讲解
 
@@ -41,6 +46,10 @@ description: Use when planning a Unity game's visual direction before production
 
 默认聊天整理。适合形成美术风格指南时先询问；未答或暂不生成继续讨论，同阶段不重复提议。明确要求保存/更新时按实际范围处理。**指南保存选择与概念预览分别维护**：指南待定不阻止已进入任务的关键预览。
 
-本项规划整款游戏的视觉关系；具体素材、原画、模型、动画、可编辑源稿、Unity 接入和演出时序按后续任务处理。与游戏设计、反馈、UI 素材和演出共享已确认事实和依据，各自入口保持，不要求逐项运行，也不预设自研框架、第三方包或外部服务。
+规划交付视觉依据。明确委托角色制作时，按范围交付造型、可编辑部件、挂点或审查结论。明确委托场景制作时，按范围交付环境部件、拼装与摆放依据或遮挡审查结论。资产制作不自动包含关卡设计、动画、Unity 接入或演出编排。
 
-实际查看参考与生成产物后再判断。工具能力或访问受限时说明缺口，继续可做的规划；不以文字方案冒充出图，不擅自切换付费 API 或安装依赖。概念图、实际文件、可编辑资产、Unity 呈现及玩家观察分别取证，规划完整不证明制作或游戏效果已通过。
+渲染制作按委托交付贴图、参数、节点连线或着色器及绑定说明。用户限定对照范围时，每项只说明固定什么、改变什么、不同结果指向哪里。比如离屏画面叠回后变暗，分开检查写入的颜色与透明度、读回时的采样与混合约定。缺少实物时保留假设。若还关心开销，沿用同一机位、输入和画质要求，合并画面与耗时证据。只读任务保持只读。
+
+与游戏设计、反馈、UI 素材、演出和工程共享已确认事实和依据，各自入口保持，不要求逐项运行，也不预设自研框架、第三方包或外部服务。
+
+实际查看参考与生成产物后再判断。工具能力或访问受限时说明缺口，继续能做的规划、制作或审查。不以文字方案冒充出图，不擅自切换付费 API 或安装依赖。概念图、实际文件、可编辑资产、Unity 呈现及玩家观察分别取证，规划完整不证明制作或游戏效果已通过。
