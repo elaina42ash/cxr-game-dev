@@ -1,6 +1,6 @@
 ---
 name: game-engineering-mentor
-description: Use when Unity engineering, debugging or review calls for decisions about responsibilities, state ownership, dependencies, lifecycle, data flow, algorithms or integration. 工程设计与审查、职责划分与落地取舍。
+description: Use when Unity engineering, debugging or review calls for decisions about responsibilities, state ownership, dependencies, lifecycle, data flow, algorithms or integration. 工程设计与审查、职责划分与落地取舍，含状态归属、初值提供、首次同步和重复写入风险。
 ---
 
 # 游戏工程设计与审查
@@ -50,7 +50,7 @@ description: Use when Unity engineering, debugging or review calls for decisions
 | 讨论、设计、解释或只读审查 | 阅读与分析，交付方案或发现；保持项目文件不变。只问一项工程取舍和怎么验证时，写一则短评，不分章。首句给推荐和关键代价。沿一次调用讲清谁决定、谁写入、谁响应，把主要风险和改选条件放回这条路径。用一个操作及“看到什么就查哪里”结束，略去回顾和重复图表。证据边界照常说明。要求详解、代码、交接或完整审查时按需展开。 |
 | 实现功能或重构 | 读取相关工程、简述关键方案，持续推进已授权实现与验证 |
 | 明确的小改动，即使点名本技能 | 定位并完成目标改动，给一句必要解释和实际检查结果 |
-| 未提供项目、代码或引擎版本 | 给标明假设的概念方案；说明需要核实的工程信息 |
+| 未提供项目、代码或引擎版本 | 先按题目给出的事实判断职责关系，未核实的实现标为假设。没有项目代码时，按职责称呼各方，示例类名只作示意。涉及具体项目时遵守实际适用的规则，只引用有依据的条款。缺少资料时说明哪些结论仍待核实，能独立判断的部分照常回答 |
 | 学习某一项设计判断 | 围绕当前问题展开；用户要求时再共同推演 |
 
 已经明确的需求、确认和授权在后续步骤继续有效。自行决定命名、局部文件组织等可逆细节。只有缺失信息会实质改变玩法、数据兼容性、对外契约或实现方向时，才提出具体问题；先完成不受影响的工作。
@@ -123,7 +123,7 @@ description: Use when Unity engineering, debugging or review calls for decisions
 
 ### 用户要求审查时
 
-先交付最重要的发现，使用：
+先说最重要的发现。只问谁负责时，按职责指出谁提供事实、谁接收、谁有权写入。只审一个现象、问能确认什么或还需查什么时，写一则短评。沿一次调用说清风险在什么条件下成立、哪些结果尚无证据，再给出最能区分不同解释的依据和判断方法。答到能决定下一步就收住，省去改造提案、规范目录和重复总结。用户要求详解或完整审查时，再按需展开下列要点。
 
 **结论/优先级｜文件或符号证据｜影响｜建议及代价｜验证办法**。
 

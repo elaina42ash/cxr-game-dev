@@ -1,6 +1,6 @@
 ---
 name: unity-ui-feedback
-description: Use when building, assembling, or changing Unity game UI in uGUI or UI Toolkit, including copy, fonts, spacing, styles, visible states, and motion, or when reviewing unclear, inconsistent, duplicated or interrupted interaction feedback. Applies even when a UI feature request does not explicitly mention feedback. Pure data or architecture tasks without UI interaction do not trigger a full feedback review.
+description: Use when building, assembling, or changing Unity game UI in uGUI or UI Toolkit, including copy, fonts, spacing, styles, visible states, and motion, or when reviewing unclear, inconsistent, duplicated or interrupted interaction feedback. Applies even when a UI feature request does not explicitly mention feedback. Pure data or architecture tasks without UI interaction do not trigger a full feedback review. 处理按钮反馈、界面状态、异步等待和重开后的显示。
 ---
 
 # Unity UI 交互反馈
@@ -11,11 +11,15 @@ description: Use when building, assembling, or changing Unity game UI in uGUI or
 
 ## 按任务确定工作深度
 
+只问控件状态或提示语时，按实际能确认的结果各举一个文案例子。等待、失败与结果未知要能区分，同一状态不用图表和正文各讲一遍。
+
+只问数据由谁持有、首次显示怎样同步时，沿现有读取路径简短说明职责。由持有业务状态的一方提供当前值，负责绑定的一方在建立或恢复绑定时取得有效快照，显示层据此更新。检查取值与后续通知之间会不会漏掉变化。没有工程依据时，不指定具体框架、类型或绑定方式。
+
 | 请求 | 工作范围 |
 | --- | --- |
 | 新建界面、增加 UI 功能 | 主动检查相关交互，给出整体或局部反馈建议 |
 | 修改控件或页面切换 | 聚焦受影响的状态、触发和过程衔接 |
-| 设计讨论、只读审查 | 读取材料，保持只读。只查某个现象时直接短答，用户要完整评审时再系统展开 |
+| 设计讨论、只读审查 | 读取材料，保持只读。只查某个现象就直接说判断、依据与缺口。多个专业共同回答时只补本次操作尚缺的内容。完整评审按需展开 |
 | 明确要求实现 | 按下方规则处理预览选择，在当前授权内完成配置或修改，并验证实际可验证部分 |
 | 单处文案、字形、间距、颜色或时长调整 | 先给保留其他控件、状态外观和操作行为的局部做法。涉及实际可见改动时，照常查看参照、复审成果 |
 

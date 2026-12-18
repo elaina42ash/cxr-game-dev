@@ -57,7 +57,8 @@ def build(root, output, expected_version=None):
             try:
                 with zipfile.ZipFile(stream, 'w', compression=zipfile.ZIP_DEFLATED,
                                      compresslevel=9) as package:
-                    for p in sorted(stage.rglob('*')):
+                    # 按包内路径的实际字符排序，避免本机文件系统的大小写规则改变归档顺序。
+                    for p in sorted(stage.rglob('*'), key=lambda path: path.relative_to(stage).as_posix()):
                         if p.is_file():
                             info = zipfile.ZipInfo(name + '/' + p.relative_to(stage).as_posix(),
                                                    date_time=(1980, 1, 1, 0, 0, 0))

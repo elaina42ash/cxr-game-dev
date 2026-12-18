@@ -1,6 +1,6 @@
 ---
 name: unity-ui-navigation
-description: Use when creating or substantially reorganizing a Unity runtime game UI screen, changing how players find, enter, complete, or return from screens, or organizing or reviewing in-game information, menus, and navigation. Covers uGUI and UI Toolkit, including ordinary gameplay and UI implementation requests that affect player-facing grouping, entry points, or return paths.
+description: Use when creating or substantially reorganizing a Unity runtime game UI screen, changing how players find, enter, complete, or return from screens, or organizing or reviewing in-game information, menus, and navigation. Covers uGUI and UI Toolkit, including ordinary gameplay and UI implementation requests that affect player-facing grouping, entry points, or return paths. 规划游戏内页面的内容主次、操作顺序与来去路径，包括新建结算页、共用详情和返回时恢复上一次位置。
 ---
 
 # Unity 游戏内信息架构与导航
@@ -9,7 +9,7 @@ description: Use when creating or substantially reorganizing a Unity runtime gam
 
 ## 按当前功能主动介入
 
-新建或明显重排游戏内界面时先做一次简明梳理。日常开发只要改到功能分组、入口、页面层级、完成或返回路径，也主动给方案。普通请求如「做个结算页」可以直接进入这一步。单处文案、颜色或动效参数调整按该局部目标处理。
+新建或明显重排游戏内界面时先做一次简明梳理。多专业合议时，用同一条“从哪来、要做什么、凭什么完成、回到哪去”的路径串起信息与操作。已有的到账、播放与交互依据只说明一次。日常开发只要改到功能分组、入口、页面层级、完成或返回路径，也主动给方案。普通请求如「做个结算页」可以直接进入这一步。单处文案、颜色或动效参数调整按该局部目标处理。
 
 默认看当前功能、实际入口和相邻去向。用户明确要求梳理一组菜单、连接几张页面或审查导航时，按指明的范围展开。只读任务交付现状和建议。已授权实现时，沿已确定的方案推进。
 

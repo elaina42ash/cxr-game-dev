@@ -149,7 +149,11 @@ class ReleaseTests(unittest.TestCase):
 
     def test_same_source_produces_identical_zip_bytes(self):
         self.assertEqual(self.build().returncode, 0)
-        first = (self.output / 'cxr-game-dev-1.7.0.zip').read_bytes()
+        archive = self.output / 'cxr-game-dev-1.7.0.zip'
+        # 同机重复构建可能稳定地产生不同于其他系统的顺序，另核对包内全路径。
+        with zipfile.ZipFile(archive) as package:
+            self.assertEqual(package.namelist(), sorted(package.namelist()))
+        first = archive.read_bytes()
         self.assertEqual(self.build('--output-dir', str(self.output / 'second')).returncode, 0)
         self.assertEqual((self.output / 'second/cxr-game-dev-1.7.0.zip').read_bytes(), first)
 
