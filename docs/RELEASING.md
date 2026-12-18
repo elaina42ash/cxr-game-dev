@@ -4,7 +4,7 @@
 
 ## 本地打包
 
-在完整开发仓库根目录运行（Python 3.9+，仅标准库）：
+在完整开发仓库根目录依次执行下列命令。可使用与发布工作流一致的 Python 3.12，仅需标准库。
 
 ```powershell
 python -m unittest discover -s tests -v

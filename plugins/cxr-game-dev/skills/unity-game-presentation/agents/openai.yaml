@@ -1,4 +1,4 @@
 interface:
   display_name: "Unity 游戏演出与时序编排"
-  short_description: "编排 Unity 游戏演出，处理同步、跳过与恢复，也能单独制作和检查动画与音频"
+  short_description: "安排 Unity 镜头、音画和界面的时序，处理同步、打断、跳过与恢复"
   default_prompt: "使用 $unity-game-presentation，结合当前任务检查整段演出的表达、衔接与控制，先给完整但简明的基础建议；需要深入时先说明价值并询问我。"

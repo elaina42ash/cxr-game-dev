@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏场景美术制作"
+  short_description: "制作和拼装场景资产，检查模块比例、转角接缝、前后遮挡与角色站位"
+  default_prompt: "使用 $game-environment-art，在固定镜头与既定路线下检查这两个场景模块的拼缝，给出局部修正。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 游戏性能分析与优化"
+  short_description: "复算 Unity 资源预算与帧开销，区分等待、计算、分配和回收并制定对照"
+  default_prompt: "使用 $unity-performance-optimization，用现有证据定位最可能的性能问题，给一组开销最低的对照并标明不能确定的结论。"

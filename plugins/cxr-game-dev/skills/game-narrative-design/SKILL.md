@@ -1,11 +1,13 @@
 ---
 name: game-narrative-design
-description: Use when writing or reviewing game narratives, playable scenes, dialogue, character motives, world rules, environmental clues, or consequences across story branches. 游戏叙事设计、互动剧本、角色口吻、谁知道什么、分支汇合与延迟兑现。Playback timing, NPC behavior scheduling, and general copyediting alone fall outside this scope.
+description: Use when writing or reviewing game narratives, playable scenes, dialogue, character motives, world rules, environmental clues, or consequences across story branches. 游戏叙事设计，包括只改一句游戏分支对白、审查 NPC 台词是否符合知情范围、互动剧本、角色口吻、分支汇合与延迟兑现。Playback timing, NPC behavior scheduling, and general copyediting alone fall outside this scope.
 ---
 
 # 游戏叙事设计
 
 写戏时，先给玩家能亲手做的事和角色会说的话。审稿时，先指出哪条可达路线从哪一句或哪个动作开始说不通。沿用已定的视角、基调、世界规则、人物关系和结局。新设定标明是提案，追问只改受影响的部分。讨论、教学和审稿保持只读。
+
+**只审一句对白时，逐一核对说话者亲见、听说和只能猜到的事。** 先在心里沿分支检查证据，再按要求给台词或处理意见。没有收到成功信号时，角色可能仍在等待。只有确定的失败信息才支持他断言失败。
 
 ## 从一场戏写起
 

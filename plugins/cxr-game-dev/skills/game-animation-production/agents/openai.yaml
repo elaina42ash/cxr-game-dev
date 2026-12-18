@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏动画设计与制作"
+  short_description: "制作角色或物体的动作片段，检查姿势、关节轨迹、接触、循环与过渡"
+  default_prompt: "使用 $game-animation-production，在接触帧和时长不变的前提下修正动作轨迹，说明前后姿势及中断时怎样验收。"

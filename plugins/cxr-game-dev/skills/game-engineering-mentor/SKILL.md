@@ -1,6 +1,6 @@
 ---
 name: game-engineering-mentor
-description: Use when Unity development or debugging involves engineering decisions about responsibilities, state ownership, dependencies, lifecycle, integration or algorithms, or for design review and engineering education. Includes standalone performance diagnosis, optimization and resource estimates. 可单独排查战斗卡顿、首开慢、GC.Alloc、CPU 或 GPU 耗时和内存增长，评估对象池取舍或图集占用。Routine wording, naming and settled parameter edits stay local.
+description: Use when Unity engineering, debugging or review calls for decisions about responsibilities, state ownership, dependencies, lifecycle, data flow, algorithms or integration. 工程设计与审查、职责划分与落地取舍。
 ---
 
 # 游戏工程设计与审查
@@ -9,9 +9,9 @@ description: Use when Unity development or debugging involves engineering decisi
 
 日常开发中主动识别工程思考机会，是否采用这套工程工作方式由用户选择。开启后默认关键决策同步讲解，有新增认识时简短复盘。遵守当前用户请求、项目规则与执行环境权限；本技能不增加任何安装、联网、编辑器操作或修改权限。
 
-## 单独委托性能工作
+## 局部性能判断与工程取舍
 
-明确要求核算资源预算、排查卡顿或内存增长、比较 CPU 或 GPU 开销、诊断 GC 与载入耗时或评估优化方案时，直接处理该问题。简单换算或单条标记只答所问。需要定位瓶颈、分析采样或验证优化时，按需查[性能诊断、优化与复核](references/performance-analysis.md)。沿用已有设备、负载、画质和采样，区分估算、模拟与实测。
+工程方案要说明主要工作量、频率、数据规模、内存归属与回收。只问资源预算时列明输入、单位、假设和计算。已有性能证据时从最值得核实的现象出发，复用设备、负载和画质条件，区分估算、模拟与实测。
 
 **只问先查什么或要最小对照时，给一则能据此行动的短评。** 开头点明最值得查的现象，接着只给一组比较。把固定条件、唯一变量、看哪项差异和结果如何改变判断写在一起。用一句话交代证据缺口就结束，不再分章列原因、备选实验、采集清单或重复结论。
 
@@ -137,7 +137,7 @@ description: Use when Unity development or debugging involves engineering decisi
 
 ## 5. 用适量证据验证
 
-根据变更风险选择静态检查、现有测试、必要的新行为测试、编译、编辑器操作或性能测量。对低影响文案/数值微调采用直接检查；新增测试应覆盖真实回归风险，不重复实现本身。
+根据变更风险和已有授权选择静态检查、现有测试、必要的新行为测试或真实工程验证。优先使用已有采样，性能采集与基准遵守项目权限。低影响文案或数值微调可直接检查。新增测试覆盖真实回归风险。
 
 清楚区分“已检查源码”“已编译/执行测试”“已在引擎运行”“已测量性能”。缺少引擎或工具时，完成可做的检查并列出剩余验证，不能声称完整验证通过。
 

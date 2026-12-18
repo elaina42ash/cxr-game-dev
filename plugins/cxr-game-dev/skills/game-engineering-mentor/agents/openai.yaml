@@ -1,4 +1,4 @@
 interface:
   display_name: "游戏工程设计与审查"
-  short_description: "结合 Unity 项目讲清工程设计与取舍，也能单独核算资源开销、诊断卡顿和内存增长"
+  short_description: "结合现有 Unity 工程审查职责、依赖、数据流和实际接入取舍"
   default_prompt: "使用 $game-engineering-mentor，按工程方式结合当前 Unity 项目完成任务，讲清职责、数据流、算法与实际接入的关键取舍，并按需简短复盘。"

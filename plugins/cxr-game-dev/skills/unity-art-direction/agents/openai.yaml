@@ -1,4 +1,4 @@
 interface:
   display_name: "Unity 游戏美术方向与视觉规划"
-  short_description: "规划 Unity 游戏画风，制作角色与场景资产，核对换装与挂点，处理 Shader、材质和渲染问题"
+  short_description: "结合玩法、镜头与制作条件，确定角色、场景和界面的共同视觉语言"
   default_prompt: "使用 $unity-art-direction，结合我的玩法、已有参考与制作条件，帮我做前期美术方向规划；主动推荐并深入讲解，在关键选择时制作概念预览，带我逐步确定。"

@@ -11,14 +11,21 @@ import zipfile
 
 SOURCE = Path(__file__).resolve().parents[1]
 # 独立列出应交付的名称，避免漏掉一项又误加另一项时数量仍相同。
-DESIGN_SPECIALTIES = {
+SPECIALTY_TOPICS = {
     'game-level-design': 'references/level-design-and-production.md',
     'game-balance-design': 'references/numerical-design-and-validation.md',
     'game-narrative-design': 'references/narrative-design-and-validation.md',
     'game-ai-design': 'references/game-ai-design-and-validation.md',
+    'game-character-art': 'references/character-art-production.md',
+    'game-environment-art': 'references/scene-art-production.md',
+    'unity-shader-rendering': 'references/shader-and-rendering.md',
+    'game-animation-production': 'references/animation-production.md',
+    'game-audio-design': 'references/audio-production.md',
+    'unity-performance-optimization': 'references/performance-analysis.md',
+    'game-production-management': 'references/production-planning-and-scope.md',
 }
 EXPECTED_SKILL_IDS = {
-    *DESIGN_SPECIALTIES,
+    *SPECIALTY_TOPICS,
     'game-design-mentor', 'game-engineering-mentor', 'unity-art-direction',
     'unity-character-feedback', 'unity-combat-feedback', 'unity-design-patterns',
     'unity-editor-ui-design', 'unity-game-presentation', 'unity-item-feedback',
@@ -38,7 +45,6 @@ GAME_DESIGN_RESOURCES = (
     'references/systems-and-balance.md', 'references/content-and-player-journey.md',
     'references/theory-and-teaching.md', 'references/prototype-and-playtest.md',
     'references/design-documentation.md',
-    'references/production-planning-and-scope.md',
 )
 ART_DIRECTION_PATH = Path('plugins/cxr-game-dev/skills/unity-art-direction')
 ART_DIRECTION_RESOURCES = (
@@ -47,15 +53,13 @@ ART_DIRECTION_RESOURCES = (
     'references/domain-planning.md', 'references/concept-previews.md',
     'references/theory-and-teaching.md', 'references/production-feasibility.md',
     'references/planning-documentation.md',
-    'references/character-art-production.md', 'references/scene-art-production.md',
-    'references/shader-and-rendering.md',
 )
 
-# 工程与演出的缺件用例聚焦新增专题，正常打包用例仍逐文件比对整个插件。
+# 工程与演出的缺件用例聚焦其自有资料，正常打包用例仍逐文件比对整个插件。
 ENGINEERING_PATH = Path('plugins/cxr-game-dev/skills/game-engineering-mentor')
-ENGINEERING_TOPICS = ('references/performance-analysis.md',)
+ENGINEERING_TOPICS = ('references/engineering-review.md', 'references/engine-integration.md')
 PRESENTATION_PATH = Path('plugins/cxr-game-dev/skills/unity-game-presentation')
-PRESENTATION_TOPICS = ('references/animation-production.md', 'references/audio-production.md')
+PRESENTATION_TOPICS = ('references/presentation-design.md', 'references/sequence-and-lifecycle.md')
 
 TESTING_PATH = Path('plugins/cxr-game-dev/skills/unity-testing')
 TESTING_RESOURCES = (
@@ -177,11 +181,11 @@ class ReleaseTests(unittest.TestCase):
         self._assert_omissions_prevent_release(UI_NAVIGATION_PATH, UI_NAVIGATION_RESOURCES)
 
     def test_engineering_topic_omissions_prevent_release(self):
-        """缺少工程导师或性能分析专题时，构建不得留下安装包。"""
+        """缺少工程导师或工程审查、接入资料时，构建不得留下安装包。"""
         self._assert_omissions_prevent_release(ENGINEERING_PATH, ENGINEERING_TOPICS)
 
     def test_presentation_topic_omissions_prevent_release(self):
-        """缺少游戏演出、动画制作或音频制作资料时，构建不得留下安装包。"""
+        """缺少游戏演出、编排依据或生命周期资料时，构建不得留下安装包。"""
         self._assert_omissions_prevent_release(PRESENTATION_PATH, PRESENTATION_TOPICS)
 
     def _assert_omissions_prevent_release(self, skill_path, resources):
@@ -210,11 +214,11 @@ class ReleaseTests(unittest.TestCase):
         self._assert_rehashed_omissions_rejected(UI_NAVIGATION_PATH, UI_NAVIGATION_RESOURCES)
 
     def test_rehashed_release_cannot_omit_engineering_topics(self):
-        """重算摘要后仍应识别工程导师或性能分析专题缺失。"""
+        """重算摘要后仍应识别工程导师或工程审查、接入资料缺失。"""
         self._assert_rehashed_omissions_rejected(ENGINEERING_PATH, ENGINEERING_TOPICS)
 
     def test_rehashed_release_cannot_omit_presentation_topics(self):
-        """重算摘要后仍应识别游戏演出目录或动画、音频专题缺失。"""
+        """重算摘要后仍应识别游戏演出目录、编排或生命周期资料缺失。"""
         self._assert_rehashed_omissions_rejected(PRESENTATION_PATH, PRESENTATION_TOPICS)
 
     def _assert_rehashed_omissions_rejected(self, skill_path, resources, *, valid_root=None):
@@ -299,31 +303,33 @@ class ReleaseTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn(resource or 'unity-particle-effects', result.stderr)
 
-    def test_design_specialty_omissions_prevent_release(self):
-        """逐项省略四个专业各自的目录和交付文件，确认无法构建残缺的包。"""
-        for skill_id, topic in DESIGN_SPECIALTIES.items():
+    def test_specialty_omissions_prevent_release(self):
+        """逐项省略每个专项入口的目录和交付文件，确认无法构建残缺的包。"""
+        for skill_id, topic in SPECIALTY_TOPICS.items():
             with self.subTest(skill=skill_id):
                 self._assert_omissions_prevent_release(
                     GAME_DESIGN_PATH.parent / skill_id, ('SKILL.md', 'agents/openai.yaml', topic))
 
-    def test_rehashed_release_cannot_omit_design_specialties_or_resources(self):
+    def test_rehashed_release_cannot_omit_specialties_or_resources(self):
         """重算摘要也不能掩盖新专业或其必备文件的缺失。"""
         valid_root = self.unpack()
-        for skill_id, topic in DESIGN_SPECIALTIES.items():
+        for skill_id, topic in SPECIALTY_TOPICS.items():
             with self.subTest(skill=skill_id):
                 self._assert_rehashed_omissions_rejected(
                     GAME_DESIGN_PATH.parent / skill_id,
                     ('SKILL.md', 'agents/openai.yaml', topic), valid_root=valid_root)
 
     def test_specialty_topics_ship_with_their_own_entry(self):
-        """核对解压后的入口可直接访问自己的专题，综合导师不再附带旧副本。"""
+        """每份专题在所有入口中只出现一次，且能从所属主说明直接打开。"""
         root = self.unpack()
-        for skill_id, topic in DESIGN_SPECIALTIES.items():
+        for skill_id, topic in SPECIALTY_TOPICS.items():
             with self.subTest(skill=skill_id):
                 skill = root / GAME_DESIGN_PATH.parent / skill_id
                 self.assertTrue((skill / topic).is_file())
                 self.assertIn(f']({topic})', (skill / 'SKILL.md').read_text(encoding='utf-8'))
-                self.assertFalse((root / GAME_DESIGN_PATH / topic).exists())
+                # 直接比对独立预期，避免原目录留下副本或移入另一专业。
+                self.assertEqual(list((root / GAME_DESIGN_PATH.parent).glob(f"*/{topic}")),
+                                 [skill / topic])
 
     def test_game_design_resource_omissions_prevent_release(self):
         """逐一省略游戏设计交付文件，检查结构诊断和构建输出。"""
@@ -381,7 +387,7 @@ class ReleaseTests(unittest.TestCase):
         self._assert_omissions_prevent_release(ART_DIRECTION_PATH, ART_DIRECTION_RESOURCES)
 
     def test_rehashed_release_cannot_omit_art_direction_or_resources(self):
-        """即使重算摘要，仍须准确指出缺失的美术制作或渲染资料。"""
+        """即使重算摘要，仍须准确指出缺失的美术方向资料。"""
         self._assert_rehashed_omissions_rejected(ART_DIRECTION_PATH, ART_DIRECTION_RESOURCES)
 
     def test_tampered_release_is_rejected(self):

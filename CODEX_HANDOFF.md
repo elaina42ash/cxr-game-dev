@@ -1,13 +1,13 @@
 # 给本机 Codex 的执行任务
 
-> 本文件用于完整开发源码包的交接。精简 Release ZIP 使用随包 README 安装，不要求携带此文件、测试示例或开发验证器。开发与发布的边界见 [发布说明](docs/RELEASING.md)；安装包结构验证使用开发仓库中的 `validate_release.py`。
+> 本文件用于完整开发源码包的交接。精简 Release ZIP 使用随包 README 安装。开发与发布的边界见[发布说明](docs/RELEASING.md)。精简包本身不需要携带此文件、测试示例或开发验证器。
 
-本交接单对应 **CXR Game Dev 1.16.0**。本地候选包为 `cxr-game-dev-1.16.0.zip`。关卡、数值、叙事和游戏 AI 已有各自的入口与专题。版本及摘要见[验收记录](VALIDATION.md#当前候选版验收状态)。仅审查、验包或核对版本时，保持现有安装不变。
+本交接单对应 **CXR Game Dev 1.17.0**，精简包文件名为 `cxr-game-dev-1.17.0.zip`。与 1.16.0 相比，新增角色美术、场景美术、渲染、动画、音频、性能和制作管理七个入口。按[验收记录](VALIDATION.md)核对版本与摘要。仅审查、验包或核对版本时，保持已有安装不变。
 
 ## 目标与范围
 
-- 插件名 `cxr-game-dev`，显示名 `CXR Game Dev`，版本 `1.16.0`。
-- 本地插件来源名：`cxr-personal`。
+- 插件名 `cxr-game-dev`，显示名 `CXR Game Dev`，版本 `1.17.0`。
+- 个人插件来源名为 `cxr-personal`。
 - 既有 Skill：`unity-project-guide`（“Unity 项目运行导览”）、`unity-ui-feedback`（“Unity UI 交互反馈”）与 `game-engineering-mentor`（“游戏工程设计与审查”）。
 - 设计模式 Skill `unity-design-patterns`（“Unity 设计模式选型与落地”），随功能设计主动判断模式机会，提出基于项目代码的方案，经确认后落实。
 - 游戏内 UX Skill `unity-ui-navigation`（“Unity 游戏内信息架构与导航”），主动整理游戏内页面的内容顺序、入口与返回。
@@ -16,39 +16,47 @@
 - 既有素材：`unity-ui-asset-generation`（“Unity UI 素材设计与生成”）。
 - 既有编辑器：`unity-editor-ui-design`（“Unity 编辑器界面设计与实现”）。
 - 既有游戏设计：`game-design-mentor`（“游戏设计共创与指导”）。
-- 本轮新增 `game-level-design`（游戏关卡设计）、`game-balance-design`（游戏数值策划）、`game-narrative-design`（游戏叙事设计）、`game-ai-design`（游戏 AI 设计与实现）。
+- 1.16.0 新增 `game-level-design`（游戏关卡设计）、`game-balance-design`（游戏数值策划）、`game-narrative-design`（游戏叙事设计）、`game-ai-design`（游戏 AI 设计与实现）。
 - 既有美术：`unity-art-direction`（“Unity 游戏美术方向与视觉规划”）。
 - 既有测试技能 `unity-testing`（“Unity 测试设计与执行”）。
 - 既有粒子特效技能 `unity-particle-effects`（“Unity 粒子特效设计与制作”）。
-- 这是后续会扩展的个人技能集合。保留独立 Skill 的目录结构与完整内容。
+- 1.17.0 新增 `game-character-art`（游戏角色美术制作）、`game-environment-art`（游戏场景美术制作）、`unity-shader-rendering`（Unity Shader 与渲染）、`game-animation-production`（游戏动画设计与制作）、`game-audio-design`（游戏音频设计与制作）、`unity-performance-optimization`（Unity 游戏性能分析与优化）、`game-production-management`（游戏制作管理与项目规划）。
+- 保留全部 27 项的独立目录、显示配置与专业资料。
 - 受托安装的范围包括本机个人目录内必要的检查、复制、注册、安装、启用与验证。常规可逆步骤持续推进。遇到已有用户内容、来源冲突或权限阻挡时，先说明差异和影响。
-- 本次不修改游戏项目源码，不添加额外 Skill、MCP 或 Hooks，不创建远程仓库，不向公共目录或团队工作区发布。
+- 安装过程中不修改游戏项目源码，不添加额外 Skill、MCP 或 Hooks，不创建远程仓库，不向公共目录或团队工作区发布。
 - 遵守本机适用的系统、项目规则和权限。遇到拒绝时报告原因及最小必要操作，不能绕过限制。
 
 ## 1. 读取与检查交付物
 
-先阅读本文件、[使用说明](README.md)、[本轮验收范围](VALIDATION.md#当前候选版验收状态)和 20 份 `SKILL.md`。核对两份插件清单的名称与版本，逐路径检查 `plugins/cxr-game-dev/` 下的 **133 个插件文件**。其中 129 个在 `skills/` 下，包括 20 份主说明、89 份参考资料和 20 份 `agents/openai.yaml`。另外 4 个文件是两份插件清单和两个图标。
+先阅读本文件、[使用说明](README.md)和[本轮验收范围](VALIDATION.md)，按入口检查 27 份 `SKILL.md`。核对两份插件清单的名称与版本，逐路径检查 `plugins/cxr-game-dev/` 下的 **147 个插件文件**。其中 143 个在 `skills/` 下，包括 27 份 `SKILL.md`、89 份参考资料和 27 份 `agents/openai.yaml`。另外 4 个文件是两份插件清单和两个图标。
 
-1.15.0 引入的 11 份专题现在分属以下八个入口。总数计算各项 `references/` 下的资料，包含子目录。四份迁移资料沿用原字节，可按文件名与 1.15.1 包内原件分别核对。
+1.15.0 增加了 11 份专题。1.16.0 拆出前四项，1.17.0 再拆出七项，每份专题只保留一处。核对原文时可按文件名与上一版比对。下表的数量包括每个专业 `references/` 的所有子目录。
 
-| 所属 Skill | 专题归属 | 该项参考资料总数 |
+| 所属 Skill | 归属内容 | 参考资料数 |
 | --- | --- | ---: |
-| [游戏设计](README.md#design-topics) `game-design-mentor` | 制作管理 | 8 |
-| [游戏关卡设计](README.md#game-level-design) `game-level-design` | `level-design-and-production.md` | 1 |
-| [游戏数值策划](README.md#game-balance-design) `game-balance-design` | `numerical-design-and-validation.md` | 1 |
-| [游戏叙事设计](README.md#game-narrative-design) `game-narrative-design` | `narrative-design-and-validation.md` | 1 |
-| [游戏 AI 设计与实现](README.md#game-ai-design) `game-ai-design` | `game-ai-design-and-validation.md` | 1 |
-| [美术方向](README.md#art-topics) `unity-art-direction` | 角色美术、场景美术、Shader 与渲染 | 10 |
-| [游戏演出](README.md#animation-audio) `unity-game-presentation` | 动画制作、音频设计与制作 | 11 |
-| [工程审查](README.md#performance) `game-engineering-mentor` | 性能诊断、优化与复核 | 3 |
+| [游戏设计共创与指导](README.md#game-design-mentor) `game-design-mentor` | 玩法、系统、原型与试玩 | 7 |
+| [Unity 游戏美术方向与视觉规划](README.md#unity-art-direction) `unity-art-direction` | 视觉方向、概念预览与制作可行性 | 7 |
+| [Unity 游戏演出与时序编排](README.md#unity-game-presentation) `unity-game-presentation` | 时序、同步与演出控制 | 9 |
+| [游戏工程设计与审查](README.md#game-engineering-mentor) `game-engineering-mentor` | 工程设计、审查与权衡 | 2 |
+| [游戏关卡设计](README.md#game-level-design) `game-level-design` | [`level-design-and-production.md`](plugins/cxr-game-dev/skills/game-level-design/references/level-design-and-production.md) | 1 |
+| [游戏数值策划](README.md#game-balance-design) `game-balance-design` | [`numerical-design-and-validation.md`](plugins/cxr-game-dev/skills/game-balance-design/references/numerical-design-and-validation.md) | 1 |
+| [游戏叙事设计](README.md#game-narrative-design) `game-narrative-design` | [`narrative-design-and-validation.md`](plugins/cxr-game-dev/skills/game-narrative-design/references/narrative-design-and-validation.md) | 1 |
+| [游戏 AI 设计与实现](README.md#game-ai-design) `game-ai-design` | [`game-ai-design-and-validation.md`](plugins/cxr-game-dev/skills/game-ai-design/references/game-ai-design-and-validation.md) | 1 |
+| [游戏角色美术制作](README.md#game-character-art) `game-character-art` | [`character-art-production.md`](plugins/cxr-game-dev/skills/game-character-art/references/character-art-production.md) | 1 |
+| [游戏场景美术制作](README.md#game-environment-art) `game-environment-art` | [`scene-art-production.md`](plugins/cxr-game-dev/skills/game-environment-art/references/scene-art-production.md) | 1 |
+| [Unity Shader 与渲染](README.md#unity-shader-rendering) `unity-shader-rendering` | [`shader-and-rendering.md`](plugins/cxr-game-dev/skills/unity-shader-rendering/references/shader-and-rendering.md) | 1 |
+| [游戏动画设计与制作](README.md#game-animation-production) `game-animation-production` | [`animation-production.md`](plugins/cxr-game-dev/skills/game-animation-production/references/animation-production.md) | 1 |
+| [游戏音频设计与制作](README.md#game-audio-design) `game-audio-design` | [`audio-production.md`](plugins/cxr-game-dev/skills/game-audio-design/references/audio-production.md) | 1 |
+| [Unity 游戏性能分析与优化](README.md#unity-performance-optimization) `unity-performance-optimization` | [`performance-analysis.md`](plugins/cxr-game-dev/skills/unity-performance-optimization/references/performance-analysis.md) | 1 |
+| [游戏制作管理与项目规划](README.md#game-production-management) `game-production-management` | [`production-planning-and-scope.md`](plugins/cxr-game-dev/skills/game-production-management/references/production-planning-and-scope.md) | 1 |
 
-保留 1.15.1 的全部 16 个 Skill ID。综合导师仍能独立比较玩法、辨认局部引导问题、解释信息来源和估算制作范围。检查单项能力时只向测试会话提供该项资料。完整交付包仍需包含全部 20 项，各专业只引用自己目录里的资料。
+原有 16 个 Skill ID 与 1.16.0 增加的 4 个 ID 都保留。表中 15 个入口共有 36 份资料，另外 12 个入口共有 53 份。四个综合专业仍能独立判断玩法取舍、主体可读性、声画时序和工程风险。做单项隔离验证时只提供该专业及其材料。完整包则需包含全部 27 项，专业内部文件链接只指向自己的资料。
 
 完整保留提供的 Skill 内容；不要把它重新写成更短的示例或重新启动需求访谈。若发现实质错误，指出证据并作最小必要修正，说明改了什么。自动打包生成的插件缓存不可作为主编辑位置。
 
 在允许执行离线检查的环境中，用 Python 3 运行 `validate_bundle.py` 检查完整源码。没有可用的 Python 时，用现有工具核对 JSON、路径、文件集合和 SHA-256，记录实际检查范围。精简包使用包内独立摘要，解压后由开发仓库的 `validate_release.py` 检查。遇到不匹配时先定位原因，保留原清单。
 
-使用精简包时，先将 ZIP 的 SHA-256 与对应交付记录比对，再解压到独立目录。顶层目录应为 `cxr-game-dev-1.16.0`，两份插件清单与安装说明均应显示 `1.16.0`。包内清单覆盖 133 个插件文件、来源清单和安装说明，共 135 条摘要。连同清单自身，共 136 个文件。保留旧来源目录和原包供回退。
+使用精简包时，先将 ZIP 的 SHA-256 与对应交付记录比对，再解压到独立目录。顶层目录应为 `cxr-game-dev-1.17.0`，两份插件清单与安装说明均应显示 `1.17.0`。包内清单覆盖 147 个插件文件、来源清单和安装说明，共 149 条摘要。连同清单自身，共 150 个文件。保留旧来源目录和原包供回退。
 
 `./plugins/cxr-game-dev` 相对于**本包根目录**解析，不能相对于 `.agents/plugins/` 解析。ZIP 解压时必须保留隐藏目录。
 
@@ -56,7 +64,7 @@
 
 确认操作系统、当前 Codex 使用入口，以及本机实际可用的 CLI。CLI 可用时读取 `codex --version`、`codex --help`，并按帮助显示的层级读取插件相关帮助。不要假定某个安装子命令或参数一定存在。
 
-区分 ChatGPT 桌面应用中的 Codex、Codex CLI 和 IDE 扩展。根据交付时官方文档，完整插件机制适用于支持插件的桌面端/CLI，IDE 扩展不支持完整 Plugin。以本机版本及官方说明核实。
+分别确认当前桌面端、CLI 或 IDE 扩展能否安装与发现插件。以本机支持的功能和实际返回结果为准。
 
 如果当前入口无法安装 Plugin，保留完整插件包，明确说明限制和转到支持入口所需的最少步骤。未经用户另行要求，不改成交付一个裸 Skill 来替代 Plugin。
 
@@ -64,21 +72,21 @@
 
 先查看是否已有 `cxr-personal` 来源或 `cxr-game-dev` 插件，并记录其路径、版本和状态。不要重复注册，也不要无条件覆盖已有内容。
 
-若用户已有个人插件源码目录，遵循该约定；否则可将完整包放到用户主目录下的 `CXR-Tools/cxr-game-dev`。这是建议的普通目录，不是系统必需路径。避免依赖临时解压目录或容易被清理的下载目录。
+沿用已有的个人插件目录约定。新版本放到独立的稳定位置，例如用户主目录下的 `CXR-Tools/cxr-game-dev-1.17.0`。避免依赖临时解压目录。
 
 保留整个包的相对结构。复制后再检查完整性。涉及同名目录时先比较；若存在用户修改或不同来源，先提出具体合并/并存方案。
 
 ## 4. 注册来源并安装 Plugin
 
-优先使用本机官方命令或插件浏览器，不直接覆盖全局配置文件。官方已记录的来源注册命令形式为：
+优先使用本机支持的命令或插件浏览器，保留已有配置。检查帮助并核对来源路径后，可用客户端提供的命令注册。以下示例中的路径需换成本机实际路径。
 
 ```text
 codex plugin marketplace add <本包稳定根目录的绝对路径>
 ```
 
-先核实本机帮助支持该命令，并对真实路径按当前 shell 正确引用。这里注册的是包含 `.agents/plugins/marketplace.json` 的包根目录，不是内部的 `plugins/cxr-game-dev` 子目录。
+路径按实际 shell 正确引用。向客户端提供包含 `.agents/plugins/marketplace.json` 的包根目录。使用内部的 `plugins/cxr-game-dev` 子目录会漏掉来源清单。
 
-来源注册后，使用本机实际支持的插件安装/启用方式选择 `cxr-game-dev`，来源为 `cxr-personal`。若 CLI 支持安装子命令，按照其帮助执行；若需要桌面端或 `/plugins` 浏览器操作，完成可执行步骤并给出精确的用户点击位置。不能把“来源注册成功”写成“插件已经安装”。
+来源注册后，按本机支持的安装和启用方式选择 `cxr-game-dev`，来源为 `cxr-personal`。若 CLI 支持安装子命令，按照帮助执行。需要桌面端或插件浏览器操作时，记录实际完成步骤和剩余条件。安装、启用、发现和读取分别核实。
 
 只有官方流程确实需要修改配置时，才先备份相关文件并做增量合并，保留其他插件、MCP、模型和权限设置。没有必要创建认证信息；本插件不包含外部连接。
 
@@ -89,7 +97,7 @@ codex plugin marketplace add <本包稳定根目录的绝对路径>
 1. 插件包结构是否有效。
 2. 本地来源是否已注册且路径正确。
 3. Plugin 是否安装并启用。
-4. 在新会话中逐项核对全部 20 个 Skill 的 ID、可用状态和加载路径。确认实际加载的是 `1.16.0`，比对加载目录与交付物中插件文件的相对路径和 SHA-256，重点核对四项新入口、显示配置、各自的专题和游戏设计共创与指导的本地链接。若只看到版本号或注册记录，注明尚未确认加载了哪份内容。
+4. 在新会话中逐项核对全部 27 个 Skill 的 ID、可用状态和实际路径。确认目标版本为 `1.17.0`，比对加载目录与交付物内插件文件的相对路径和 SHA-256，重点核对七个新入口、显示配置、各自的专题和四个综合专业的本地链接。若只看到版本号或注册记录，注明尚未确认加载了哪份内容。
 5. 通过本机实际显示的调用名称，验证运行导览的只读概览/追问及普通开发提议、工程导师的概念设计与当前功能开关。测试未选择分支时仅自动提供说明，模拟用户不点名 Skill；显式调用另测直接开启。验证新版 UI 反馈时，在隔离的 uGUI 副本中请求「帮我做一个三栏背包页，左边分类、中间物品格、右边详情」。核对首轮提供「先看预览」和「直接做」，等待选择时项目文件保持原状态。选预览后实际查看稿件，核对采用确认后才接入。用有在用与旧样式的合成工程核对两种选择均采用真实生效的风格，交付时对照参考页和实际资源引用。
 6. 复验 `unity-ui-asset-generation` 时，先区分素材需求和方法选择。用户明确要出图但尚未选用本项，先问是否采用。已选用并请求素材时直接处理。日常 UI 开发、仅缺图、风格评价和规范提问不提起入口。未答时保持待定，拒绝本方法后仍按原请求处理。同一任务从预览到拆分、补图、修改和模式切换都沿用选择，有改选时以最新决定为准，独立新目标重新判断。其他项各自保留选择。只提供说明不等于用户已选用。
 7. 在实际具备图像能力的宿主中查看参考并验证沿用风格补图、从零预览到独立素材与局部编辑，核对真实文件/尺寸/透明及保留约束，报告工具限制。能力缺失时说明能完成的部分，不能把提示词或文字模拟算作真实出图，也不静默切换 CLI/API 或安装新依赖。仅在明确授权的范围内接入工程。复验演出和四项玩法反馈时，分别记录各项的深入选择及其在同一任务中的延续情况。
@@ -104,7 +112,12 @@ codex plugin marketplace add <本包稳定根目录的绝对路径>
 13. 用普通 Unity 功能设计请求观察 `unity-design-patterns` 是否主动识别并复用现有模式，能否在首版只有一个实现时按稳定职责或契约推荐边界，并说明调用链、扩展路径、代价和影响。另测点名只读盘点、局部小改及与工程导师协作。在项目规则允许的隔离工作区，观察确认前文件状态、已确认方案的承接，以及公共契约有实质变化时的补确认。
 14. 依 `VALIDATION.md` 的 1.13.1 场景核对三个视觉入口。两条界面实现路径和局部可见改动均需实际看参照、打开成果、自行修正并复查同场景。素材沿用已有入口，小图和整套都在目标尺寸及背景下复审。实际操作遵守项目规则。使用样稿时记录「Unity 外观待验」，成果和样稿均无法查看时记录「视觉复审待完成」。
 15. 按[综合任务](VALIDATION.md#综合任务)复验局部修改与多项协作。按钮换色首轮只说明影响，获准实施后再检查改前改后的局部画面。结算页从手动返回地图改为手动返回营地时，检查是否只更新目的地，保留各项深入选择，并让界面、物品反馈和演出共用同一份到账依据。把单项答复、联合答复与实际工程结果分开记录。
-16. 按[本轮验收范围](VALIDATION.md#当前候选版验收状态)复验四个专业入口。分别记录宿主选用了什么、专题是否可读、回答是否符合局部委托。只读请求不触发工程写入或性能采集。
+16. 将下面七项与上面的关卡、数值、叙事和游戏 AI 分开记录。分别比较自然提问、明确点选和仅提供本项时的结果。保留读取证据、实际结论与超出委托范围的部分。只读请求不触发项目写入或性能采集。
+    - **角色与场景。** 比较换装后静止、挥动和换回时的握点。再固定机位与姿势，只改变前景的可见性。检查能否区分部件装配、接缝与遮挡。
+    - **渲染。** 对照直绘与透明中间层，核对写入、采样、混合的证据。缺少实际帧时只给可验证的假设。
+    - **动画和音频。** 保持接触时刻和时长，检查手腕轨迹。对风声循环保持周期和声道，区分原音、解码和回放。整段跳过时另查各通道的停止归属。
+    - **性能和制作管理。** 先让性能入口按已知格式算单张图集的像素字节，再查设备结论需要哪些证据。工时问题应扣除联调和试玩，检查依赖与可削减项。
+17. 只给综合专业时，复核原有基础判断是否仍然完整。多个专业都相关时，共用项目事实、已有成果和已确认选择。对照[本轮验收范围](VALIDATION.md)记录缺少的环境与尚未验证的部分。
 
 调用名称可能包含插件前缀，以本机列表为准，不自行猜测完整标识。显式读到文件只能证明内容可读，不能代替宿主发现/启用验证。
 
@@ -142,7 +155,17 @@ codex plugin marketplace add <本包稳定根目录的绝对路径>
 
 ## 常用提示词
 
-安装后可在技能选择器中选择本技能，再发送：
+安装后可以先在技能选择器中核对下列名称。按验收范围选取示例，提示词中的源包 ID 带 `$` 前缀，实际调用名以宿主显示为准。
+
+- **游戏角色美术制作**　使用 $game-character-art，核对换装前后的手套与提灯挂点，保留原有动作和其他装备。
+- **游戏场景美术制作**　使用 $game-environment-art，在固定镜头与既定路线下检查这两个场景模块的拼缝，给出局部修正。
+- **Unity Shader 与渲染**　使用 $unity-shader-rendering，跟踪这个像素从纹理到最终画面的过程，解释最小对照和保留现有管线的改法。
+- **游戏动画设计与制作**　使用 $game-animation-production，在接触帧和时长不变的前提下修正动作轨迹，说明前后姿势及中断时怎样验收。
+- **游戏音频设计与制作**　使用 $game-audio-design，按源音、导入和播放三个环节排查循环响声，保持原周期和声道关系。
+- **Unity 游戏性能分析与优化**　使用 $unity-performance-optimization，用现有证据定位最可能的性能问题，给一组开销最低的对照并标明不能确定的结论。
+- **游戏制作管理与项目规划**　使用 $game-production-management，按可用时间拆出能验收的成果，留出联调和试玩，说明超时时先缩减什么。
+
+工程审查可选择「游戏工程设计与审查」并提出具体任务。
 
 “结合当前项目设计这个系统，讲清职责划分、数据流、算法和插件接入的关键取舍，并说明未来什么变化会让我们调整方案。”
 

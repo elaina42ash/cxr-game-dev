@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏角色美术制作"
+  short_description: "制作可编辑角色与换装部件，检查轮廓、挂点、裁切、骨架适配和典型姿势"
+  default_prompt: "使用 $game-character-art，核对换装前后的手套与提灯挂点，保留原有动作和其他装备。"

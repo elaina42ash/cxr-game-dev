@@ -1,61 +1,74 @@
-# CXR Game Dev 1.16.0
+# CXR Game Dev 1.17.0
 
-CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问一个具体问题，也可以委托设计、制作、审查和验证。多个专业参与时，共用项目事实与已有成果，沿用你已确认的选择。
+CXR Game Dev 为独立游戏开发者提供 27 个专业 Skill。你可以只问一个具体问题，也可以委托设计、制作、审查和验证。多个专业参与时，共用项目事实与已有成果，沿用你已确认的选择。
 
-> **1.16.0 是本地候选版，尚未发布。** 新增关卡、数值、叙事和游戏 AI 四个独立入口。原 16 个 Skill ID 全部保留，89 份专题与参考资料各有归属。核对 `cxr-game-dev-1.16.0.zip` 时，请比对随包摘要和[验收记录](VALIDATION.md)。
+> **1.17.0 在 1.16.0 的基础上新增七个专业入口。** 角色美术、场景美术、Shader 与渲染、动画、音频、性能优化和制作管理都可以单独选用。原有 20 个 Skill ID 保留，89 份参考资料按专业归属。核对 `cxr-game-dev-1.17.0.zip` 时，请对照交付摘要和[验收记录](VALIDATION.md)。
 
 可以[按任务选择 Skill](#skill-index)，也可以先看[战斗结算页的协作示例](#working-together)或[文件清单](#bundle-contents)。
 
 ## 下载与发布
 
-本仓库保留开发测试、示例和设计资料。收到本地交付包时，请核对文件名和 SHA-256。公开发布后，普通安装请使用 GitHub Release 附件中的 `cxr-game-dev-<版本>.zip`。GitHub 自动生成的 Source code ZIP 供开发使用。精简包完整保留 Skill 引用的资源，不包含测试或开发验证工具。
+本仓库保留开发测试、示例和设计资料。安装请使用与目标版本对应的精简包，如 GitHub Release 附件中的 `cxr-game-dev-1.17.0.zip`。核对文件名和 SHA-256 后再解压。GitHub 自动生成的 Source code ZIP 供开发使用。精简包保留 Skill 引用的资源，测试与开发验证工具留在源码仓库。
 
 开发者可在完成源码校验后，从仓库根目录运行 `python build_release.py`，默认在 `dist/` 下生成精简包。已有同名 ZIP 时，用 `--output-dir <新目录>` 保留旧包。构建、验证与发布步骤见[发布说明](docs/RELEASING.md)。完整源码包使用 `CODEX_HANDOFF.md`，精简安装包使用随包提供的 README。
 
 <a name="skill-index"></a>
-## 20 个独立 Skill
+## 27 个独立 Skill
 
 直接描述任务，或在技能列表中选择对应的名称。点击下表的专业名称可查看用法和示例。示例使用源码中的 Skill ID，安装后的完整调用名以当前宿主列表为准。
 
 想把任务限定在一个问题上，可以说「只算这张图集的显存，不做架构审查」或「只查这段风声的循环接缝，保留原来的节奏」。
 
-**原有 11 个专题的去向。** [关卡、数值、叙事和游戏 AI](#design-topics) 已可单独选用。制作管理仍在游戏设计中，角色、场景和渲染归[美术方向](#art-topics)，性能归[工程审查](#performance)，动画和音频归[游戏演出](#animation-audio)。
+**11 份专业专题各有独立入口。** 可以直接做[关卡、数值、叙事或游戏 AI](#design-topics)，也能分别委托[角色美术、场景美术和渲染](#art-topics)、[动画或音频](#animation-audio)、[性能诊断](#unity-performance-optimization)及[制作排期](#game-production-management)。只处理一个局部问题时，保留已选画风、路线、规则和工作深度。
 
 | 专业入口与 Skill ID | 适合交给它的事 |
 |---|---|
-| [游戏设计共创与指导](#game-design-mentor)（`game-design-mentor`） | 找方向，比较玩家选择与系统关系，安排制作范围、原型和试玩。 |
+| [游戏设计共创与指导](#game-design-mentor)（`game-design-mentor`） | 找玩法方向，比较玩家选择与系统关系，决定原型和试玩要验证什么。 |
 | [游戏关卡设计](#game-level-design)（`game-level-design`） | 搭关卡白盒，核对路线、视线和不可逆选择，找出卡死路径与恢复办法。 |
 | [游戏数值策划](#game-balance-design)（`game-balance-design`） | 推算成长、经济、战斗和掉落，比较策略、反推参数，复核取整与结算。 |
 | [游戏叙事设计](#game-narrative-design)（`game-narrative-design`） | 设计世界与人物，写可玩的场景和对白，核对知情人、分支与后果。 |
 | [游戏 AI 设计与实现](#game-ai-design)（`game-ai-design`） | 设计角色的感知、决策、寻路、打断与恢复，沿用现有工程接入行为。 |
-| [Unity 游戏美术方向与视觉规划](#unity-art-direction)（`unity-art-direction`） | 规划画风，制作角色和场景资产，核对换装、挂点与遮挡，排查 Shader、材质和渲染问题。 |
+| [Unity 游戏美术方向与视觉规划](#unity-art-direction)（`unity-art-direction`） | 确定或延续整款游戏的视觉方向，比较镜头、层次、色彩与制作可行性。 |
+| [游戏角色美术制作](#game-character-art)（`game-character-art`） | 制作角色和换装部件，核对裁切、骨架、握点及典型姿势。 |
+| [游戏场景美术制作](#game-environment-art)（`game-environment-art`） | 拆分和拼装场景模块，检查比例、接缝、角色站位与前景遮挡。 |
+| [Unity Shader 与渲染](#unity-shader-rendering)（`unity-shader-rendering`） | 沿纹理、采样、混合和后续合成定位像素差异，提出局部修正。 |
 | [Unity 项目运行导览](#unity-project-guide)（`unity-project-guide`） | 看懂 Unity 项目怎样启动、对象如何协作，也可只追踪一次保存或一次界面刷新。 |
-| [游戏工程设计与审查](#game-engineering-mentor)（`game-engineering-mentor`） | 审查职责、数据流、算法与接入方案，也能单独核算资源预算、排查卡顿和内存增长。 |
+| [游戏工程设计与审查](#game-engineering-mentor)（`game-engineering-mentor`） | 沿实际调用路径审查职责、数据流、算法与工程接入方案。 |
+| [Unity 游戏性能分析与优化](#unity-performance-optimization)（`unity-performance-optimization`） | 核算资源与帧预算，区分计算、等待、分配和回收，安排可比的复测。 |
 | [Unity 设计模式选型与落地](#unity-design-patterns)（`unity-design-patterns`） | 结合实际调用判断是否值得引入模式，比较扩展代价，确认方案后再实施。 |
 | [Unity 游戏内信息架构与导航](#unity-ui-navigation)（`unity-ui-navigation`） | 梳理信息分组、主要操作、页面入口与返回路线，记住从不同入口返回时应恢复的选择。 |
 | [Unity UI 交互反馈](#unity-ui-feedback)（`unity-ui-feedback`） | 检查 uGUI 或 UI Toolkit 游戏界面的操作反馈。新建或明显重排时可先看预览或直接做。 |
 | [Unity UI 素材设计与生成](#unity-ui-asset-generation)（`unity-ui-asset-generation`） | 沿用已有风格补图，或从布局与视觉方案制作所需的独立 UI 素材。 |
 | [Unity 编辑器界面设计与实现](#unity-editor-ui-design)（`unity-editor-ui-design`） | 用 UI Toolkit 制作新面板，或审查已有 Inspector 和窗口的布局、字体与编辑可靠性。 |
-| [Unity 角色动作反馈](#gameplay-feedback)（`unity-character-feedback`） | 让玩家知道何时起跳、落地、结束冲刺或被打断。 |
-| [Unity 战斗交互反馈](#gameplay-feedback)（`unity-combat-feedback`） | 区分命中、格挡、落空与受伤，安排战斗信息的强弱顺序。 |
-| [Unity 物品交互反馈](#gameplay-feedback)（`unity-item-feedback`） | 讲清能否操作、物品增减和去向，检查拾取、装备或批量领奖的重复提示。 |
-| [Unity 场景交互反馈](#gameplay-feedback)（`unity-world-feedback`） | 让玩家认出开关控制的对象、远端机关的变化和重新进入后的状态。 |
-| [Unity 游戏演出与时序编排](#unity-game-presentation)（`unity-game-presentation`） | 编排镜头、动作、声音与 UI 的节奏、跳过和恢复，也能单独制作或检查动画、音频。 |
+| [Unity 角色动作反馈](#unity-character-feedback)（`unity-character-feedback`） | 让玩家知道何时起跳、落地、结束冲刺或被打断。 |
+| [Unity 战斗交互反馈](#unity-combat-feedback)（`unity-combat-feedback`） | 区分命中、格挡、落空与受伤，安排战斗信息的强弱顺序。 |
+| [Unity 物品交互反馈](#unity-item-feedback)（`unity-item-feedback`） | 讲清能否操作、物品增减和去向，检查拾取、装备或批量领奖的重复提示。 |
+| [Unity 场景交互反馈](#unity-world-feedback)（`unity-world-feedback`） | 让玩家认出开关控制的对象、远端机关的变化和重新进入后的状态。 |
+| [Unity 游戏演出与时序编排](#unity-game-presentation)（`unity-game-presentation`） | 协调镜头、动作、声音与 UI 的先后、并行、跳过和控制恢复。 |
+| [游戏动画设计与制作](#game-animation-production)（`game-animation-production`） | 制作动作片段，检查关键姿势、轨迹、接触帧、循环和过渡。 |
+| [游戏音频设计与制作](#game-audio-design)（`game-audio-design`） | 设计和制作音效、音乐与环境声，定位循环接缝、混音和空间问题。 |
 | [Unity 粒子特效设计与制作](#unity-particle-effects)（`unity-particle-effects`） | 设计、制作或修改游戏与 UI 粒子，按任务选择工具、确认方案并交付资源。 |
 | [Unity 测试设计与执行](#unity-testing)（`unity-testing`） | 分析风险、设计用例或只读评审。明确要求实测后，再按选择和可用条件执行与核验。 |
+| [游戏制作管理与项目规划](#game-production-management)（`game-production-management`） | 按可用工时和依赖安排制作，留出联调与试玩时间，明确超时先减什么。 |
 
-## 1.16.0 的变化
+## 1.17.0 的变化
 
-同样是夜里出海送灯，想知道选路有没有意思，可从游戏设计聊起。要把问题落到具体成果上，可以直接选关卡设计检查路标，选数值策划复算返航油量，选叙事设计写守望人的回应，或选游戏 AI 判断守望人何时该改道。
+试着描述同一个修灯工坊里的几处问题。手套换上就错位，先查角色部件。只有挥动瞬间翻腕，查动作轨迹。台沿挡住握点，先看场景遮挡。雾边只在合成后发黑，追踪渲染步骤。环境声单独循环就有杂音，直接检查音频。一起处理时，沿用同一组机位、接触时刻和已有素材。
 
-这四份专题随各自的入口交付，综合导师保留日常设计判断和制作排期。单项任务可以独立完成。几个问题一起提时，共用同一份路线、潮位和送达记录。自然提问、点选入口和读取专题分别记录在[本轮验收](VALIDATION.md#当前候选版验收状态)中。
+要判断画面卡顿的原因，可以交给性能分析。要决定在两个晚上内保留哪些内容，可以交给制作管理。两项分别使用设备记录与工时估算，能复用已定的体验目标。缺少设备、素材或引擎时，先交付能复核的推算和制作依据，另外列出待验证事项。
 
 ## 历史版本
+
+### 1.16.0 的变化
+
+以夜里出海送灯为例，想知道选路有没有意思，可从游戏设计聊起。要把问题落到具体成果上，可以直接选关卡设计检查路标，选数值策划复算返航油量，选叙事设计写守望人的回应，或选游戏 AI 判断守望人何时该改道。
+
+1.16.0 新增关卡、数值、叙事与游戏 AI 四个入口，形成 20 个独立 Skill。四份专题随各自入口交付。当时游戏设计导师仍保留制作排期。单项任务可以独立完成，几个问题一起提时共用同一份路线、潮位和送达记录。自然提问、点选和专题读取的记录见[验收说明](VALIDATION.md)。
 
 ### 1.15.1 的变化
 
 - **小问题可以直接问。** 只想选一个玩法时，先聊玩家会经历的取舍和最小试玩范围。只查卡顿时，先做一组能区分原因的对照。需要教学或完整复盘时，仍可要求逐步讲解。
-- **按要修的对象选择专业。** 换装挂点、场景拼缝、材质黑边归美术方向，关键帧和音频接缝归游戏演出。角色、战斗和场景反馈分别关心玩家有没有看懂动作、攻防结果与机关变化。
+- **按要修的对象选择专业。** 在 1.15.1 中，换装挂点、场景拼缝、材质黑边归美术方向，关键帧和音频接缝归游戏演出。角色、战斗和场景反馈分别关心玩家有没有看懂动作、攻防结果与机关变化。
 - **沿用已经说好的事。** 只改返回目的地时，保留手动返回和原来的奖励规则。选择素材或粒子方法后，仍可限定只讨论。项目导览会区分发出请求、启用界面、订阅事件和拿到首屏数据。
 
 直接描述问题即可。想确定使用某项方法时，可以按上表点选对应入口，接着说明这次只需要什么。自然提问时，宿主可能直接回答。实际读取情况见[1.15.1 验收](VALIDATION.md#1151-历史验收)。
@@ -112,7 +125,7 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 <a name="bundle-contents"></a>
 ## 交付内容
 
-`plugins/cxr-game-dev/skills/` 下共 **129 份文件**，包括 20 份 `SKILL.md`、89 份按需参考资料和 20 份 `agents/openai.yaml` 显示配置。每份参考资料都可以从所属 Skill 的主说明直接找到。
+`plugins/cxr-game-dev/skills/` 下共 **143 份文件**，包括 27 份 `SKILL.md`、89 份按需参考资料和 27 份 `agents/openai.yaml` 显示配置。每份参考资料都可以从所属 Skill 的主说明直接找到。加上两份插件清单和两个图标，插件目录共 147 份文件。精简包另有来源清单、安装说明和校验清单，共 150 份文件，其中 149 份列入校验清单。
 
 | 文件或目录 | 用途 |
 |---|---|
@@ -121,7 +134,8 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 | `plugins/cxr-game-dev/plugin.json` | 推荐的便携插件清单 |
 | `plugins/cxr-game-dev/.codex-plugin/plugin.json` | Codex 兼容清单，与主清单保持相同身份和版本 |
 | `plugins/cxr-game-dev/assets/` | 插件列表与输入框图标，随包离线提供 |
-| `plugins/cxr-game-dev/skills/game-engineering-mentor/` | 工程设计与审查，含主说明、显示配置和 3 份参考资料，共 5 份文件 |
+| `plugins/cxr-game-dev/skills/game-engineering-mentor/` | 游戏工程设计与审查，含主说明、显示配置和 2 份参考资料，共 4 份文件 |
+| `plugins/cxr-game-dev/skills/unity-performance-optimization/` | Unity 游戏性能分析与优化，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
 | `plugins/cxr-game-dev/skills/unity-design-patterns/` | 设计模式选型与落地，含主说明、中文显示配置和三份按需参考，共五文件 |
 | `plugins/cxr-game-dev/skills/unity-project-guide/` | Unity 运行导览，含主说明、两个按需参考和中文显示配置 |
 | `plugins/cxr-game-dev/skills/unity-ui-feedback/` | UI 交互反馈，含主说明、四份按需参考和中文显示配置 |
@@ -130,22 +144,28 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 | `plugins/cxr-game-dev/skills/unity-combat-feedback/` | 战斗交互反馈，含主说明、四份领域参考和中文显示配置 |
 | `plugins/cxr-game-dev/skills/unity-item-feedback/` | 物品交互反馈，含主说明、四份领域参考和中文显示配置 |
 | `plugins/cxr-game-dev/skills/unity-world-feedback/` | 场景交互反馈，含主说明、四份领域参考和中文显示配置 |
-| `plugins/cxr-game-dev/skills/unity-game-presentation/` | 演出、动画与音频，含主说明、显示配置和 11 份参考资料，共 13 份文件 |
+| `plugins/cxr-game-dev/skills/unity-game-presentation/` | Unity 游戏演出与时序编排，含主说明、显示配置和 9 份参考资料，共 11 份文件 |
+| `plugins/cxr-game-dev/skills/game-animation-production/` | 游戏动画设计与制作，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
+| `plugins/cxr-game-dev/skills/game-audio-design/` | 游戏音频设计与制作，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
 | `plugins/cxr-game-dev/skills/unity-ui-asset-generation/` | UI 素材设计与生成，含主说明、显示配置、四份通用参考与两份模式参考，共八文件 |
 | `plugins/cxr-game-dev/skills/unity-editor-ui-design/` | 编辑器界面设计与实现，含主说明、显示配置及五份按需参考，共七文件 |
-| `plugins/cxr-game-dev/skills/game-design-mentor/` | 游戏设计与制作范围，含主说明、显示配置和 8 份参考资料，共 10 份文件 |
+| `plugins/cxr-game-dev/skills/game-design-mentor/` | 游戏设计共创与指导，含主说明、显示配置和 7 份参考资料，共 9 份文件 |
+| `plugins/cxr-game-dev/skills/game-production-management/` | 游戏制作管理与项目规划，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
 | `plugins/cxr-game-dev/skills/game-level-design/` | 游戏关卡设计，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
 | `plugins/cxr-game-dev/skills/game-balance-design/` | 游戏数值策划，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
 | `plugins/cxr-game-dev/skills/game-narrative-design/` | 游戏叙事设计，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
 | `plugins/cxr-game-dev/skills/game-ai-design/` | 游戏 AI 设计与实现，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
-| `plugins/cxr-game-dev/skills/unity-art-direction/` | 美术方向、资产制作与渲染，含主说明、显示配置和 10 份参考资料，共 12 份文件 |
+| `plugins/cxr-game-dev/skills/unity-art-direction/` | Unity 游戏美术方向与视觉规划，含主说明、显示配置和 7 份参考资料，共 9 份文件 |
+| `plugins/cxr-game-dev/skills/game-character-art/` | 游戏角色美术制作，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
+| `plugins/cxr-game-dev/skills/game-environment-art/` | 游戏场景美术制作，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
+| `plugins/cxr-game-dev/skills/unity-shader-rendering/` | Unity Shader 与渲染，含主说明、显示配置和 1 份本地专题，共 3 份文件 |
 | `plugins/cxr-game-dev/skills/unity-testing/` | 测试设计与执行，含主说明、显示配置和七份按需参考，共九文件 |
 | `plugins/cxr-game-dev/skills/unity-particle-effects/` | 粒子特效设计与制作，含主说明、显示配置及七份按需参考，共九文件 |
 | `validate_bundle.py` | 只读的离线包检查；只使用 Python 标准库 |
 | `checksums.sha256` | 本包文件完整性清单 |
 | `VALIDATION.md` | 已完成验证、尚需本机完成的检查及行为试用任务 |
 
-这 20 个 Skill 共用一个插件，可以分别工作。插件未声明 MCP、Hooks、API 密钥或外部服务依赖。出图、制作动画或音频、接入 Unity、实际测试等工作取决于可用工具与任务授权。缺少工具时，仍可核对已有文件、计算预算或给出制作方案，并说明哪些结果尚未验证。
+这 27 个 Skill 共用一个插件，可以分别工作。插件未声明 MCP、Hooks、API 密钥或外部服务依赖。出图、制作动画或音频、接入 Unity、实际测试等工作取决于可用工具与任务授权。缺少工具时，仍可核对已有文件、计算预算或给出制作方案，并说明哪些结果尚未验证。
 
 <a name="working-together"></a>
 ## 同一任务涉及多个专业时
@@ -158,7 +178,7 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 
 > 雨夜码头的反光发糊，手机还掉帧。保留反光，只看现有截图和帧时间记录，不改工程。
 
-美术方向先找反光在哪一步失去细节，工程审查复用同一机位、画质和采样条件判断开销。如果两次记录的天气和分辨率都不同，先说明现有证据无法分清两者的影响，再设计只改变一个条件的对照。
+Shader 与渲染沿画面生成过程定位反光在哪一步失去细节。性能分析复用同一机位、画质和采样条件判断开销。如果两次记录的天气和分辨率都不同，现有证据分不清两者的影响。可以先固定天气，只比较分辨率，再固定分辨率比较天气。
 
 - **已有选择跟随当前目标。** 补充需求、换文件、修复和复查沿用原决定。改选只影响对应事项，独立新目标重新判断。
 - **同一个决定只问一次。** 同时需要确定的事项可以一起问、分别答。在预览问题中选「直接做」表示跳过界面预览，仍未决定的路线继续待定。若一句「可以」指向不清，只澄清影响下一步的部分。
@@ -198,18 +218,18 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 <a name="unity-art-direction"></a>
 ## Unity 游戏美术方向与视觉规划
 
-支持 Unity 2D、3D 和混合表现。你可以从零规划整款游戏的画风，也可以沿用已经确定的风格，只制作一件资产或诊断一个画面问题。
+支持 Unity 2D、3D 和混合表现。可以从零规划整款游戏的画风，也可以沿用已定方向，检查角色、环境与光照在同一画面中能否突出主体。要交付具体资产或修正某一渲染环节时，可以直接选择下列专业。
 
 <a name="art-topics"></a>
 ### 单独制作资产或诊断画面
 
-| 按需参考 | 可以直接这样问 | 交付重点 |
+| 独立专业与按需参考 | 可以直接这样问 | 交付重点 |
 |---|---|---|
-| [角色美术制作](plugins/cxr-game-dev/skills/unity-art-direction/references/character-art-production.md) | 换上雨披后，转身时提灯脱手。只检查手和灯的挂点。 | 对照朝向、局部偏移和握点，给出对齐依据。 |
-| [场景美术制作](plugins/cxr-game-dev/skills/unity-art-direction/references/scene-art-production.md) | 沿用现有码头镜头，检查两段屋檐在转角能否拼合，会不会挡住玩家。 | 核对尺度、接缝和遮挡，指出需要调整的部件。 |
-| [Shader 与渲染](plugins/cxr-game-dev/skills/unity-art-direction/references/shader-and-rendering.md) | 透明雾经过 RenderTexture 后边缘变黑，先查哪一步？ | 区分采样、混合和后续合成，说明如何逐步排除原因。 |
+| [角色美术制作](plugins/cxr-game-dev/skills/game-character-art/references/character-art-production.md) | 换上雨披后，转身时提灯脱手。只检查手和灯的挂点。 | 对照朝向、局部偏移和握点，给出对齐依据。 |
+| [场景美术制作](plugins/cxr-game-dev/skills/game-environment-art/references/scene-art-production.md) | 沿用现有码头镜头，检查两段屋檐在转角能否拼合，会不会挡住玩家。 | 核对尺度、接缝和遮挡，指出需要调整的部件。 |
+| [Shader 与渲染](plugins/cxr-game-dev/skills/unity-shader-rendering/references/shader-and-rendering.md) | 透明雾经过 RenderTexture 后边缘变黑，先查哪一步？ | 区分采样、混合和后续合成，说明如何逐步排除原因。 |
 
-明确委托时直接处理对应部分。即使先前拒绝整体规划或还没答复，仍可以单独制作或审查。只问一个材质参数就回答该参数。制作资产、接入项目和核实 Unity 画面分别按委托与实际条件完成。
+只问一个材质参数就回答该参数。制作资产、接入项目和核实 Unity 画面分别按委托与实际条件完成。即使没有选择整体规划，也可以单独请求制作或审查。
 
 ### 从零规划或延续整款游戏的视觉方向
 
@@ -223,12 +243,33 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 
 同一规划任务沿用已有选择，未答保持待定，拒绝后不反复提议。默认在聊天中整理。正式美术风格指南先询问，明确要求保存或更新时直接按范围处理。暂不保存指南仍可继续预览。
 
-本节给出源包标识；安装后的完整名称以新宿主实际列表为准。源说明下的五组对照/新说明试跑、真实图像与指南验证见 `VALIDATION.md`，不代表本机已安装或新会话已发现 1.9.0。
+规划、试用和图像检查的历史记录见[验收说明](VALIDATION.md)。以下是三个可以独立选用的专业。
+
+<a name="game-character-art"></a>
+## 游戏角色美术制作
+
+> 使用 $game-character-art，核对换装前后的手套与提灯挂点，保留原有动作和其他装备。
+
+把原装、换装和换回放到同一姿势下。静止也偏移时先查裁切、装配基准与局部轴向，只有少数运动帧异常时再核对腕部轨迹。
+
+<a name="game-environment-art"></a>
+## 游戏场景美术制作
+
+> 使用 $game-environment-art，在固定镜头与既定路线下检查这两个场景模块的拼缝，给出局部修正。
+
+把相邻接口换到同一空间和单位后比较。只给一个方向的距离，就先报告该方向的差值。遮挡还需回到玩家视图，通行另查碰撞和路线。
+
+<a name="unity-shader-rendering"></a>
+## Unity Shader 与渲染
+
+> 使用 $unity-shader-rendering，跟踪这个像素从纹理到最终画面的过程，解释最小对照和保留现有管线的改法。
+
+例如雾层直绘正常，经过透明中间层后出现黑边。固定素材和机位，先核对写入的颜色与透明度，再看读回采样和叠加方式。没有实际帧数据时说明各项假设。
 
 <a name="game-design-mentor"></a>
 ## 游戏设计共创与指导
 
-想寻找游戏方向、设计玩法与系统、审视体验或安排制作范围时，可以直接提问。只想讨论一个决定，回答就停在这个决定上。普通实现、调试、重构和已定参数的修改不会自动开启设计讨论。
+想寻找游戏方向、设计玩法与系统、审视体验或估计原型范围时，可以直接提问。只想讨论一个决定，回答就停在这个决定上。普通实现、调试、重构和已定参数的修改不会自动开启设计讨论。
 
 > 使用 $game-design-mentor，我会 Unity 编程，但还不知道做什么游戏。帮我逐步找到方向，主动提醒设计盲区，结合具体例子讲解专业术语和相关理论，先讨论。
 
@@ -237,7 +278,7 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 <a name="design-topics"></a>
 ### 只推进一个设计问题
 
-前四项可以直接点选。工期与制作范围继续使用游戏设计共创与指导。想知道“玩家为什么都选远路”时，先查他看不看得见潮位、来不来得及改道，再判断近路收益值不值得冒险。只问油量就先算油量。
+以下五项都可直接点选。想知道“玩家为什么都选远路”时，先查他看不看得见潮位、来不来得及改道，再判断近路收益值不值得冒险。只问油量就先算油量。排期、交付依赖和范围取舍交给制作管理。
 
 | 按需参考 | 可以直接这样问 | 交付重点 |
 |---|---|---|
@@ -245,11 +286,11 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 | [关卡设计](plugins/cxr-game-dev/skills/game-level-design/references/level-design-and-production.md) | 看一下首关白盒，玩家在最后能改道的位置能看清潮位吗？ | 标出路线、视线和选择时机，建议试玩时观察什么。 |
 | [叙事设计](plugins/cxr-game-dev/skills/game-narrative-design/references/narrative-design-and-validation.md) | 守望人只收到送灯成功的消息，这句“我亲眼看到了”该怎么改？ | 区分世界事实和人物所知，检查台词与分支是否一致。 |
 | [游戏 AI](plugins/cxr-game-dev/skills/game-ai-design/references/game-ai-design-and-validation.md) | 玩家改走远路，旧的近路寻路结果这时才返回。守望人该怎么接应？ | 说明目标、行动切换、过期结果和读档恢复。 |
-| [制作管理](plugins/cxr-game-dev/skills/game-design-mentor/references/production-planning-and-scope.md) | 两晚各 120 分钟，要留 40 分钟试玩。按现有估时，哪些内容可以暂缓？ | 按试玩目标安排制作顺序、时间预算和延期时的取舍。 |
+| [制作管理](plugins/cxr-game-dev/skills/game-production-management/references/production-planning-and-scope.md) | 两晚各 120 分钟，要留 40 分钟试玩。按现有估时，哪些内容可以暂缓？ | 按试玩目标安排制作顺序、时间预算和延期时的取舍。 |
 
 数值例子里，去程最多能用 5 点油。远路两种潮位都能回港，近路耗 6 点时会差 1 点。若目标只是回港，玩家总选远路也很合理。要判断他是否看懂潮位，可以追问选路理由，或只把目标改为“回港时尽量多留油”再观察。
 
-继续讨论同一游戏时沿用共识，以最近的明确选择为准。只问工期时先判断现有目标能否完成，不重开玩法讨论。制作可行性和数字原型默认结合 Unity 的实际条件，也可以只做纸面推演。
+继续讨论同一游戏时沿用共识，以最近的明确选择为准。只问工期时，用已有规则与资源估算范围，详细排期见[制作管理](#game-production-management)。制作可行性和数字原型默认结合 Unity 的实际条件，也可以只做纸面推演。
 
 默认聊天和阶段整理。适合形成游戏设计文档（GDD）时先询问，未答或暂不需要不写文件，同阶段不反复提议；明确要求生成或更新时直接按范围处理。主动推荐关键未知的验证，实际开展时机由用户选择；明确制作/验证请求遵守实际工程规则。概念推演、模型运行和真人观察分别取证，不把理论或模拟当作真实玩家结论。
 
@@ -282,6 +323,13 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 > 使用 $game-ai-design，守卫在同一次追踪中对同一目标先后求路两次。新路线已经生效，第一条才返回。解释如何判断和复现，不写代码。
 
 行动与终点都相同，仍要识别是哪一次求路。让两次结果交换返回次序，核对移动只采纳当前请求。若只是动作滑步，先检查动画与位移。
+
+<a name="game-production-management"></a>
+## 游戏制作管理与项目规划
+
+> 使用 $game-production-management，按可用时间拆出能验收的成果，留出联调和试玩，说明超时时先缩减什么。
+
+假设一个人有两个晚上，每晚可用 120 分钟。核心功能含联调要 180 分钟，试玩要 40 分钟，剩余 20 分钟。若新增支线至少要 35 分钟，应先推迟支线，或明确从核心中换出哪些内容。若已有任务依赖外部交付，还要检查等待能否跨夜。
 
 <a name="unity-project-guide"></a>
 ## Unity 项目运行导览
@@ -335,15 +383,19 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 
 仅点名或在选择器选用某项，会进入基础检查；明确要求该项深入则直接展开。例如：
 
+<a name="unity-character-feedback"></a>
 > 使用 $unity-character-feedback，检查当前冲刺功能容易遗漏的反馈，先给简明建议，深入前问我。这次只读。
 
+<a name="unity-combat-feedback"></a>
 > 使用 $unity-combat-feedback，格挡成功时看起来仍像受伤。只检查这两种结果怎样让玩家看出区别。
 
+<a name="unity-item-feedback"></a>
 > 使用 $unity-item-feedback，深入分析当前拾取与奖励结果反馈，解释组合、连续触发、实际接入和验证。这次只读。
 
+<a name="unity-world-feedback"></a>
 > 使用 $unity-world-feedback，拉下开关后只收到远处门锁的解锁回执，门还没动。现在应该提示什么？
 
-如果要查项目启动和场景加载过程，请使用「Unity 项目运行导览」。开关、机关和环境怎样响应玩家操作，由「Unity 场景交互反馈」处理。
+如果要查项目启动和场景加载过程，请使用「Unity 项目运行导览」。开关、机关和环境怎样响应玩家操作，由「Unity 场景交互反馈」处理。 若只要解决屋檐拼缝或前景挡手，请选「游戏场景美术制作」。
 
 四项以真实业务状态和结果为依据，优先复用当前 Unity、原生组件、自研框架或第三方能力。它们可以给基本触发、结束和局部衔接建议；完整多阶段演出与时序编排由 `unity-game-presentation` 组织，复用这些领域判断。涉及控件或 HUD 时共享事实、合并重复建议，不改变既有 UI 或工程 Skill 的选择规则。
 
@@ -352,15 +404,17 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 <a name="unity-game-presentation"></a>
 ## Unity 游戏演出与时序编排
 
+沿用已确认的动作、声音和事件，决定各通道何时开始、何时收尾以及谁负责恢复。只修源动作或源声音时，可以分别选择下列专业。
+
 <a name="animation-audio"></a>
 ### 只做一段动作或一条声音
 
 | 按需参考 | 可以直接这样问 | 交付重点 |
 |---|---|---|
-| [动画制作](plugins/cxr-game-dev/skills/unity-game-presentation/references/animation-production.md) | 挥锤时手腕在接触前一帧突然折了。只看这段动画的关键姿势。 | 定位到帧，检查重心、接触和过渡，给出修正依据或按委托交付动作。 |
-| [音频设计与制作](plugins/cxr-game-dev/skills/unity-game-presentation/references/audio-production.md) | 风声每次循环都会有一声杂音。保留原节奏，只处理接缝。 | 定位到时间与声部，按委托给出诊断、修整后的音频或分轨。 |
+| [动画制作](plugins/cxr-game-dev/skills/game-animation-production/references/animation-production.md) | 挥锤时手腕在接触前一帧突然折了。只看这段动画的关键姿势。 | 定位到帧，检查重心、接触和过渡，给出修正依据或按委托交付动作。 |
+| [音频设计与制作](plugins/cxr-game-dev/skills/game-audio-design/references/audio-production.md) | 风声每次循环都会有一声杂音。保留原节奏，只处理接缝。 | 定位到时间与声部，按委托给出诊断、修整后的音频或分轨。 |
 
-明确委托动画或音频时直接进入该项工作，沿用已有动作条件、镜头和玩法结果。即使此前拒绝深入整段演出或尚未答复，单项委托仍可继续。只要时序方案时复用已有素材。
+单段制作沿用已有动作条件、镜头和玩法结果。即使此前拒绝深入整段演出，单项委托仍可继续。只要时序方案时复用已有素材。
 
 ### 编排一段完整演出
 
@@ -377,6 +431,20 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 方案兼顾表现设计和编排控制，依据实际业务结果、所有者、版本、资源及绑定。已有表现充分时保留；没有额外通道不自动算缺陷。源码请求、预览、真实播放和手感分别取证。本项不交付 Unity 播放框架，也不预设某个自研框架、第三方插件或异步方案。
 
 本节给出源包标识；安装后以新宿主实际技能列表核实完整调用名称和启用状态。已加载说明的源包行为试验不代替安装、发现或自然语言自动匹配，实际观察与局限见 `VALIDATION.md`。
+
+<a name="game-animation-production"></a>
+## 游戏动画设计与制作
+
+> 使用 $game-animation-production，在接触帧和时长不变的前提下修正动作轨迹，说明前后姿势及中断时怎样验收。
+
+对照关键帧前后的重心、手腕和工具轨迹，复核正常结束与中断后的姿势。伤害与命中沿用既有玩法结果。
+
+<a name="game-audio-design"></a>
+## 游戏音频设计与制作
+
+> 使用 $game-audio-design，按源音、导入和播放三个环节排查循环响声，保持原周期和声道关系。
+
+先在引擎外直接拼接原音。若离线连续，再核对导入解码、播放间距和混音。正常播放与跳过后尾音是否应保留，需要按声源归属分别验证。
 
 <a name="unity-ui-asset-generation"></a>
 ## Unity UI 素材设计与生成
@@ -427,19 +495,22 @@ CXR Game Dev 为独立游戏开发者提供 20 个专业 Skill。你可以只问
 
 也可以点名 `$unity-design-patterns`，请它只读盘点现有模块里值得复用或引入的模式。采纳方案时，Agent 会把结构和文件影响合在一起请你确认，确认后再改项目。同一功能沿用已确认方案，关键契约或影响范围有实质变化时再确认。
 
-<a name="game-engineering-mentor"></a>
-## 工程导师的完整范围
-
-本项面向 Unity。可以沿实际项目路径审查整个功能，也可以只回答一项成本或性能问题。
-
 <a name="performance"></a>
-### 只算预算或诊断性能
+<a name="unity-performance-optimization"></a>
+## Unity 游戏性能分析与优化
 
-> 使用 $game-engineering-mentor，图集导入后是 1024 × 1024，RGBA8 未压缩，没有 Mip。只算单份像素数据，不做架构审查。
+> 使用 $unity-performance-optimization，图集导入后是 1024 × 1024，RGBA8 未压缩，没有 Mip。只算单份像素数据，不做架构审查。
 
 单份数据为 1024 × 1024 × 4 字节，即 **4 MiB**。源 PNG 大小、CPU 可读副本、显存实际驻留和加载峰值要分别判断。
 
-遇到卡顿、内存增长、GC 分配或加载过慢时，可查看[性能诊断、优化与复核](plugins/cxr-game-dev/skills/game-engineering-mentor/references/performance-analysis.md)。沿用已知的设备、画质、工作负载和采样记录，区分实际计算与等待，给出优先检查项和对照方法。**即使点名工程导师，只委托性能工作也不会改变当前工程方式的选择。** 诊断本身不增加修改、运行或采集权限。
+> 使用 $unity-performance-optimization，用现有证据定位最可能的性能问题，给一组开销最低的对照并标明不能确定的结论。
+
+遇到卡顿、内存增长、GC 分配或加载过慢时，可查看[性能诊断、优化与复核](plugins/cxr-game-dev/skills/unity-performance-optimization/references/performance-analysis.md)。沿用已知的设备、画质、工作负载和采样记录，区分实际计算与等待。只要求诊断时保留当前工程方式的选择，不主动修改工程或启动采集。
+
+<a name="game-engineering-mentor"></a>
+## 游戏工程设计与审查
+
+工程导师可以独立指出设计中的性能风险、完成简单估算，再按需要说明怎样验证。只查具体瓶颈时可直接选用[性能分析](#unity-performance-optimization)。
 
 ### 设计或审查整个功能
 
@@ -488,7 +559,7 @@ python validate_bundle.py
 
 ## 官方依据
 
-插件格式依据核对日期为 2026-10-24。1.16.0 的交付说明更新于 2026-12-19。客户端能力以后续安装时的本机帮助为准。
+插件格式依据核对日期为 2026-10-24。1.17.0 的交付说明更新于 2026-12-19。客户端能力以后续安装时的本机帮助为准。
 
 - [插件打包、清单与本地插件来源](https://developers.openai.com/plugins/build/plugins)
 - [Skill 结构与触发](https://learn.chatgpt.com/docs/build-skills)

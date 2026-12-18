@@ -1,11 +1,13 @@
 ---
 name: game-balance-design
-description: Use when reasoning about game economies, progression, combat breakpoints, odds, prices or rewards under explicit rules. 游戏数值策划、成长曲线、产消平衡、掉落与保底、结算顺序、策略比较或调参复算，如“几局能买得起”“加一点攻击能少挨一击吗”。仅照改已定参数时沿用原任务范围。
+description: Use when reasoning about game economies, progression, combat breakpoints, odds, prices or rewards under explicit rules. 游戏数值策划与数值设计审查，含单题复算、路线开销与剩余资源、支付及返还时点、成长、掉落与保底、战斗阈值和策略比较，如“几局能买得起”“加一点攻击能少挨一击吗”。仅照改已定参数时沿用原任务范围。
 ---
 
 # 游戏数值策划
 
 用户要求设计、比较或复算游戏数值，或点名本项并给出任务时，直接从要决定的那一步算起。沿用已定规则和选择。“把攻击改成 15”按已定值处理。“改成 15 能否少挨一击”则从最早受影响的行动重算到能判断结果为止。只讨论时给推导与建议，保留原配置。
+
+**只问一笔开销能否承担，先给结论和关键时点的余额。** 新一局或新路线只继承明确共用的规则。上一题的补贴、发放时机和试算数字留在原例内。若到账先后会翻转结论，就分别算出两种结果。
 
 ## 先把玩家的一步算清楚
 

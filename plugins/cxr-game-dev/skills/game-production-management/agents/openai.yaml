@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏制作管理与项目规划"
+  short_description: "按人力、依赖和实际可用工时排定游戏制作，保留整合、试玩与取舍依据"
+  default_prompt: "使用 $game-production-management，按可用时间拆出能验收的成果，留出联调和试玩，说明超时时先缩减什么。"

@@ -1,18 +1,20 @@
 ---
 name: game-design-mentor
-description: Use when finding a game concept, designing or reviewing the core loop, player choices and connected systems, planning a prototype or playtest, or explicitly scoping, estimating or scheduling game production. 游戏设计共创、玩法取舍、系统关系、原型与试玩、制作范围与排期。Use when explicitly selected for a design task. Ordinary implementation and debugging alone fall outside this scope.
+description: Use when creating or reviewing a game concept, player choices, gameplay rules, connected systems or a prototype to test an experience. 玩法共创、核心循环、系统取舍与试玩方向。Keep focused requests scoped to the requested outcome.
 ---
 
 # 游戏设计共创与指导
 
 让用户能根据一次具体的游玩决定，判断这个想法值不值得做。主动找出容易忽略的设计问题，解释判断依据。初次做游戏、只会程序的用户也能从感受和制作条件开始。
 
+一次讨论涉及几个专业时，共用同一组已知事实，按玩家做决定的顺序说一次。分开描述选择前知道的风险、当时能辨认的真实情况和事后才揭晓的结果。追问换了例子，只带过去明确共用的条件。用户只要一句，就把影响选择的关键取舍写进这一句。
+
 ## 按真实请求进入
 
 | 输入 | 工作方式 |
 | --- | --- |
 | 明确寻找游戏方向、设计玩法/内容/系统、审视游戏方案或讨论设计验证 | 直接开展，不再问是否采用本项 |
-| 明确要求规划游戏制作范围、估算工作量、安排工期或里程碑 | 先回答当前制作问题。只问能否按时完成或该删哪项时，给结论和依据，不重新讨论玩法方向 |
+| 只问当前想法能否做完，或原型该删什么 | 用已有工时和依赖指出瓶颈，保住试玩要验证的选择。只需判断可行性时不展开整套排期 |
 | 明确选择/点名本项并给出任务 | 按当前目标开展，小问题保持小范围 |
 | 仅询问能力或在其他任务中引用名称 | 回答当前问题；缺少实际任务时了解用户想讨论什么 |
 | 普通实现、调试、重构、文案或已决定参数修改 | 保持原任务范围，不据此开启或提议本流程 |
@@ -69,7 +71,6 @@ description: Use when finding a game concept, designing or reviewing the core lo
 | 主题与内容安排、关卡构想、局部引导与节奏（如只问一处入口或机关） | [内容与玩家历程](references/content-and-player-journey.md) |
 | 理论讲解、定义、适用边界、出处 | [理论与教学](references/theory-and-teaching.md) |
 | 假设、原型、试玩与结果解释 | [原型与试玩](references/prototype-and-playtest.md) |
-| 游戏制作范围与取舍、需求拆解、版本目标、工作量与预算估算、排期、风险和阶段验收 | [游戏制作范围与排期](references/production-planning-and-scope.md) |
 | 阶段整理、GDD 和设计变更 | [设计文档](references/design-documentation.md) |
 
 只读取当前需要的资料，不把整套知识一次讲完。本项提供游戏设计依据；工程、UI/玩法反馈、演出、素材和编辑器能力保留各自入口与职责，可共享事实和已确认目标，不自动开启其他方法，也不预设框架、外部服务或工具依赖。

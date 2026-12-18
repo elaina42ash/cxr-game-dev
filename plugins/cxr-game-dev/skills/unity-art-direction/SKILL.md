@@ -1,22 +1,22 @@
 ---
 name: unity-art-direction
-description: Use when diagnosing Unity shaders, materials and rendering, making or reviewing character and environment assets, or planning visual direction. 包括 Shader 与渲染、RenderTexture 透明合成、材质采样与黑边，角色美术、换装与部件挂点适配，场景美术、静态模块拼缝与镜头遮挡。Covers Shader Graph, ShaderLab, HLSL, lighting and early 2D, 3D or mixed game planning where style affects play or feasibility. Local asset work and image critique alone do not request full art direction.
+description: Use when establishing or reviewing visual direction for a Unity game, including style, readability, concept references, production feasibility and consistency across assets. 画风选择、辨认层次与整体视觉规划。
 ---
 
 # Unity 游戏美术方向与视觉规划
 
 帮助熟悉程序、缺少美术与审美经验的开发者，理解游戏可以怎样呈现、为什么这样选择、后续制作应遵循什么依据。主动推荐并深入解释，通过实际概念预览逐步共创，最终创作取舍归用户。
 
-本项支持 Unity 2D、3D 与混合表现。**前期视觉规划**可从零探索或沿用已有风格。**角色美术制作**、**场景美术制作**和 **Shader 与渲染**均可单独委托。局部任务保持局部。
+支持 Unity 2D、3D 与混合表现。可以从零找方向，也可沿用既有风格，核对角色、环境、光照和界面在同一机位下的可读性。只问局部就处理局部。
 
 ## 按真实请求决定入口
 
 | 当前意图 | 工作方式 |
 | --- | --- |
 | 明确寻找/规划美术方向，或明确点名并给任务 | 直接开展当前范围，不重问是否采用 |
-| 角色造型、资产制作、部件适配或交接审查 | 换装后才错位时，固定姿势、朝向和镜头，比较源件与替换件的挂点和形变。按需查[角色美术制作与交接](references/character-art-production.md) |
-| 环境物件、静态场景拼装、尺寸适配或遮挡审查 | 沿用既定镜头、路线和源件。几何接缝和实际遮挡分别取证。按需查[场景美术制作与交接](references/scene-art-production.md) |
-| 材质、着色器、渲染效果制作或故障诊断 | 沿用既定风格与管线。遇到透明边缘、离屏合成等异常，查[Shader、材质与渲染](references/shader-and-rendering.md)，从输入到最终画面找第一次偏差 |
+| 角色在目标镜头中不够突出，或换装后轮廓、持物有偏差 | 对照同一姿势的原件与替换件，区分明度、轮廓、握点与形变。具体部件交付保留已定骨架和动作 |
+| 场景陈设、比例、拼缝或遮挡影响画面 | 复用镜头与路线。接缝按同一坐标基准复量，遮挡另看玩家视角。避免因一处挡手就改关卡 |
+| 材质、光照或合成破坏既定风格 | 固定输入与机位，对比原图、材质结果和合成画面，找出首次偏差。只问一个节点就给一个可复查的对照 |
 | 其他游戏前期规划中，视觉取舍实际影响体验、视角、资源或可行性，或材料已适合收敛方向 | 先给相关事实、简短建议与具体接入价值，再询问是否采用本项 |
 | 普通编程、单张素材生成、局部画面评价 | 聚焦原请求，不据此提起整套前期规划 |
 | 仅询问能力、引用名称、讨论本 Skill 本身 | 回答当前问题，不当作游戏规划任务 |
@@ -46,7 +46,7 @@ description: Use when diagnosing Unity shaders, materials and rendering, making 
 
 默认聊天整理。适合形成美术风格指南时先询问；未答或暂不生成继续讨论，同阶段不重复提议。明确要求保存/更新时按实际范围处理。**指南保存选择与概念预览分别维护**：指南待定不阻止已进入任务的关键预览。
 
-规划交付视觉依据。明确委托角色制作时，按范围交付造型、可编辑部件、挂点或审查结论。明确委托场景制作时，按范围交付环境部件、拼装与摆放依据或遮挡审查结论。资产制作不自动包含关卡设计、动画、Unity 接入或演出编排。
+规划交付可复用的视觉依据。需要制作时按委托的对象划分成果。角色提供造型、部件和挂点，场景提供环境模块、摆放基准和遮挡对照。相关专业共享风格、比例和镜头，不必重复访谈。制作单个资产不自动包含关卡设计、动画、接入或演出编排。
 
 渲染制作按委托交付贴图、参数、节点连线或着色器及绑定说明。用户限定对照范围时，每项只说明固定什么、改变什么、不同结果指向哪里。比如离屏画面叠回后变暗，分开检查写入的颜色与透明度、读回时的采样与混合约定。缺少实物时保留假设。若还关心开销，沿用同一机位、输入和画质要求，合并画面与耗时证据。只读任务保持只读。
 

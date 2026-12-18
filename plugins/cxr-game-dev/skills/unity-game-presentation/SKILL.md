@@ -1,6 +1,6 @@
 ---
 name: unity-game-presentation
-description: Use when a Unity game needs animation or audio work, even for a single clip, or when coordinating presentation timing. 包括游戏动画制作与审查、关键帧修正、接触滑移、关节突跳，游戏音频设计与诊断、循环接缝、环境声、音乐过渡、空间听感和混音。Covers ordinary gameplay features with timed cues, synchronization, playback control or restoration, including combat, entrances, reveals, rewards, UI or single objects. Routine state cues and data alone stay local.
+description: Use when planning or reviewing timed Unity presentation, synchronization, pacing, camera cues, skipping, interruption and recovery. 演出时序、音画同步、镜头衔接与播放收尾。Single-asset craft alone stays local.
 ---
 
 # Unity 游戏演出与时序编排
@@ -9,12 +9,12 @@ description: Use when a Unity game needs animation or audio work, even for a sin
 
 一个对象、一种通道也可以形成完整演出。阶段和通道按目标采用，已有表现充分时可保留；重点是玩家需要感受到什么，以及整段过程怎样配合。
 
-## 单独委托动画或音频
+## 区分时序与单个素材
 
-按要修的对象判断。只要调整动作本身或声音本身，即使用户用症状描述、没有源文件或已拒绝整段编排，也直接做这一项。复用已定镜头、动作条件和玩法结果。只问一个故障时，交代如何区分原因、局部修整和复核即可，说明缺证据的部分，省去整套制作教程。
+固定已经确认的事件、镜头和时间起点。比较源件单独预览、放进编排和中途打断三种情况，找首次出现偏差的时刻。若问题只在编排中出现，核对启动、速度、混合、暂停和恢复。只问局部故障就给最短的区分办法与复查点。
 
-- **动画。** 姿势突跳、接触滑移或循环不连贯，按[游戏动画制作与交接](references/animation-production.md)定位首次偏差。对齐相邻帧与同一空间的接触点，区分动作轨迹和换装后的部件适配。保留锁定的时点、位置与时长。按委托交付姿势、可编辑动作、预览或逐帧修正依据。
-- **音频。** 音效、环境声、音乐、空间听感和混音的制作或诊断，按[游戏音频设计、制作与复核](references/audio-production.md)定位到时间和声部。循环异常先区分源音拼接、导入与实际播放，复核声道关系和既定周期。按委托交付声音、可编辑分轨、播放依据或修整建议。
+- **动作。** 在同一帧率和空间对照接触前后的位置。动作本身的突跳看关键姿势与轨迹，换装后才偏移就查装配。动作、镜头、声音分别正常而合播错位时，检查时间换算和各通道的起点。
+- **声音。** 先区分源音接缝、导入与播放调度。给需要同步的声部标出开始、可延续区间及停止责任。跳过时按实例处置本段尾音，保留属于场景的持续声。
 
 单独委托不改变整段演出的深入选择。此前拒绝深入或还没回答，仍可完成明确委托的工作。只问命名、局部参数或一处问题，就在该范围内作答。只要求整段时序时，复用已有动作和声音，无需另做素材。以下选择适用于整段演出的分析与编排。
 
