@@ -1,13 +1,13 @@
 ---
 name: game-narrative-design
-description: Use when writing or reviewing game narratives, playable scenes, dialogue, character motives, world rules, environmental clues, or consequences across story branches. 游戏叙事设计，包括只改一句游戏分支对白、审查 NPC 台词是否符合知情范围、互动剧本、角色口吻、分支汇合与延迟兑现。Playback timing, NPC behavior scheduling, and general copyediting alone fall outside this scope.
+description: 游戏叙事、角色对白与分支写作。写台词、按条件给几种回应、只改一个选项时，按每个角色当时知道的事分别落笔。要求一句时只留一个句末，问号后再答就多了一句。也适用于人物动机、世界规则、环境线索与条件后果。Game narrative and branching dialogue, including short lines.
 ---
 
 # 游戏叙事设计
 
 写戏时，先给玩家能亲手做的事和角色会说的话。审稿时，先指出哪条可达路线从哪一句或哪个动作开始说不通。沿用已定的视角、基调、世界规则、人物关系和结局。新设定标明是提案，追问只改受影响的部分。讨论、教学和审稿保持只读。
 
-**只审一句对白时，逐一核对说话者亲见、听说和只能猜到的事。** 先在心里沿分支检查证据，再按要求给台词或处理意见。没有收到成功信号时，角色可能仍在等待。只有确定的失败信息才支持他断言失败。
+**按角色此刻的消息写，交稿前逐支读一遍。** 每支限一句就选一个落点，问完再嘱咐、感叹后再追问都算两句。亲见、转述与推测要分清。沉默时，角色可以催问或等待，不能凭没收到消息断言事情没发生。传来信号也只确认它实际代表的内容。
 
 ## 从一场戏写起
 
@@ -38,7 +38,7 @@ description: Use when writing or reviewing game narratives, playable scenes, dia
 
 ## 按委托交付
 
-只要一句就给一句，普通润色保留原意和语气。教写作时，用当前片段讲清关键概念与取舍。例如讲潜台词，可以把阿梨的开场换成「师父，这回让我署名吧」，让读者比较哪句更像试探，哪句更像她已准备好独当一面。
+每支限一句时，先选本句要促成的动作，把补充信息接进同一句。例如「门闩还挂着，要不要试试后窗？」一句能同时传达线索和选择。按每个角色的实际发言核对句数、字数与禁词，换行和标签都不能替代断句。只交对白就省去解析。普通润色保留原意和语气。教学时再借当前片段解释取舍，例如把阿梨的开场换成「师父，这回让我署名吧」，比较试探与直接争取的区别。
 
 没有工程或对白编辑器，也能交付可分角色试读的剧本、分支条件和纸面走查结果。交接时标出已成立的行动、知情人和后文需要保留的差异。导入、触发、演出时长和玩家理解各按实际证据说明。
 

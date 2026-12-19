@@ -1,6 +1,6 @@
 ---
 name: unity-world-feedback
-description: Use when Unity gameplay interactions with doors, mechanisms, props or destructible environments need readable state changes, including delayed or remote consequences, repeated cues and restoration after loading. Includes ordinary development of these interactions. Static scenery assembly, camera occlusion alone, scene startup, combat and inventory outcomes stay outside this feedback scope.
+description: Use when developing or reviewing Unity interactions with doors, mechanisms, props or destructible environments, including delayed, repeated and remote effects. 场景机关的操作响应、进度、结果提示和读档恢复。Static scenery, camera occlusion alone, scene startup, combat and inventory outcomes stay outside this scope.
 ---
 
 # Unity 场景交互反馈
@@ -47,7 +47,7 @@ description: Use when Unity gameplay interactions with doors, mechanisms, props 
 
 1. **主动补查**：读适用规则、实际 Unity 工程与当前交互路径，复用已有认识；检查缺失、过弱、含糊、重复、时机错误和干扰，给具体影响与初步推荐。
 2. **推荐与取舍**：本项深入后按需读[场景反馈设计](references/feedback-design.md)，围绕目标、状态、因果、距离、对象特点和现有风格推荐必要组合、触发、力度/节奏及代价。
-3. **真实语义**：区分接近/输入、请求被接受、过程推进、业务完成和实际对象呈现。局部灯亮或请求成功不证明远处目标已经播放完成；恢复状态与新触发分别处理。
+3. **真实语义**。先看反馈描述的对象。开关接受了操作，可以在开关上回应。只有远端装置已起动，才能报它正在移动。到位后若仍有门禁或碰撞限制，要等通行条件成立再引导过去。几个事实由同一结果确认时可以合并提示。
 4. **衔接与收尾**：延迟/联动、触发器退出、场景切换或复用相关时读[生命周期参考](references/interaction-lifecycle.md)，按实际所有者判断局部表现、持续业务与结果反馈如何结束/恢复。
 5. **实际接入**：需具体配置、调用或实现时读[Unity 接入参考](references/unity-integration.md)，核实原生、自研/第三方版本、交互/状态来源和资源绑定，优先复用并标明未知与设计接口。
 6. **审查与验收**：审查和验证时读[审查参考](references/review-and-validation.md)，区分真实问题、条件性风险和体验建议，给当前任务可观察的验收点。
@@ -60,6 +60,6 @@ description: Use when Unity gameplay interactions with doors, mechanisms, props 
 
 本项说明感知目的、基本触发/结束和局部协调。完整分阶段机关演出、跨对象同步或统一流程控制按相关编排任务展开，不强制依赖另一个 Skill、框架或反馈产品。
 
-用游戏里的说法表达已成立的变化。机关响应时让玩家知道操作被接受，远处的结果要等对应事实成立再提示。预计时长不能代替完成信号。读档按保存的当前状态恢复，别把已发生的动作当成新触发。沿用项目实际能力，区分事实、建议和未知，标明参数前提与依据。
+用玩家能核对的变化措辞。例如只知道控制台受理了呼叫，就说「呼叫已收到」。确认轿厢已向上起动才说「升降机正在上行」。预估时长不能替代状态。读档按保存的当前状态恢复，别把旧动作当成新触发。区分事实、建议和未知，标明参数依据。
 
 源码/资源、只读 Editor 状态、实际运行、性能和体验证据分别说明。按项目规则与当前授权验证，不为补齐检查自行编译、运行、构建、安装依赖或改资产。默认聊天交付，额外文档和长期记录按请求或项目约定处理。

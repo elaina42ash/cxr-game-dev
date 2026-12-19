@@ -1,11 +1,11 @@
 ---
 name: unity-item-feedback
-description: Use when developing or changing Unity item pickup, use, consumption, equipment changes, or reward-result feedback, or reviewing unclear item availability, destination, quantities, repeated cues, and batch responses. Applies to ordinary item features in the world or inventory UI without an explicit feedback request. Pure control styling and combat-hit outcomes use their relevant feedback scope.
+description: Unity 物品交互与到账反馈。适用于拾取、使用、装备、背包、结算、分批签收和重开页面。分清本次增量、现有存量与领取进度，批数不能替代物品数量。只问一条提示或一处调整也适用。Use in routine inventory and reward work, even without an explicit feedback request. 单纯外观与战斗命中各按自身范围处理。
 ---
 
 # Unity 物品交互反馈
 
-在物品功能开发中主动补查容易遗漏的反馈，帮助玩家辨认对象、可操作状态、物品变化、去向与结果。根据当前业务、风格和已有能力给出具体推荐与理由，让程序开发者能够理解取舍。
+在物品功能开发中主动补查玩家能否辨认对象、可操作状态、变化、去向和结果。**同一结果只报一次，两笔独立获得都保留。** 能用什么来认定同一笔，要看实际回执。没有这种依据时，给出原则并说明还缺什么。
 
 主动检查和提醒是职责，效果按目的采用。已有表现充分、简洁风格及明确省略可以保留；没有某种声音、飞入效果、稀有度光效或弹窗本身不构成缺陷。
 
@@ -45,7 +45,7 @@ description: Use when developing or changing Unity item pickup, use, consumption
 
 1. **主动补查**：读适用规则、实际 Unity 工程与本次交互路径，复用已有认识；检查缺失、过弱、含糊、重复、时机不当和干扰，给具体影响与初步推荐。
 2. **推荐与取舍**：本项深入后按需读[物品反馈设计](references/feedback-design.md)，根据对象、用途、去向、重要性、频率和现有表现，推荐必要组合、触发、力度/节奏与代价。
-3. **结果语义**：区分输入/选择、请求被接受、状态提交和结果确认。世界物消失、UI 动效完成或按钮点击不单独证明获得/使用成功；初始化/恢复与新获得分别处理。
+3. **结果语义**。按已确认的变化反馈。点击、物品消失或请求受理都不能证明到账。若已有交易标识，核对它覆盖整批还是一件。未提供标识时不能假定已有，也不能仅凭名称、数量相同就合并。恢复存量不重播。
 4. **衔接与收尾**：连续/批量、异步结果、对象回收或局部视图变化相关时读[生命周期参考](references/interaction-lifecycle.md)，区分最新显示与逐次确认结果，按所有者协调重播、延续、叠加、替换或结束。
 5. **真实接入**：需具体配置、调用或实现时读[Unity 接入参考](references/unity-integration.md)，核实业务结果、原生/自研/第三方能力、版本、资源和绑定，优先复用并标明未知和设计接口。
 6. **审查与验收**：审查和验证时读[审查参考](references/review-and-validation.md)，区分真实问题、条件性风险和体验建议，给出当前任务具体可观察的检查点。
@@ -54,7 +54,9 @@ description: Use when developing or changing Unity item pickup, use, consumption
 
 ## 协作与交付
 
-领取操作沿用已核实的到账依据。只要求深入到账展示，就用一个具体的前后变化讲透实得物品、数量、去向和核对方式。多件时补充一次部分确认与整批完成的差别，不扩写未委托的装备、详情页或整套样式。把仍缺的证据写在对应变化旁，结尾无需再列一遍。界面补充按下、等待与结果，演出按需组织顺序。追问只改去向时，交代新去向及仍然生效的离开条件即可。拖拽、装备、场景和战斗结果按各自语义处理，复用已有调查，仅补本项影响。
+只问提示就先给能用的文案。仅知当前总数就报总数，前后读数可比且变化能归到这次操作时才用差额。要深入到账展示，就把一笔结果的数量、去向和核对方法写在这一件旁。批量时逐次更新进度，只有符合整批条件才展示领完，按钮和动效共用这项判断。
+
+已有操作路径时，把到账信息写回对应一步。问整页就给一份流程，逐批标出已知进度，数量与去向只填有依据的部分。只改去向时，回答新去向与仍适用的离开条件。重开时分清曾经确认的结果和当前能读回的结果。未采纳的提示不进入验收预期。拖拽、装备、场景和战斗各按自身语义，只补影响本次选择的内容。
 
 复用已有工程与导览认识，不能用本项同意替其他项开启分析。每项独立可用，不强制其他 Skill、反馈产品或框架存在。基本触发/结束与局部衔接由当前工作说明，完整多阶段演出控制按相关编排任务处理。
 

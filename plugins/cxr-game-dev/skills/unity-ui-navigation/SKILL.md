@@ -1,6 +1,6 @@
 ---
 name: unity-ui-navigation
-description: Use when creating or substantially reorganizing a Unity runtime game UI screen, changing how players find, enter, complete, or return from screens, or organizing or reviewing in-game information, menus, and navigation. Covers uGUI and UI Toolkit, including ordinary gameplay and UI implementation requests that affect player-facing grouping, entry points, or return paths. 规划游戏内页面的内容主次、操作顺序与来去路径，包括新建结算页、共用详情和返回时恢复上一次位置。
+description: 游戏内 UI 导航与信息架构。新建或重排玩家页面、领奖结算、菜单跳转、共用详情、返回或重开恢复时，梳理内容主次、入口、完成条件和去向。Use for Unity runtime screen layout, information architecture, player flows and navigation in uGUI or UI Toolkit.
 ---
 
 # Unity 游戏内信息架构与导航
@@ -9,7 +9,7 @@ description: Use when creating or substantially reorganizing a Unity runtime gam
 
 ## 按当前功能主动介入
 
-新建结算页、组织信息、调整入口或返回路径等，先给玩家能走通的一条路径。**先聊界面时，直接用页面上的实际内容讲清路径，在对应一步标上完成依据和操作去向。** 只在用户指定的环节展开。物品到账、播放与操作共用同一份结果，避免用总览、状态表、规则附录和末尾汇总反复展示同一过程。只有另需实现、预览或全面评审，才补对应材料。改一处文案、颜色或动效参数就处理该处。
+新建结算页、组织信息或调整路径时，从玩家进入到离开走一遍，把物品数量、按钮、提示和播放写在各自发生的一步。用一条箭头路径或一张按操作排列的表就能讲清时，省去同内容的分区清单、状态表与末尾总结。用户点名哪个环节就在那里深入。只在明确委托实现、预览或评审时补对应材料。改一处文案、颜色或动效参数就处理该处。
 
 默认看当前功能、实际入口和相邻去向。用户明确要求梳理一组菜单、连接几张页面或审查导航时，按指明的范围展开。只读任务交付现状和建议。已授权实现时，沿已确定的方案推进。
 
@@ -25,7 +25,7 @@ description: Use when creating or substantially reorganizing a Unity runtime gam
 
 - **信息顺序。** 说明页面职责、内容分组、第一眼要看到的信息和主要操作。属性与行为用词依据玩家任务及项目已有名称。需要整理内容、标签或分组时读取 [信息架构](references/information-architecture.md)。
 - **操作去向。** 多入口、弹窗、重开或历史栈问题读取 [导航与上下文](references/navigation-and-context.md)。用箭头或表说明从哪里来、完成或取消后到哪里。只问怎么返回时，直接给路径和每处应恢复的状态。共用同一页时，按每次进入的来源还原上下文。连续进入不同详情时标清第一次和下一次返回的落点。相同的部分只写一次，省去页面缓存、架构分工和没有提出的分支。
-- **推荐与依据。** 小任务可以用一两行路径。涉及多个专业时，沿用户操作写一条主路径，把依据和缺口放在影响该步的位置，展开用户指定的环节即可。已确认的部分无需在追问里再推演。多个页面需要梳理时给出职责、关键路径及最值得调整的关系。
+- **追问。** 只改去向时，一两行说明新落点和仍有效的离开条件，到这里就交付。只查重开时，分开说先前确认过什么、当前能恢复什么，还缺哪份记录。要梳理多页时再补页面职责、关键路径和最值得调整的关系。
 
 例如做结算页，先看何时算领完、领完后能去哪里。分项回执只确认对应项目。重开时先核对页面能从哪里按本批次读回哪些结果；玩家手里留有回执，只能证明当时的事实。整批是否完成、玩家能否离开，分别核对各自的业务条件。常用的阅读顺序是胜负和实发奖励，接着是主要下一步，再提供战斗统计。规则若规定只有胜利且有下一关才继续，则按该条件决定「下一关」或「回营地」。布局由本次玩家重点和实际规则共同决定。
 

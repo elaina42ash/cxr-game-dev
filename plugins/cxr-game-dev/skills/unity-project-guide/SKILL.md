@@ -1,6 +1,6 @@
 ---
 name: unity-project-guide
-description: Use when explaining how an existing Unity project runs, including startup, cooperating systems, scene or UI lifecycle, state, assets and data flow. 从实际项目、日志或代码摘录梳理运行关系、启动至首屏及首次显示。没有具体项目材料的职责建议只处理所问分工。
+description: Use to trace how an existing Unity project runs from code, project files, logs or a described sequence. 根据已有实现梳理启动、场景、资源与数据流，解释为何首次显示不对。仅问今后该由谁持有状态或如何设计同步，属于工程设计。
 ---
 
 # Unity 项目运行导览
@@ -42,7 +42,7 @@ description: Use when explaining how an existing Unity project runs, including s
 
 分别说明正式构建、编辑器直接运行场景及测试/预览入口中实际存在的差异，并声明本次主线覆盖哪一种。包名、类名、目录名和搜索不到调用，都不足以单独证明运行用途或未使用状态。
 
-区分**结构依赖、触发顺序和数据流**。只用箭头连接已有证据支持的步骤，缺口分段标出。异步发出请求、资源就绪与视图启用可能在不同时点。沿首次显示查清谁提供初值、谁刷新视图。订阅后可能立即收到当前值，也可能只收到后续变化，要看实际实现。若只要少量待核实项，优先保留决定链路能否接通的缺口。
+区分**结构依赖、触发顺序和数据流**。只连接证据支持的步骤。异步请求、资源就绪和视图启用可能错开。查首次显示时，看谁维护当前值、谁刷新、读取和监听是否指向同一实例。若先读后订，查空窗内的变化能否补到。若先订后读，查旧快照是否可能覆盖新值。只看见注册，不能推断会立即回送当前值。优先指出影响结论的缺口。
 
 ## 3. 交付首次全局概览
 

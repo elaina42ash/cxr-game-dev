@@ -1,6 +1,6 @@
 ---
 name: unity-testing
-description: Use when the user explicitly requests testing or validation of a Unity game, feature, refactor, bug fix, backend integration, or Editor tool, or explicitly selects this skill for a testing task.
+description: Use on explicit requests to design, review or run tests for Unity gameplay, tools, refactors or backend integration. 游戏用例设计、验收判据、复现与实际测试。仅用复现现象说明工程设计问题时，先回答所问的设计。
 ---
 
 # Unity 测试设计与执行
@@ -33,7 +33,7 @@ description: Use when the user explicitly requests testing or validation of a Un
 
 复用已有调查，按问题查需求、规则和已有材料。涉及具体项目时沿真实入口核对相关配置、界面、代码、数据与协作系统，说明角色要达到什么结果、状态怎样变化以及哪些关联功能受影响。此梳理是本项自己的职责，不以用户先开全项目导览为前提。
 
-按[业务理解与场景](references/business-and-scenarios.md)自主推导用例。预期来自业务约定，代码解释现状。规则缺失时注明假设并继续可行部分，待核实的差异与已证实的缺陷分开。
+按[业务理解与场景](references/business-and-scenarios.md)推导用例。预期来自已确认的约定，代码用于解释现状。先前提过但未采纳的文案、提示次数或重试方式只作建议。能判断的结果照常验收，缺少判据的部分保留为观察项，别据此判失败。
 
 **最小原型只验证指定问题。** 从最能改变判断的操作和反例入手。涉及玩家理解时，共用同一场景和步骤，把「程序应该怎样响应」与「观察到什么才支持玩家看懂」并列在每个操作旁。保留能排除误判的对照，省去两套重复流程和旁支系统的验收。用户要求完整覆盖或指定档位时，按相应范围设计。
 

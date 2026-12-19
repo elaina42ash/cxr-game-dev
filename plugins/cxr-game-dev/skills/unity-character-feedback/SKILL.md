@@ -1,14 +1,14 @@
 ---
 name: unity-character-feedback
-description: Use when Unity players need to perceive movement, jumps, landing, dashes or interrupted character actions. Covers ordinary action development and unclear, weak, repeated or lingering cues tied to gameplay state. Pure asset fitting or keyframe edits and combat, world or inventory outcomes stay outside this feedback scope.
+description: Unity 角色移动、跳跃、冲刺或中断的动作反馈。包括松手后角色和取景停得不同步、脚步打滑、传送时重建接触与重复落地提示。判断时分开角色、支撑面和相机的运动，仅凭背景移动无法确定跟随原因。Use during ordinary Unity action development and review. 装配、关键帧和战斗结果各按本身问题处理。
 ---
 
 # Unity 角色动作反馈
 
 在角色开发中，主动检查玩家能否读懂动作状态、接触与力度、连续行动，依据玩法、风格和已有表现给出建议。只查素材时，先用下面的区别定位，跳过玩法反馈流程。
 
-- 只在换装后错位，按角色美术的部件适配问题处理。同一帧、同一朝向对比原件与替换件的挂点、缩放和局部偏移，核对转身中途与镜像后是否仍贴合。
-- 若只修动作中的突跳或滑移，按动画制作问题处理。锁定已定接触时刻和位置，用相邻帧查接触点与关节轨迹最先偏离的地方。
+- 同姿势、同朝向只换部件，偏差跟着部件变，先查挂点和局部变换。换装和动作一起改过，再固定部件只换动作。只看两者都换过的画面，不能认定是哪一项导致。
+- 若只修动作中的突跳或滑移，保持已定接触时刻和位置，对齐相邻帧的关节和接触点。若问松手后画面还在动，先分清根、脚和支撑面的相对位移，再看静止地标。仅凭背景移动无法认定跟随延迟，镜头平移、转动、变焦与抖动都可能改变取景。
 - 需要深入时，换装件检查归角色美术，关键姿势与插值归动画制作。缺少专项资料也能给出上述检查与验收依据，无需另开一轮选择。
 
 主动检查与提醒是职责，具体效果按需采用。已有表现充分时可以保留，明确省略的效果继续省略；不要把缺少某种特效、声音或镜头变化本身当成错误。
