@@ -1,11 +1,11 @@
 ---
 name: unity-project-guide
-description: Use when explaining how an existing Unity project runs, including startup, cooperating systems, scene or UI lifecycle, state, assets and data flow. 适合看懂项目、追踪启动到首屏的运行关系、从代码摘录辨认订阅与首次数据显示。Includes follow-ups and features where cross-system context changes a decision. Local fixes, standalone API questions and task handoffs usually need only focused context.
+description: Use when explaining how an existing Unity project runs, including startup, cooperating systems, scene or UI lifecycle, state, assets and data flow. 从实际项目、日志或代码摘录梳理运行关系、启动至首屏及首次显示。没有具体项目材料的职责建议只处理所问分工。
 ---
 
 # Unity 项目运行导览
 
-依据实际 Unity 工程，帮助用户建立对整个项目的运行认识。默认**先给完整但简明的全局概览，再根据用户的问题展开细节**。先用业务语言说明各部分怎样协作，再连接实际代码与必要术语。
+依据实际 Unity 工程，帮助用户建立运行认识。要了解整体时，先给简明全局概览，再按问题展开。追问一条路径就只解释这条路径。先用业务语言说明各部分怎样协作，再连接有依据的实际代码与必要术语。
 
 本技能独立可用，沿用当前已有的文件读取和只读 Unity 能力；不要求安装特定 MCP、插件或其他 Skill。
 
@@ -26,7 +26,7 @@ description: Use when explaining how an existing Unity project runs, including s
 
 确认实际 Unity 根目录，读取适用的项目规则、Unity 版本和已有说明。当前目录可能只是仓库外层；按实际文件定位 `Assets`、`Packages` 与 `ProjectSettings`。多个候选根影响结论且上下文无法确定时，只询问必要的选择。
 
-没有可读工程时，明确当前只能依据提供的材料解释，并说明需要的最少输入；不生成假装已查过项目的概览。
+没有可读工程时，只依据所给材料解释。若只问某项职责该归谁，用一段业务分工建议就够了。区分当前环境要求遵守的规则、目标项目明文约定和实际实现。未核实适用来源时，不把通用规则归到用户的项目中，不推定类名或已有的调用关系。只有追踪实际实现需要时，才说明还缺的最少输入。
 
 建立初始运行地图前，按需阅读 [Unity 取证参考](references/unity-evidence.md)：先找入口与构建/场景配置，再沿真实调用、注册和资源关系扩展。已有架构资料是线索，需要核对影响当前主线的结论。不同 Unity 版本、发布条件或自定义框架，以工程本身为准。
 

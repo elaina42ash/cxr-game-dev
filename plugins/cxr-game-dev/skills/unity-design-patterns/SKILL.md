@@ -1,6 +1,6 @@
 ---
 name: unity-design-patterns
-description: Use when a Unity feature involves independently changing rules, stable responsibility boundaries, interchangeable behavior, or complex state transitions, or when reviewing where to reuse, introduce, or compare design patterns in a Unity project.
+description: Use to choose, compare, implement or review Unity design patterns for independently changing rules, replaceable behaviors or complex state transitions. 设计模式选型、变化点与替换边界。单纯判断谁持有数据、谁刷新显示，先沿现有业务职责回答。
 ---
 
 # Unity 设计模式选型与落地
@@ -9,11 +9,11 @@ description: Use when a Unity feature involves independently changing rules, sta
 
 ## 何时介入
 
-- 新建或改造 Unity 功能时，读完相关需求、代码和项目规则后，在制定具体修改方案前主动判断模式机会。稳定职责、明确的变化方向、可替换契约和生命周期边界都值得考虑。
+- 制定 Unity 修改方案前，从真实需求与代码中找稳定职责、明确的变化方向和替换价值。只问谁维护某个值、首次显示怎样更新时，先给出持有方、读取时机与后续通知的关系，已有分工足够就收住。
 - 用户点名使用本 Skill，或明确要求模式选型、比较模式、查找现有项目里的应用机会时，直接进入，按任务范围读源码并给出推荐。
 - 已有明确方案的数值、文案、命名等小改，沿用现有结构并检查本次改动。
 
-主动识别和给出建议属于技术设计。仅提供概念需求时，按给出的条件推演，并标明哪些调用、契约和规模需要接入时核实。实际项目的规则、依赖方向、状态归属和授权优先。只换参数时先说明共用算法为何够用，未来分出算法也应保留原有业务提交路径。未提供的数值与类型名称不要代填，确需举例时明确标为示例。
+主动识别模式属于技术设计。仅有需求时按条件推演，实际的项目约定和调用证据优先。没有材料确认的框架、分层或类名只作示例，不把专业方法或环境约束说成用户提供的架构。只换参数时先说明共用算法为何够用，未来分出算法也应保留原业务提交路径。未提供的数值与类型名称不要代填。
 
 ## 给出可落实的推荐
 

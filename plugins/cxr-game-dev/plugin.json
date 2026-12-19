@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cxr-game-dev",
-  "version": "1.18.0",
+  "version": "1.19.0",
   "description": "面向独立游戏开发者的 27 项专业技能，覆盖游戏设计、关卡、数值、叙事、游戏 AI、制作管理、美术与渲染、动画与音频、Unity 工程与性能、UI、玩法反馈、粒子特效和测试。",
   "author": {
     "name": "CXR"
